@@ -1,0 +1,20 @@
+---
+import type {Page} from '../lib/content';
+import Product from '../templates/Product.astro';
+import Article from '../templates/Article.astro';
+import Category from '../templates/Category.astro';
+import Catalog from '../templates/Catalog.astro';
+import Blog from '../templates/Blog.astro';
+import About from '../templates/About.astro';
+import Contact from '../templates/Contact.astro';
+import Signup from '../templates/Signup.astro';
+import Information from '../templates/Information.astro';
+import Business from '../templates/Business.astro';
+import Testimonials from '../templates/Testimonials.astro';
+import Testimonial from '../templates/Testimonial.astro';
+interface Props{page:Page;}const {page}=Astro.props;
+const templates={Product,Article,Category,Catalog,Blog,About,Contact,Signup,Information,Business,Testimonials,Testimonial};
+const Template=templates[page.template as keyof typeof templates];
+if(!Template)throw new Error('Missing template assignment: '+page.path);
+---
+<Template page={page} />

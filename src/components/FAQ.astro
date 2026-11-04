@@ -1,0 +1,4 @@
+---
+interface Props{items:readonly (readonly [string,string])[];firstOpen?:boolean;}const {items,firstOpen=false}=Astro.props;
+---
+<div class="faq-list" dir="rtl">{items.map(([q,a],i)=><details class="faq-item" open={firstOpen&&i===0}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div>

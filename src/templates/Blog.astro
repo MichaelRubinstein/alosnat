@@ -1,0 +1,11 @@
+---
+import type {Page} from '../lib/content';
+import {pages,paths,members,shortTitle,reading,design,whatsapp,body} from '../lib/content';
+import ArchiveGrid from '../components/ArchiveGrid.astro';
+interface Props{page:Page;}const {page}=Astro.props;
+const articles=page.kind==='blog-category'?members(page):pages.filter(p=>p.kind==='article');const featured=articles[0];
+const categories=pages.filter(p=>p.kind==='blog-category');
+---
+<section class="blog-heading"><div class="container"><span class="eyebrow">ידע שעושה טוב</span><h1>{page.kind==='blog-category'?shortTitle(page):'בלוג החיים הטובים'}</h1><p>ידע, כלים והשראה לחיים בריאים ומאוזנים – מהניסיון שלי אליכם.</p></div></section>
+{featured&&<section class="featured-section"><div class="container"><article class="featured-article"><div><span class="tag">{featured.category||'נבחר מהבלוג'}</span><h2><a href={featured.path}>{shortTitle(featured)}</a></h2><p>{featured.description}</p><div class="author-meta"><img src={design.home.imgOsnatPhoto} alt="" width="36" height="36" /><span>אסנת שמש שור · {reading(featured)} דקות קריאה</span></div><a class="button green" href={featured.path}>לקריאת המאמר המלא ←</a></div><a href={featured.path} tabindex="-1" aria-hidden="true"><img src={featured.image} alt="" width="600" height="430" fetchpriority="high" /></a></article></div></section>}
+<section class="section blog-archive"><div class="container"><nav class="category-tabs" aria-label="נושאי הבלוג"><a href={paths.blog} aria-current={page.kind==='blog'?'page':undefined}>הכל</a>{categories.map(c=><a href={c.path} aria-current={c.path===page.path?'page':undefined}>{shortTitle(c)}</a>)}</nav><div class="blog-layout"><div><ArchiveGrid items={articles} categoryFilter={false} />{page.bodyHtml.trim()&&<details class="source-details"><summary>עוד בנושא</summary><div class="prose" set:html={body(page)} /></details>}</div><aside class="reading-sidebar"><div class="aside-card"><h2>מומלצים לקריאה</h2>{articles.slice(0,4).map(p=><a href={p.path}>{shortTitle(p)} ←</a>)}</div><div class="aside-card dark"><h2>לא חייבים להחליט לבד</h2><p>אשמח להקשיב לשאלות שלכם ולעזור לכם למצוא את הכיוון שמתאים לכם.</p><a class="button yellow" href={whatsapp} target="_blank" rel="noopener noreferrer">בואו נדבר ←</a></div></aside></div></div></section>

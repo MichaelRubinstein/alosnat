@@ -1,0 +1,5 @@
+---
+interface Props {title:string; subtitle?:string; yellow?:boolean;}
+const {title,subtitle,yellow=false}=Astro.props;
+---
+<div class:list={['section-heading',{yellow}]}><span aria-hidden="true"></span><h2>{title}</h2>{subtitle&&<p>{subtitle}</p>}</div>

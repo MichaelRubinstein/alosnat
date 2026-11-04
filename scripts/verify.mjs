@@ -1,0 +1,47 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {load} from 'cheerio';
+const pages=JSON.parse(await fs.readFile('src/data/pages.json','utf8'));
+const assignments=JSON.parse(await fs.readFile('src/data/page-templates.json','utf8'));
+const errors=[];const warnings=[];const files=[];const seen=new Set();let header='';let narrativeBlocks=0;
+const output=p=>path.join('dist',decodeURI(p).replace(/^\//,''),p.endsWith('.html')?'':'index.html');
+const norm=s=>s.replace(/\s+/g,'').replace(/\u00a0/g,'');
+async function walk(dir){for(const e of await fs.readdir(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())await walk(p);else if(p.endsWith('.html'))files.push(p);}}
+await walk('dist');
+for(const page of pages){
+ try{
+  const raw=await fs.readFile(output(page.path),'utf8');const $=load(raw);
+  if(assignments.find(p=>p.path===page.path)?.template!==page.template)errors.push('Template assignment mismatch: '+page.path);
+  if($('main').attr('data-template')!==page.template)errors.push('Wrong rendered template: '+page.path);
+  if(['product','article','about','page','business','signup','testimonial'].includes(page.kind)){
+   const source=load(page.bodyHtml);const rendered=norm($('main').text());
+   source('p,li').each((_,e)=>{const text=source(e).text().trim();if(text.length>=90){narrativeBlocks++;if(!rendered.includes(norm(text)))errors.push('Missing narrative block: '+page.path+' '+text.slice(0,65));}});
+  }
+ }catch(e){errors.push('Missing page: '+page.path+' '+e.message);}
+}
+const sitemap=await fs.readFile('dist/sitemap.xml','utf8');for(const p of pages)if(!sitemap.includes('https://alosnat.com'+p.path))errors.push('Missing sitemap URL: '+p.path);
+for(const file of files){
+ const raw=await fs.readFile(file,'utf8');const $=load(raw);if($('meta[http-equiv="refresh"]').length)continue;
+ const reference=file.includes('design-templates');
+ if(!reference&&$('h1').length!==1)errors.push(file+': expected one h1, got '+$('h1').length);
+ if(!$('title').text().trim()||!$('meta[name="description"]').attr('content'))errors.push(file+': missing metadata');
+ if($('html').attr('dir')!=='rtl'||!$('link[rel="canonical"]').length)errors.push(file+': missing RTL or canonical');
+ if($('[data-site-header]').length!==1)errors.push(file+': missing shared header');
+ const markup=$('[data-site-header]').toString().replace(/ aria-current="page"/g,'');if(!header)header=markup;else if(markup!==header)errors.push(file+': inconsistent shared header');
+ for(const e of $('img,script[src],link[rel="stylesheet"]')){
+  const src=$(e).attr(e.name==='link'?'href':'src')||'';
+  if(!src){errors.push(file+': empty asset');continue;}
+  if(e.name==='img'&&!$(e).attr('alt')&&$(e).attr('alt')!=='')errors.push(file+': missing image alternative');
+  if(e.name==='img'&&/^https?:/.test(src))errors.push(file+': nonlocal image');
+  if(src.startsWith('/')&&!seen.has(src)){seen.add(src);try{const stat=await fs.stat(path.join('dist',decodeURI(src.split('?')[0])));if(!stat.size)errors.push('Empty asset: '+src);}catch{errors.push('Missing asset: '+src);}}
+ }
+ for(const a of $('a[href]')){
+  const href=$(a).attr('href');if(!href||href.startsWith('#')||/^(tel:|mailto:)/.test(href))continue;
+  const u=new URL(href,'https://alosnat.com');if(u.hostname!=='alosnat.com')continue;
+  const target=/\.[a-z0-9]{2,5}$/i.test(u.pathname)?path.join('dist',decodeURI(u.pathname)):output(u.pathname);
+  try{await fs.access(target);}catch{errors.push(file+': broken link '+href);}
+ }
+}
+for(const p of pages.filter(p=>p.kind==='testimonial'))if(p.text.length<80)errors.push('Missing testimonial narrative: '+p.path);
+const report={created:new Date().toISOString(),contentPages:pages.length,productPages:pages.filter(p=>p.kind==='product').length,htmlOutputs:files.length,templateAssignments:assignments.length,localAssetsChecked:seen.size,narrativeBlocksChecked:narrativeBlocks,sharedHeaderConsistent:!errors.some(e=>e.includes('header')),errors:[...new Set(errors)],warnings};
+await fs.mkdir('docs/verification',{recursive:true});await fs.writeFile('docs/verification/build.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));if(errors.length)process.exitCode=1;

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /design-templates/
+
+Sitemap: https://alosnat.com/sitemap_index.xml

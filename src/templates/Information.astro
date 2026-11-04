@@ -1,0 +1,8 @@
+---
+import type {Page} from '../lib/content';
+import {pages,body,shortTitle} from '../lib/content';
+import PageHero from '../components/PageHero.astro';
+import ArchiveGrid from '../components/ArchiveGrid.astro';
+interface Props{page:Page;}const {page}=Astro.props;
+---
+<PageHero page={page} light /><section class="section"><div class="container narrow"><article class="prose information-copy" set:html={body(page)} /></div>{page.path==='/forever-living-all-products-list/'&&<div class="container section-actions"><nav class="category-links" aria-label="קטגוריות המוצרים">{pages.filter(p=>p.kind==='product-category').map(p=><a href={p.path}>{shortTitle(p)}</a>)}</nav><ArchiveGrid items={pages.filter(p=>p.kind==='product')} /></div>}</section>

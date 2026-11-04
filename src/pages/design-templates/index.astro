@@ -1,0 +1,5 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import templates from '../../data/template-references.json';
+---
+<Layout title="ספריית תבניות העיצוב | Alosnat" noindex><section class="section"><div class="container"><span class="eyebrow">סקירת עיצוב</span><h1>ספריית תבניות</h1><p>תבניות המקור לפי סדר העמודים בקובץ העיצוב. הכותרת והתחתית משותפות לכל האתר.</p><div class="template-library">{templates.map(t=><a href={'/design-templates/'+t.id+'/'}><span>PDF · {String(t.pdfPage).padStart(2,'0')}</span><h2>{t.label}</h2><span>לצפייה בתבנית ←</span></a>)}</div><a class="text-link" href="/products/feel-alert-with-forever-natural-aloe-vera-drinking-gel/">לתבנית המוצר החדשה ←</a></div></section></Layout>

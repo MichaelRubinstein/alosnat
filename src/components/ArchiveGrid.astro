@@ -1,0 +1,12 @@
+---
+import PageCard from './PageCard.astro';
+import type {Page} from '../lib/content';
+interface Props {items:Page[]; categoryFilter?:boolean;}
+const {items,categoryFilter=true}=Astro.props;
+const categories=[...new Set(items.map(x=>x.category).filter(Boolean))];
+---
+<div data-filter-grid>
+  <div class="filter-toolbar"><label class="sr-only" for="archive-search">חיפוש ברשימה</label><input id="archive-search" type="search" data-filter-input placeholder="מה אתם מחפשים?" />{categoryFilter&&categories.length>1&&<><label class="sr-only" for="archive-category">סינון לפי תחום</label><select id="archive-category" data-filter-category><option value="">כל התחומים</option>{categories.map(c=><option>{c}</option>)}</select></>}<span class="filter-count" data-filter-count aria-live="polite">{items.length} תוצאות</span></div>
+  <div class="cards-grid">{items.map(page=><PageCard page={page} />)}</div>
+  <p class="empty-state" data-empty hidden={items.length!==0}>לא נמצאו תוצאות. אפשר לשנות את החיפוש או <a href="/contact-me/" class="text-link">לפנות לאסנת לעזרה</a>.</p>
+</div>

@@ -1,0 +1,9 @@
+---
+import type {Page} from '../lib/content';
+import {pages,members,paths,shortTitle,testimonialQuote} from '../lib/content';
+import PageHero from '../components/PageHero.astro';
+import CallToAction from '../components/CallToAction.astro';
+interface Props{page:Page;}const {page}=Astro.props;
+const items=page.path===paths.testimonials?pages.filter(p=>p.kind==='testimonial'):members(page);
+---
+<PageHero page={page} light description="לקוחות משתפים בדרך שעברו יחד עם אסנת, במילים שלהם." /><section class="section muted"><div class="container"><div class="reviews-grid">{items.map(p=><article class="review-card"><span class="quote-mark" aria-hidden="true">״</span><p>״{testimonialQuote(p).slice(0,360)}…״</p><a class="text-link" href={p.path}>{shortTitle(p)} ←</a></article>)}</div></div></section><CallToAction />

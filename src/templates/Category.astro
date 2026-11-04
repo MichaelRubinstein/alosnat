@@ -1,0 +1,16 @@
+---
+import type {Page} from '../lib/content';
+import {pages,members,shortTitle,body,whatsapp,design} from '../lib/content';
+import PageHero from '../components/PageHero.astro';
+import ArchiveGrid from '../components/ArchiveGrid.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CallToAction from '../components/CallToAction.astro';
+interface Props{page:Page;}const {page}=Astro.props;
+const items=members(page);const image=page.image||items[0]?.image||design.category.imgIntroImage;
+const others=pages.filter(p=>p.kind==='product-category'&&p.path!==page.path);
+---
+<PageHero page={page} />
+<section class="section"><div class="container category-intro"><div><span class="eyebrow">מסלולי בריאות מהטבע</span><h2>מכירים את האפשרויות.<br />בוחרים מה שמתאים לכם.</h2><p>{page.summary||page.description}</p><a class="text-link" href="#category-products">למוצרים בתחום ←</a></div><div class="category-photo"><img src={image} alt={shortTitle(page)} width="560" height="380" fetchpriority="high" /></div></div></section>
+<section class="section muted" id="category-products"><div class="container"><SectionHeading title="הפתרונות שכדאי להכיר" subtitle={'מוצרי Forever בתחום '+shortTitle(page)} /><ArchiveGrid items={items} /></div></section>
+{page.bodyHtml.trim()&&<section class="section"><div class="container reading-layout"><aside class="reading-sidebar"><div class="aside-card"><h2>אני כאן בשבילכם</h2><p>אפשר להתלבט, לשאול ולהכיר את המוצרים בקצב שלכם.</p><a class="button green" href={whatsapp} target="_blank" rel="noopener noreferrer">להתאמה אישית ←</a></div></aside><article class="prose" set:html={body(page)} /></div></section>}
+<section class="section"><div class="container"><SectionHeading title="עוד מסלולים לבריאות שלכם" yellow /><nav class="category-links" aria-label="קטגוריות נוספות">{others.map(p=><a href={p.path}>{shortTitle(p)} ←</a>)}</nav></div></section><CallToAction />

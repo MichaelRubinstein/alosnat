@@ -1,0 +1,452 @@
+---
+import "../styles/reference.css";
+import {body,pages} from "../lib/content";
+import type {Page} from "../lib/content";
+import Reviews from "../components/Reviews.astro";
+interface Props{page?:Page;}
+const page=Astro.props.page||pages.find(p=>p.kind==="home")!;
+
+import FAQ from "../components/FAQ.astro";
+import {faqs} from "../data/faqs";
+---
+
+<div class="pdf-template live-template" data-reference="home"><div class="d19 d38 d57 d59 d122 d224 d271" data-name="alosnat-homepage-alternative">
+      
+      
+      <div class="d21 d38 d57 d69 d82 d111 d120 d207 d224 d250 d309 d362" data-name="hero-section">
+        <div class="d38 d57 d108 d120 d124 d224 d250 d347" data-name="hero-visual-container">
+          <div class="d38 d57 d58 d115 d122 d164 d175 d224 d238" data-name="image-wrapper">
+            <div class="d58 d115 d164 d224" data-name="hero-main-photo">
+              <img alt="אלוורה ובריאות מהטבע" class="d5 d116 d159 d167 d192 d271" src="/design/home-imgHeroMainPhoto.png" loading="lazy"/>
+            </div>
+            <div class="d4 d5 d22 d38 d51 d57 d59 d80 d120 d124 d141 d149 d179 d231 d316 d363" data-name="experience-badge">
+              <p class="d65 d165 d224 d250 d275 d292">
+                21+
+              </p>
+              <p class="d61 d66 d224 d250 d272 d281" dir="auto">
+                שנות ניסיון וליווי
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="d38 d57 d59 d75 d121 d224 d250 d355" data-name="hero-text-content">
+          <div class="d22 d24 d28 d35 d38 d57 d122 d202 d220 d224 d228 d250" data-name="partner-label">
+            <p class="d4 d61 d66 d141 d224 d250 d275 d283 d363" dir="auto">משווקת Forever Living Products · ליווי אישי משנת 2005</p>
+          </div>
+          <h1 class="d4 d65 d126 d163 d165 d224 d250 d272 d302 d307 d361">
+            <span class="d140 d160" dir="auto" style="display:block">
+              הכוח של הטבע.
+            </span>
+            <span class="d140" dir="auto" style="display:block">
+              הניסיון שלי. הבריאות שלך.
+            </span>
+          </h1>
+          <p class="d4 d62 d67 d136 d163 d224 d250 d273 d288 d307 d361" dir="auto">
+            פתרונות מבית Forever Living, בהתאמה לצרכים שלכם – עם מעל 21 שנות ניסיון, ידע וליווי אישי יומיומי.
+          </p>
+          <p class="d4 d62 d67 d133 d163 d224 d250 d273 d285 d307 d361" dir="auto">
+            כי לכל אדם יש דרך שמתאימה לגוף שלו, לקצב שלו ולחיים שלו.
+          </p>
+          <div class="d38 d57 d72 d122 d125 d224 d250 d362" data-name="hero-cta-group">
+            <a class="d38 d57 d120 d203 d211 d224 d250" data-name="btn-tertiary" href="#solutions">
+              <p class="d3 d4 d41 d42 d61 d66 d141 d224 d250 d272 d284 d323 d363" dir="auto">
+                🌿 לצפייה בפתרונות
+              </p>
+            </a>
+            <a class="d22 d24 d28 d35 d38 d57 d120 d204 d211 d224 d233 d250" data-name="btn-secondary" href="https://flpil.co.il/?agent=38376" target="_blank" rel="noopener noreferrer">
+              <p class="d4 d61 d66 d141 d224 d250 d272 d284 d363" dir="auto">
+                🛒 לרכישה בחנות הרשמית
+              </p>
+            </a>
+            <a class="d17 d38 d49 d57 d120 d205 d211 d224 d233 d250" data-name="btn-primary" href="https://wa.me/972546707001" target="_blank" rel="noopener noreferrer">
+              <p class="d4 d61 d66 d141 d224 d250 d272 d284 d363" dir="auto">
+                💬 לקבלת התאמה אישית
+              </p>
+            </a>
+          </div>
+          <p class="d4 d62 d67 d141 d163 d224 d250 d273 d282 d307 d361" dir="auto">
+            רוצים קודם להכיר את הפתרונות? מוזמנים לעיין, ואם יש לכם שאלות – אני כאן בשבילכם.
+          </p>
+        </div>
+      </div>
+      <div class="d19 d38 d57 d59 d78 d120 d185 d224 d250 d362" data-name="quick-shop-section">
+        <div class="d4 d38 d57 d59 d71 d120 d141 d224 d250 d305 d362" data-name="section-title-wrapper">
+          <h2 class="d65 d165 d224 d250 d272 d293 d363" dir="auto">
+            כבר יודעים מה אתם מחפשים?
+          </h2>
+          <p class="d62 d67 d224 d250 d273 d287 d352" dir="auto">
+            אם יש לכם מוצר מועדף של פוראוור או שאתם כבר יודעים בדיוק מה הגוף שלכם צריך, הנה דרך מהירה וחסכונית להתחיל
+          </p>
+        </div>
+        <div class="d14 d25 d30 d35 d38 d57 d59 d74 d121 d183 d224 d233 d250 d324" data-name="discount-benefit-card">
+          <div class="d38 d57 d71 d120 d224 d250" data-name="card-title-row">
+            <p class="d4 d65 d141 d165 d224 d250 d272 d290 d307 d363" dir="auto">
+              רוצים ליהנות מ־5% הנחה קבועה?
+            </p>
+            <div class="d17 d38 d57 d122 d200 d217 d224 d241 d250" data-name="badge-5">
+              <p class="d4 d61 d66 d141 d224 d250 d272 d283 d363" dir="auto">
+                הטבה קבועה
+              </p>
+            </div>
+          </div>
+          <p class="d4 d62 d67 d134 d163 d224 d250 d273 d285 d307 d361" dir="auto">
+            מומלץ להירשם מראש כלקוחות מועדפים של חברת Forever. ההרשמה היא פשוטה, חינם לחלוטין וללא שום התחייבות, ומעניקה לכם 5% הנחה מיידית כבר מהרכישה הראשונה שלכם בחנות.
+          </p>
+          <div class="d38 d57 d72 d122 d125 d224 d250 d362" data-name="callout-actions">
+            <a class="d24 d26 d35 d38 d57 d122 d204 d210 d224 d233 d250" data-name="btn-retail-shop" href="https://flpil.co.il/?agent=38376" target="_blank" rel="noopener noreferrer">
+              <p class="d4 d61 d66 d141 d224 d250 d272 d283 d363" dir="auto">
+                כניסה לחנות ולרכישה במחיר קמעונאי
+              </p>
+            </a>
+            <a class="d9 d38 d57 d122 d204 d210 d224 d233 d250" data-name="btn-prefered-signup" href="/join-now-forever-living/">
+              <p class="d4 d61 d66 d141 d224 d250 d283 d308 d363" dir="auto">
+                להצטרפות וקבלת 5% הנחה
+              </p>
+            </a>
+          </div>
+          <div class="d85 d224 d250 d362" data-name="Line">
+            <div class="d5 d117">
+              <img alt="" class="d23 d159 d271" src="/design/home-imgLine.svg" loading="lazy"/>
+            </div>
+          </div>
+          <p class="d4 d62 d67 d131 d163 d224 d250 d273 d282 d307 d361" dir="auto">
+            ההרשמה לא הצליחה? אל תנסו להירשם שוב. ייתכן שכבר קיים לכם חשבון רשום ב־Forever בעבר. פשוט שלחו לי הודעה מהירה ב־WhatsApp ואעזור לכם להסדיר את ההרשמה בקלות.
+          </p>
+        </div>
+      </div>
+      <div class="d14 d38 d57 d59 d79 d122 d207 d222 d224 d250 d362" data-name="products-solutions-section" id="solutions">
+        <div class="d38 d57 d59 d71 d120 d224 d250 d362" data-name="section-header">
+          <div class="d9 d106 d224 d235 d250 d343" data-name="Rectangle"/>
+          <h2 class="d4 d65 d141 d165 d224 d250 d272 d294 d305 d363" dir="auto">
+            פתרונות ומסלולי בריאות מהטבע
+          </h2>
+          <p class="d4 d62 d67 d141 d224 d250 d273 d287 d305 d352" dir="auto">
+            בחרו את תחום הבריאות שבו תרצו להתמקד ותיהנו ממעקב מותאם אישית
+          </p>
+        </div>
+        <div class="d38 d57 d73 d122 d224 d250 d362" data-name="category-cards-grid">
+          <a class="d22 d24 d28 d35 d38 d53 d57 d58 d59 d104 d122 d123 d164 d181 d224 d233" data-name="category-card-0" href="/prodact-department/skin-care-based-on-aloe-vera/">
+            <div class="d89 d224 d231 d250 d362" data-name="Rectangle">
+              <img alt="" class="d5 d116 d159 d167 d192 d231 d271" src="/design/home-imgRectangle.png" loading="lazy"/>
+            </div>
+            <div class="d4 d38 d57 d59 d84 d121 d224 d250 d307 d362" data-name="Frame">
+              <p class="d65 d141 d165 d224 d250 d272 d289 d362" dir="auto">
+                בריאות העור וזוהר
+              </p>
+              <p class="d62 d67 d132 d224 d250 d273 d283 d362" dir="auto">
+                פתרונות טבעיים להזנת העור, הרגעה, שיקום וטיפול עדין במראה הפנים והגוף.
+              </p>
+            </div>
+            <div class="d38 d57 d120 d123 d195 d224 d250 d362" data-name="Frame">
+              <p class="d4 d61 d66 d141 d224 d250 d275 d283 d363" dir="auto">
+                לצפייה בפתרונות ←
+              </p>
+              <div class="d12 d38 d57 d120 d124 d224 d231 d250 d263" data-name="Frame">
+                <div class="d224 d250 d253" data-name="chevron-right">
+                  <img alt="" class="d5 d23 d116 d159 d271" src="/design/home-imgChevronRight.svg" loading="lazy"/>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a class="d22 d24 d28 d35 d38 d53 d57 d58 d59 d104 d122 d123 d164 d181 d224 d233" data-name="category-card-1" href="/prodact-department/weight-management-natural-detox/">
+            <div class="d89 d224 d231 d250 d362" data-name="Rectangle">
+              <img alt="" class="d5 d116 d159 d167 d192 d231 d271" src="/design/home-imgRectangle1.png" loading="lazy"/>
+            </div>
+            <div class="d4 d38 d57 d59 d84 d121 d224 d250 d307 d362" data-name="Frame">
+              <p class="d65 d141 d165 d224 d250 d272 d289 d362" dir="auto">
+                ניקוי והתחדשות
+              </p>
+              <p class="d62 d67 d132 d224 d250 d273 d283 d362" dir="auto">
+                תוכניות ניקוי רעלים, איזון מערכת העיכול ותמיכה בחילוף חומרים יעיל וקליל.
+              </p>
+            </div>
+            <div class="d38 d57 d120 d123 d195 d224 d250 d362" data-name="Frame">
+              <p class="d4 d61 d66 d141 d224 d250 d275 d283 d363" dir="auto">
+                לצפייה בפתרונות ←
+              </p>
+              <div class="d12 d38 d57 d120 d124 d224 d231 d250 d263" data-name="Frame">
+                <div class="d224 d250 d253" data-name="chevron-right">
+                  <img alt="" class="d5 d23 d116 d159 d271" src="/design/home-imgChevronRight.svg" loading="lazy"/>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a class="d22 d24 d28 d35 d38 d53 d57 d58 d59 d104 d122 d123 d164 d181 d224 d233" data-name="category-card-2" href="/prodact-department/nutrition-and-supplements/">
+            <div class="d89 d224 d231 d250 d362" data-name="Rectangle">
+              <img alt="" class="d5 d116 d159 d167 d192 d231 d271" src="/design/home-imgRectangle2.png" loading="lazy"/>
+            </div>
+            <div class="d4 d38 d57 d59 d84 d121 d224 d250 d307 d362" data-name="Frame">
+              <p class="d65 d141 d165 d224 d250 d272 d289 d362" dir="auto">
+                תזונה ואיזון
+              </p>
+              <p class="d62 d67 d132 d224 d250 d273 d283 d362" dir="auto">
+                תוספי תזונה איכותיים המבוססים על צמחי מרפא, ויטמינים ומינרלים חיוניים.
+              </p>
+            </div>
+            <div class="d38 d57 d120 d123 d195 d224 d250 d362" data-name="Frame">
+              <p class="d4 d61 d66 d141 d224 d250 d275 d283 d363" dir="auto">
+                לצפייה בפתרונות ←
+              </p>
+              <div class="d12 d38 d57 d120 d124 d224 d231 d250 d263" data-name="Frame">
+                <div class="d224 d250 d253" data-name="chevron-right">
+                  <img alt="" class="d5 d23 d116 d159 d271" src="/design/home-imgChevronRight.svg" loading="lazy"/>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a class="d22 d24 d28 d35 d38 d53 d57 d58 d59 d104 d122 d123 d164 d181 d224 d233" data-name="category-card-3" href="/prodact-department/personal-care-products/">
+            <div class="d89 d224 d231 d250 d362" data-name="Rectangle">
+              <img alt="" class="d5 d116 d159 d167 d192 d231 d271" src="/design/home-imgRectangle3.png" loading="lazy"/>
+            </div>
+            <div class="d4 d38 d57 d59 d84 d121 d224 d250 d307 d362" data-name="Frame">
+              <p class="d65 d141 d165 d224 d250 d272 d289 d362" dir="auto">
+                טיפוח יומיומי
+              </p>
+              <p class="d62 d67 d132 d224 d250 d273 d283 d362" dir="auto">
+                שגרה נקייה וטבעית לכל המשפחה: משחת שיניים, דאודורנט, סבונים עדינים ועוד.
+              </p>
+            </div>
+            <div class="d38 d57 d120 d123 d195 d224 d250 d362" data-name="Frame">
+              <p class="d4 d61 d66 d141 d224 d250 d275 d283 d363" dir="auto">
+                לצפייה בפתרונות ←
+              </p>
+              <div class="d12 d38 d57 d120 d124 d224 d231 d250 d263" data-name="Frame">
+                <div class="d224 d250 d253" data-name="chevron-right">
+                  <img alt="" class="d5 d23 d116 d159 d271" src="/design/home-imgChevronRight.svg" loading="lazy"/>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="d38 d57 d74 d120 d124 d224 d250 d362" data-name="section-footer-actions">
+          <p class="d3 d4 d41 d42 d63 d68 d141 d224 d250 d272 d284 d323 d363" dir="auto">
+            🛒 לצפייה בכל המוצרים בחנות הרשמית
+          </p>
+          <a class="d9 d38 d57 d122 d205 d210 d224 d233 d250" data-name="btn-all-categories" href="/products/">
+            <p class="d4 d61 d66 d141 d224 d250 d283 d308 d363" dir="auto">
+              לכל הפתרונות והקטגוריות
+            </p>
+          </a>
+        </div>
+      </div>
+      <div class="d19 d38 d57 d59 d79 d122 d207 d222 d224 d250 d362" data-name="how-it-works-section">
+        <div class="d38 d57 d59 d71 d120 d224 d250 d362" data-name="section-header">
+          <div class="d17 d106 d224 d235 d250 d343" data-name="Rectangle"/>
+          <p class="d4 d65 d141 d165 d224 d250 d272 d294 d305 d363" dir="auto">
+            איך אני יכולה לעזור לכם?
+          </p>
+          <p class="d4 d62 d67 d141 d224 d250 d273 d287 d305 d352" dir="auto">
+            הדרך המשותפת שלנו לבניית הרגלי בריאות נכונים ופשוטים
+          </p>
+        </div>
+        <div class="d4 d38 d57 d73 d122 d224 d250 d362" data-name="steps-flow-row">
+          <div class="d22 d24 d28 d35 d38 d57 d58 d59 d72 d94 d121 d164 d181 d224 d232" data-name="step-card-0">
+            <p class="d65 d141 d165 d224 d250 d276 d293 d363">
+              01
+            </p>
+            <p class="d65 d141 d163 d165 d224 d250 d272 d288 d307 d361" dir="auto">
+              מקשיבים
+            </p>
+            <p class="d62 d67 d132 d163 d224 d250 d273 d283 d307 d361" dir="auto">
+              מבינים מה אתם מחפשים, מהם האתגרים הבריאותיים שלכם ומה הכי חשוב לכם לשפר.
+            </p>
+          </div>
+          <div class="d22 d24 d28 d35 d38 d57 d58 d59 d72 d94 d121 d164 d181 d224 d232" data-name="step-card-1">
+            <p class="d65 d141 d165 d224 d250 d276 d293 d363">
+              02
+            </p>
+            <p class="d65 d141 d163 d165 d224 d250 d272 d288 d307 d361" dir="auto">
+              עושים סדר
+            </p>
+            <p class="d62 d67 d132 d163 d224 d250 d273 d283 d307 d361" dir="auto">
+              מכירים את האפשרויות, בוחנים מה יכול להתאים ומפרקים מיתוסים מבלבלים.
+            </p>
+          </div>
+          <div class="d22 d24 d28 d35 d38 d57 d58 d59 d72 d94 d121 d164 d181 d224 d232" data-name="step-card-2">
+            <p class="d65 d141 d165 d224 d250 d276 d293 d363">
+              03
+            </p>
+            <p class="d65 d141 d163 d165 d224 d250 d272 d288 d307 d361" dir="auto">
+              בוחרים
+            </p>
+            <p class="d62 d67 d132 d163 d224 d250 d273 d283 d307 d361" dir="auto">
+              אפשר לרכוש את המוצרים באופן עצמאי לחלוטין או לקבל ממני הכוונה מדויקת.
+            </p>
+          </div>
+          <div class="d22 d24 d28 d35 d38 d57 d58 d59 d72 d94 d121 d164 d181 d224 d232" data-name="step-card-3">
+            <p class="d65 d141 d165 d224 d250 d276 d293 d363">
+              04
+            </p>
+            <p class="d65 d141 d163 d165 d224 d250 d272 d288 d307 d361" dir="auto">
+              ממשיכים יחד
+            </p>
+            <p class="d62 d67 d132 d163 d224 d250 d273 d283 d307 d361" dir="auto">
+              אני נשארת כאן עבורכם גם לאחר הרכישה לשאלות, התאמת מינונים וליווי אישי חם.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="d12 d38 d57 d59 d120 d207 d218 d224 d250 d362" data-name="help-choice-cta">
+        <div class="d38 d57 d59 d74 d120 d224 d250 d356" data-name="cta-content-box">
+          <p class="d4 d65 d141 d163 d165 d224 d250 d272 d293 d305 d361" dir="auto">
+            צריכים עזרה בבחירה?
+          </p>
+          <p class="d4 d62 d67 d135 d163 d224 d250 d273 d287 d305 d361" dir="auto">
+            לא צריך לקרוא שעות או להכיר את כל מאות המוצרים. ספרו לי בקצרה מה אתם מחפשים ומה באמת חשוב לכם, ואני אעזור לכם לעשות סדר ולמצוא את הפתרון המדויק.
+          </p>
+          <a class="d9 d38 d57 d84 d120 d124 d204 d210 d224 d233 d250" data-name="whatsapp-button" href="https://wa.me/972546707001" target="_blank" rel="noopener noreferrer">
+            <div class="d224 d250 d256" data-name="phone-call">
+              <img alt="" class="d5 d23 d116 d159 d271" src="/design/home-imgPhoneCall.svg" loading="lazy"/>
+            </div>
+            <p class="d4 d61 d66 d141 d224 d250 d284 d305 d308 d363" dir="auto">
+              💬 לקבלת התאמה אישית ב־WhatsApp
+            </p>
+          </a>
+        </div>
+      </div>
+      <div class="d19 d38 d57 d82 d120 d207 d208 d224 d250 d362" data-name="why-osnat-section">
+        <div class="d38 d57 d109 d122 d224 d250 d347" data-name="portrait-visual-box">
+          <div class="d58 d115 d164 d224 d237" data-name="osnat-photo">
+            <img alt="אסנת שמש שור" class="d5 d116 d159 d167 d192 d237 d271" src="/design/home-imgOsnatPhoto.png" loading="lazy"/>
+          </div>
+        </div>
+        <div class="d38 d57 d59 d75 d121 d224 d250 d355" data-name="brand-text-column">
+          <p class="d4 d65 d141 d165 d224 d250 d272 d295 d307 d362" dir="auto">
+            למה דווקא אסנת?
+          </p>
+          <p class="d4 d62 d67 d135 d224 d250 d273 d287 d307 d362" dir="auto">
+            שלום, שמי אסנת שמש שור ואני מלווה אנשים בדרך לבריאות טבעית למעלה משני עשורים. הגישה שלי פשוטה: אני לא כאן כדי למכור לכם כמה שיותר מוצרים, אלא כדי לעזור לכם לבחור נכון את מה שבאמת יביא לשינוי המבוקש.
+          </p>
+          <div class="d38 d57 d59 d72 d122 d224 d250 d362" data-name="bullets-list">
+            <div class="d38 d57 d71 d120 d125 d224 d250 d362" data-name="bullet-0">
+              <p class="d4 d58 d62 d67 d141 d164 d224 d272 d285 d307" dir="auto">
+                הקשבה והתאמה אישית מלאה לצרכים הייחודיים שלכם
+              </p>
+              <div class="d9 d38 d57 d120 d124 d224 d228 d250 d259" data-name="Frame">
+                <p class="d4 d61 d66 d141 d224 d250 d281 d308 d363">
+                  ✓
+                </p>
+              </div>
+            </div>
+            <div class="d38 d57 d71 d120 d125 d224 d250 d362" data-name="bullet-1">
+              <p class="d4 d58 d62 d67 d141 d164 d224 d272 d285 d307" dir="auto">
+                ידע מקצועי וניסיון של 21 שנים שעוזרים לעשות סדר בבלבול
+              </p>
+              <div class="d9 d38 d57 d120 d124 d224 d228 d250 d259" data-name="Frame">
+                <p class="d4 d61 d66 d141 d224 d250 d281 d308 d363">
+                  ✓
+                </p>
+              </div>
+            </div>
+            <div class="d38 d57 d71 d120 d125 d224 d250 d362" data-name="bullet-2">
+              <p class="d4 d58 d62 d67 d141 d164 d224 d272 d285 d307" dir="auto">
+                שירות אישי ומענה מהיר לפני ואחרי הרכישה לכל שאלה
+              </p>
+              <div class="d9 d38 d57 d120 d124 d224 d228 d250 d259" data-name="Frame">
+                <p class="d4 d61 d66 d141 d224 d250 d281 d308 d363">
+                  ✓
+                </p>
+              </div>
+            </div>
+            <div class="d38 d57 d71 d120 d125 d224 d250 d362" data-name="bullet-3">
+              <p class="d4 d58 d62 d67 d141 d164 d224 d272 d285 d307" dir="auto">
+                כתובת אמינה לשאלות ולהכוונה נכונה לאורך כל הדרך שלכם
+              </p>
+              <div class="d9 d38 d57 d120 d124 d224 d228 d250 d259" data-name="Frame">
+                <p class="d4 d61 d66 d141 d224 d250 d281 d308 d363">
+                  ✓
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="d14 d38 d57 d59 d79 d122 d207 d222 d224 d250 d362" data-name="testimonials-section">
+        <div class="d38 d57 d59 d71 d120 d224 d250 d362" data-name="section-header">
+          <div class="d9 d106 d224 d235 d250 d343" data-name="Rectangle"/>
+          <p class="d4 d65 d141 d165 d224 d250 d272 d294 d305 d363" dir="auto">
+            המלצות וסיפורי הצלחה
+          </p>
+          <p class="d4 d62 d67 d141 d224 d250 d273 d287 d305 d352" dir="auto">
+            אנשים אמיתיים שעברו איתי תהליך ומשתפים בתוצאות
+          </p>
+        </div>
+        <Reviews/>
+        <p class="d3 d4 d41 d42 d63 d68 d141 d224 d250 d275 d284 d305 d323 d362" dir="auto">
+          לצפייה בכל ההמלצות ב־Google
+        </p>
+      </div>
+      <div class="d19 d38 d57 d59 d74 d120 d185 d224 d250 d362" data-name="direct-shop-bridge">
+        <p class="d4 d65 d141 d163 d165 d224 d250 d272 d293 d305 d361" dir="auto">
+          יודעים מה אתם רוצים?
+        </p>
+        <p class="d4 d62 d67 d141 d224 d250 d273 d287 d305 d352" dir="auto">
+          הגעתם לכאן אחרי שהכרתם את המוצרים האיכותיים של פוראוור? אם כבר החלטתם, מוזמנים לעבור לחנות הרשמית ולהתחיל ברכישה בצורה קלה ומאובטחת.
+        </p>
+        <a class="d17 d38 d57 d122 d206 d211 d224 d233 d250" data-name="btn-direct-shop" href="https://flpil.co.il/?agent=38376" target="_blank" rel="noopener noreferrer">
+          <p class="d4 d61 d66 d141 d224 d250 d272 d284 d363" dir="auto">
+            🛒 מעבר לחנות הרשמית
+          </p>
+        </a>
+        <p class="d4 d62 d67 d141 d224 d250 d273 d281 d305 d363" dir="auto">
+          הרכישה מתבצעת באופן ישיר ומאובטח בחנות הרשמית של חברת Forever Living Products ישראל
+        </p>
+      </div>
+      <div class="d14 d38 d57 d59 d78 d122 d207 d222 d224 d250 d362" data-name="faq-section" id="faq">
+        <div class="d38 d57 d59 d71 d120 d224 d250 d362" data-name="section-header">
+          <div class="d9 d106 d224 d235 d250 d343" data-name="Rectangle"/>
+          <p class="d4 d65 d141 d165 d224 d250 d272 d294 d305 d363" dir="auto">
+            שאלות נפוצות
+          </p>
+        </div>
+        <div class="d38 d57 d59 d71 d120 d224 d250 d324" data-name="faq-accordion-list"><FAQ items={faqs.home} firstOpen /></div>
+      </div>
+      <div class="d12 d38 d57 d59 d78 d120 d207 d222 d224 d250 d362" data-name="final-cta-section">
+        <div class="d4 d38 d57 d59 d71 d120 d141 d224 d250 d305 d362" data-name="final-title-group">
+          <p class="d65 d165 d224 d250 d272 d294 d363" dir="auto">
+            לא בטוחים מה מתאים לכם?
+          </p>
+          <p class="d62 d67 d224 d250 d273 d287 d352" dir="auto">
+            בואו נעשה סדר יחד. שיחת התאמה קצרה ללא תשלום או התחייבות תעזור לכם לבחור נכון.
+          </p>
+        </div>
+        <div class="d38 d57 d72 d122 d124 d224 d250 d362" data-name="cta-action-row">
+          <a class="d22 d24 d28 d35 d38 d57 d122 d205 d211 d224 d233 d250" data-name="btn-retail-store" href="https://flpil.co.il/?agent=38376" target="_blank" rel="noopener noreferrer">
+            <p class="d4 d61 d66 d141 d224 d250 d272 d284 d363" dir="auto">
+              🛒 לרכישה בחנות הרשמית
+            </p>
+          </a>
+          <a class="d9 d38 d57 d84 d120 d124 d204 d210 d224 d233 d250" data-name="whatsapp-button" href="https://wa.me/972546707001" target="_blank" rel="noopener noreferrer">
+            <div class="d224 d250 d256" data-name="phone-call">
+              <img alt="" class="d5 d23 d116 d159 d271" src="/design/home-imgPhoneCall.svg" loading="lazy"/>
+            </div>
+            <p class="d4 d61 d66 d141 d224 d250 d284 d305 d308 d363" dir="auto">
+              💬 דברו איתי ב־WhatsApp
+            </p>
+          </a>
+        </div>
+        <div class="d8 d38 d45 d57 d59 d73 d121 d183 d224 d233 d250 d324" data-name="business-opportunity-card">
+          <div class="d38 d57 d71 d120 d224 d250" data-name="title-wrapper">
+            <p class="d4 d65 d141 d165 d224 d250 d290 d307 d308 d363" dir="auto">
+              יש כאן גם אפשרות לבנות עסק משלכם
+            </p>
+            <div class="d17 d38 d57 d122 d200 d217 d224 d241 d250" data-name="business-badge">
+              <p class="d4 d61 d66 d141 d224 d250 d272 d281 d363" dir="auto">
+                הזדמנות עסקית
+              </p>
+            </div>
+          </div>
+          <p class="d4 d62 d67 d134 d163 d224 d250 d277 d285 d307 d361" dir="auto">
+            מעוניינים בתוספת הכנסה, גמישות לעבודה מהבית וליווי עסקי צמוד? שיטה מוכחת שמאפשרת לכם לשווק את פתרונות הבריאות האיכותיים של Forever ולבנות קריירה עצמאית ויציבה.
+          </p>
+          <a class="d17 d38 d57 d122 d204 d210 d224 d233 d250" data-name="btn-business" href="/the-business-opportunity/">
+            <p class="d4 d61 d66 d141 d224 d250 d272 d283 d363" dir="auto">
+              לגלות את ההזדמנות העסקית
+            </p>
+          </a>
+        </div>
+      </div><details class="container source-details"><summary>מידע נוסף על אלוורה והליווי האישי</summary><div class="prose" set:html={body(page)} /></details>
+      
+    </div></div>
+
+

@@ -1,0 +1,109 @@
+---
+import "../styles/reference.css";
+import {body,pages} from "../lib/content";
+import type {Page} from "../lib/content";
+import ContactForm from "../components/ContactForm.astro";
+interface Props{page?:Page;}
+const page=Astro.props.page||pages.find(p=>p.kind==="about")!;
+
+import FAQ from "../components/FAQ.astro";
+import {faqs} from "../data/faqs";
+---
+
+<div class="pdf-template live-template" data-reference="about"><div class="d19 d38 d57 d59 d122 d224 d271" data-name="about-trust-page">
+      
+      <div class="d8 d38 d57 d82 d120 d185 d224 d250 d362" data-name="About-Hero">
+        <div class="d101 d224 d234 d250 d346" data-name="image 1">
+          <img alt="אסנת שמש שור" class="d5 d116 d159 d167 d192 d234 d271" src="/design/about-imgImage1.png" loading="lazy"/>
+        </div>
+        <div class="d38 d57 d59 d74 d121 d224 d250 d352" data-name="Hero-Content">
+          <div class="d9 d38 d57 d122 d202 d220 d224 d228 d250" data-name="Badge">
+            <p class="d4 d61 d66 d141 d224 d250 d283 d308 d363" dir="auto">
+              הבית של הבריאות הטבעית
+            </p>
+          </div>
+          <h1 class="d4 d65 d127 d163 d165 d224 d250 d300 d307 d308 d361" dir="auto">
+            לעשות סדר בבריאות — עם המדע שמאחורי האלוורה
+          </h1>
+          <p class="d4 d62 d67 d135 d163 d174 d224 d250 d279 d287 d307 d361" dir="auto">אני אסנת שמש שור. מאז 2005 אני מלווה אנשים בהיכרות עם האלוורה והמוצרים של Forever, מתוך הקשבה, ניסיון ויחס אישי.</p>
+        </div>
+      </div>
+      <div class="d38 d57 d59 d79 d122 d207 d222 d224 d250 d362" data-name="Our-Story">
+        <div class="d38 d57 d59 d71 d120 d224 d250 d362" data-name="SectionHeader">
+          <div class="d9 d106 d224 d235 d250 d343" data-name="Rectangle"/>
+          <h2 class="d4 d65 d141 d163 d165 d224 d250 d272 d294 d305 d361" dir="auto">
+            איך הכל התחיל? הדרך שלנו
+          </h2>
+        </div>
+        <div class="d4 d38 d57 d74 d122 d224 d250 d362" data-name="Timeline-Row">
+          <div class="d22 d24 d28 d35 d38 d57 d58 d59 d71 d121 d164 d181 d224 d231" data-name="Timeline-Box">
+            <p class="d65 d141 d165 d224 d250 d276 d293 d363">היום</p>
+            <p class="d65 d141 d165 d224 d250 d272 d287 d363" dir="auto">ממשיכים בדרך יחד</p>
+            <p class="d62 d67 d131 d163 d224 d250 d273 d283 d307 d361" dir="auto">ליווי אישי, הקשבה ושאלות גם אחרי ההיכרות והרכישה.</p>
+          </div>
+          <div class="d22 d24 d28 d35 d38 d57 d58 d59 d71 d121 d164 d181 d224 d231" data-name="Timeline-Box">
+            <p class="d65 d141 d165 d224 d250 d276 d293 d363">21+</p>
+            <p class="d65 d141 d165 d224 d250 d272 d287 d363" dir="auto">שנות ניסיון ולמידה</p>
+            <p class="d62 d67 d131 d163 d224 d250 d273 d283 d307 d361" dir="auto">היכרות מעמיקה עם עולם האלוורה ועם הצרכים השונים של כל אדם.</p>
+          </div>
+          <div class="d22 d24 d28 d35 d38 d57 d58 d59 d71 d121 d164 d181 d224 d231" data-name="Timeline-Box">
+            <p class="d65 d141 d165 d224 d250 d276 d293 d363">2005</p>
+            <p class="d65 d141 d165 d224 d250 d272 d287 d363" dir="auto">כאן הכל התחיל</p>
+            <p class="d62 d67 d131 d163 d224 d250 d273 d283 d307 d361" dir="auto">תחילת הדרך שלי עם Forever והיכרות עם עולם האלוורה.</p>
+          </div>
+        </div>
+      </div>
+      <div class="d14 d38 d57 d82 d120 d185 d224 d250 d362" data-name="Our-Approach">
+        <div class="d4 d38 d57 d59 d74 d121 d224 d250 d354" data-name="Approach-Content"><h2>הגישה שלי: קודם כל אתם</h2><div class="prose" set:html={body(page)} /></div>
+        <div class="d112 d224 d250 d344" data-name="image 2">
+          <img alt="אסנת שמש שור" class="d5 d116 d159 d167 d192 d271" src="/design/about-imgImage2.png" loading="lazy"/>
+        </div>
+      </div>
+      <div class="d38 d57 d59 d79 d122 d207 d222 d224 d250 d362" data-name="Credentials-Section">
+        <div class="d38 d57 d59 d71 d120 d224 d250 d362" data-name="SectionHeader">
+          <div class="d9 d106 d224 d235 d250 d343" data-name="Rectangle"/>
+          <p class="d4 d65 d141 d163 d165 d224 d250 d272 d294 d305 d361" dir="auto">אמון שמתחיל בשקיפות</p>
+        </div>
+        <div class="d38 d57 d74 d122 d224 d250 d362" data-name="Credentials-Grid">
+          <div class="d22 d24 d28 d35 d38 d57 d58 d59 d71 d120 d164 d181 d224 d231" data-name="Cred-Box">
+            <div class="d14 d38 d57 d120 d124 d224 d226 d250 d267" data-name="Icon-Circle">
+              <div class="d224 d250 d259" data-name="shield">
+                <img alt="" class="d5 d23 d116 d159 d271" src="/design/about-imgShield.svg" loading="lazy"/>
+              </div>
+            </div>
+            <p class="d4 d65 d141 d165 d224 d250 d272 d287 d305 d363" dir="auto">קנייה מהמקור</p>
+            <p class="d4 d62 d67 d131 d163 d224 d250 d273 d283 d305 d361" dir="auto">הרכישה מתבצעת ישירות בחנות הרשמית של חברת Forever ישראל.</p>
+          </div>
+          <div class="d22 d24 d28 d35 d38 d57 d58 d59 d71 d120 d164 d181 d224 d231" data-name="Cred-Box">
+            <div class="d14 d38 d57 d120 d124 d224 d226 d250 d267" data-name="Icon-Circle">
+              <div class="d224 d250 d259" data-name="award">
+                <img alt="" class="d5 d23 d116 d159 d271" src="/design/about-imgAward.svg" loading="lazy"/>
+              </div>
+            </div>
+            <p class="d4 d65 d141 d165 d224 d250 d272 d287 d305 d363" dir="auto">תנאים ברורים ונגישים</p>
+            <p class="d4 d62 d67 d131 d163 d224 d250 d273 d283 d305 d361" dir="auto">קישורים ישירים לתנאי המשלוח, התשלום וההחזרות של החנות הרשמית.</p>
+          </div>
+          <div class="d22 d24 d28 d35 d38 d57 d58 d59 d71 d120 d164 d181 d224 d231" data-name="Cred-Box">
+            <div class="d14 d38 d57 d120 d124 d224 d226 d250 d267" data-name="Icon-Circle">
+              <div class="d224 d250 d259" data-name="leaf">
+                <img alt="" class="d5 d23 d116 d159 d271" src="/design/about-imgLeaf.svg" loading="lazy"/>
+              </div>
+            </div>
+            <p class="d4 d65 d141 d165 d224 d250 d272 d287 d305 d363" dir="auto">יש עם מי לדבר</p>
+            <p class="d4 d62 d67 d131 d163 d224 d250 d273 d283 d305 d361" dir="auto">אסנת כאן לשאלות, להיכרות עם המוצרים ולליווי אישי לפני הרכישה ואחריה.</p>
+          </div>
+        </div>
+      </div>
+      <div class="d38 d57 d82 d122 d185 d224 d250 d362" data-name="Contact-FAQ-Section">
+        <div class="d4 d38 d57 d58 d59 d74 d121 d164 d224" data-name="FAQ-Block">
+          <p class="d65 d141 d165 d224 d250 d272 d293 d363" dir="auto">
+            שאלות נפוצות על הליווי
+          </p>
+          
+          
+        <FAQ items={faqs.contact}/></div>
+        <ContactForm compact />
+      </div>
+      
+    </div></div>
+

@@ -1,0 +1,8 @@
+---
+import {paths,shortTitle} from '../lib/content';
+import type {Page} from '../lib/content';
+interface Props {page:Page; light?:boolean; description?:string;}
+const {page,light=false,description}=Astro.props;
+const section=page.kind==='product'||page.kind==='product-category'?['מוצרי אלוורה',paths.products]:page.kind==='article'||page.kind==='blog-category'?['בלוג ומאמרים',paths.blog]:undefined;
+---
+<section class:list={['page-hero',{'light-hero':light}]}><div class="container"><nav class="breadcrumb" aria-label="מיקומך באתר"><a href="/">ראשי</a><span aria-hidden="true">/</span>{section&&<><a href={section[1]}>{section[0]}</a><span aria-hidden="true">/</span></>}<span>{shortTitle(page)}</span></nav><h1>{shortTitle(page)}</h1>{(description||page.description)&&<p>{description||page.description}</p>}</div></section>

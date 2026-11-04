@@ -1,0 +1,8 @@
+---
+import type {Page} from '../lib/content';
+import {body,design,whatsapp} from '../lib/content';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+interface Props{page:Page;}const {page}=Astro.props;
+---
+<PageHero page={page} /><section class="section"><div class="container business-intro"><div><span class="eyebrow">הצעד הבא שלכם</span><h2>דרך עצמאית.<br />ליווי אישי לאורך הדרך.</h2><p>מוזמנים להכיר את הפעילות עם Forever ולשאול את כל השאלות שחשובות לכם.</p><a class="button green" href={whatsapp} target="_blank" rel="noopener noreferrer">לשיחת היכרות עם אסנת ←</a></div><img src={design.about.imgImage1} alt="אסנת שמש שור" width="560" height="370" fetchpriority="high" /></div></section><section class="section muted"><div class="container reading-layout"><aside class="reading-sidebar"><ContactForm compact /></aside><article class="prose" set:html={body(page)} /></div></section>

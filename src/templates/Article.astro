@@ -1,0 +1,14 @@
+---
+import type {Page} from '../lib/content';
+import {paths,pages,body,related,shortTitle,reading,whatsapp,design} from '../lib/content';
+import PageCard from '../components/PageCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import {load} from 'cheerio';
+interface Props{page:Page;}const {page}=Astro.props;
+const $=load(body(page),{},false);const toc:{id:string;title:string}[]=[];$('h2,h3').each((i,e)=>{const title=$(e).text().trim();if(title){const id='section-'+i;$(e).attr('id',id);toc.push({id,title});}});
+const products=[...new Set(page.links.map(a=>a.href))].map(h=>pages.find(p=>p.path===h&&p.kind==='product')).filter((p):p is Page=>!!p).slice(0,3);
+---
+<section class="article-intro"><div class="container"><nav class="breadcrumb" aria-label="מיקומך באתר"><a href="/">ראשי</a><span>/</span><a href={paths.blog}>בלוג ומאמרים</a><span>/</span><span>{page.category}</span></nav><h1>{shortTitle(page)}</h1><p class="article-subtitle">{page.description}</p><div class="author-meta"><img src={design.home.imgOsnatPhoto} alt="" width="40" height="40" /><span>מאת אסנת שמש שור</span><span>·</span><span>{reading(page)} דקות קריאה</span></div></div></section>
+{page.image&&<div class="container"><img class="article-cover" src={page.image} alt={page.imageAlt||shortTitle(page)} width="1280" height="480" fetchpriority="high" /></div>}
+<section class="section article-reading"><div class="container reading-layout"><aside class="reading-sidebar"><div class="aside-card"><h2>תוכן העניינים</h2><nav aria-label="תוכן המאמר">{toc.length?toc.map(t=><a href={'#'+t.id}>{t.title}</a>):<a href="#article-body">למאמר המלא</a>}</nav></div><div class="aside-card dark"><h2>רוצים לעשות סדר?</h2><p>יש לכם שאלה אישית? אני כאן כדי להקשיב ולעזור לכם להכיר את האפשרויות.</p><a class="button green" href={whatsapp} target="_blank" rel="noopener noreferrer">לשיחה אישית עם אסנת ←</a></div>{products.length>0&&<div class="aside-card"><h2>מוצרים שהוזכרו במאמר</h2>{products.map(p=><a class="sidebar-product" href={p.path}><img src={p.image} alt="" width="70" height="70" loading="lazy" /><span>{shortTitle(p)} ←</span></a>)}</div>}</aside><div class="reading-main"><article class="prose" id="article-body" set:html={$.html()} /><div class="author-bio"><img src={design.home.imgOsnatPhoto} alt="אסנת שמש שור" width="90" height="90" loading="lazy" /><div><h2>נעים להכיר, אני אסנת</h2><p>מלווה אנשים בעולם האלוורה ומוצרי Forever משנת 2005. מאמינה בהקשבה, בידע ובבחירה שמתאימה לכל אדם.</p><a class="text-link" href={paths.about}>עוד עליי ←</a></div></div></div></div></section>
+<section class="section muted"><div class="container"><SectionHeading title="ממשיכים לקרוא ולגלות" /><div class="cards-grid">{related(page).map(p=><PageCard page={p} />)}</div></div></section>

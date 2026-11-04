@@ -1,0 +1,62 @@
+[
+  {
+    "id": "home",
+    "label": "Homepage",
+    "pdfPage": 1
+  },
+  {
+    "id": "category",
+    "label": "Solution category",
+    "pdfPage": 2
+  },
+  {
+    "id": "article",
+    "label": "Guide article",
+    "pdfPage": 3
+  },
+  {
+    "id": "product",
+    "label": "Product recommendations",
+    "pdfPage": 4
+  },
+  {
+    "id": "comparison",
+    "label": "Comparison",
+    "pdfPage": 5
+  },
+  {
+    "id": "about",
+    "label": "About Osnat",
+    "pdfPage": 6
+  },
+  {
+    "id": "blog",
+    "label": "Blog listing and article",
+    "pdfPage": 7
+  },
+  {
+    "id": "post",
+    "label": "Blog article",
+    "pdfPage": 7
+  },
+  {
+    "id": "thanks",
+    "label": "Thank you",
+    "pdfPage": 8
+  },
+  {
+    "id": "contact",
+    "label": "Contact",
+    "pdfPage": 9
+  },
+  {
+    "id": "notfound",
+    "label": "404",
+    "pdfPage": 10
+  },
+  {
+    "id": "signup",
+    "label": "Preferred customer signup",
+    "pdfPage": 11
+  }
+]

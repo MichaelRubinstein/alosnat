@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+import '../styles/templates.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import {design} from '../lib/content';
+import type {Page} from '../lib/content';
+interface Props{page?:Page;title?:string;description?:string;home?:boolean;noindex?:boolean;}
+const {page,title,description,home=false,noindex=false}=Astro.props;
+const pageTitle=title||page?.title||'אסנת שמש שור | Alosnat';
+const desc=description||page?.description||'פתרונות אלוורה מבית Forever Living Products, ידע וליווי אישי עם אסנת שמש שור.';
+const canonical=new URL(page?.path||Astro.url.pathname,'https://alosnat.com').href;
+const schema:Record<string,unknown>={'@context':'https://schema.org','@type':page?.kind==='article'?'Article':page?.kind==='product'?'Product':'WebPage',name:page?.heading||pageTitle,description:desc,url:canonical};
+if(page?.image)schema.image=new URL(page.image,'https://alosnat.com').href;
+if(page?.kind==='article'){schema.headline=page.heading;schema.author={'@type':'Person',name:'אסנת שמש שור',url:'https://alosnat.com/forever-living-products-osnat-shemesh-schur/'};}
+if(page?.kind==='product')schema.brand={'@type':'Brand',name:'Forever Living Products'};
+---
+<!doctype html><html lang="he" dir="rtl"><head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{pageTitle}</title><meta name="description" content={desc} /><meta name="robots" content={noindex?'noindex, follow':'index, follow'} />
+<link rel="canonical" href={canonical} /><link rel="icon" type="image/svg+xml" href={design.home.imgLeaf} /><link rel="stylesheet" href="/fonts/fonts.css" />
+<meta property="og:locale" content="he_IL" /><meta property="og:type" content={page?.kind==='article'?'article':'website'} /><meta property="og:site_name" content="Alosnat – אסנת שמש שור" /><meta property="og:title" content={pageTitle} /><meta property="og:description" content={desc} /><meta property="og:url" content={canonical} />
+{page?.image&&<meta property="og:image" content={new URL(page.image,'https://alosnat.com').href} />}<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
+</head><body class:list={{'home-page':home}}>
+<a class="skip-link" href="#main-content">דילוג לתוכן הראשי</a><Header /><main id="main-content" data-template={page?.template}><slot /></main><Footer />
+<dialog class="search-dialog" aria-labelledby="search-heading"><div class="search-top"><h2 id="search-heading">מה תרצו למצוא?</h2><button type="button" class="dialog-close" aria-label="סגירת חיפוש">×</button></div><label class="sr-only" for="site-search">חיפוש מוצרים ומאמרים</label><input id="site-search" type="search" placeholder="חיפוש מוצר, שאלה או תחום בריאות…" autocomplete="off" /><p class="search-count" role="status" aria-live="polite"></p><ul class="search-results"></ul></dialog>
+<script src="../scripts/site.ts"></script>
+</body></html>

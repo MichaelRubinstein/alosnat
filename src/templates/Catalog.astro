@@ -1,0 +1,10 @@
+---
+import type {Page} from '../lib/content';
+import {pages,shortTitle} from '../lib/content';
+import PageHero from '../components/PageHero.astro';
+import ArchiveGrid from '../components/ArchiveGrid.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CallToAction from '../components/CallToAction.astro';
+interface Props{page:Page;}const {page}=Astro.props;
+---
+<PageHero page={page} /><section class="section"><div class="container"><SectionHeading title="מוצאים את הדרך שמתאימה לכם" subtitle="כל מוצרי Forever, עם מידע מפורט וליווי אישי של אסנת" /><nav class="category-links" aria-label="קטגוריות המוצרים">{pages.filter(p=>p.kind==='product-category').map(p=><a href={p.path}>{shortTitle(p)}</a>)}</nav><ArchiveGrid items={pages.filter(p=>p.kind==='product')} /></div></section><CallToAction />

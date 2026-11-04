@@ -1,0 +1,458 @@
+[
+  {
+    "path": "/",
+    "template": "Home"
+  },
+  {
+    "path": "/part-time-full-time-job-from-home/",
+    "template": "Business"
+  },
+  {
+    "path": "/my-blog-osnat-shemesh-schur-forever-israel/",
+    "template": "Blog"
+  },
+  {
+    "path": "/contact-me/",
+    "template": "Contact"
+  },
+  {
+    "path": "/forever-living-all-products-list/",
+    "template": "Information"
+  },
+  {
+    "path": "/forever-living-products-osnat-shemesh-schur/",
+    "template": "About"
+  },
+  {
+    "path": "/the-business-opportunity/",
+    "template": "Business"
+  },
+  {
+    "path": "/my-store-in-russian-language/",
+    "template": "Information"
+  },
+  {
+    "path": "/join-now-forever-living/",
+    "template": "Signup"
+  },
+  {
+    "path": "/Blog/",
+    "template": "Blog"
+  },
+  {
+    "path": "/Blog/ten-reasons-for-drinking-alovera-gel/",
+    "template": "Article"
+  },
+  {
+    "path": "/Blog/forever-bright-why-is-our-toothpaste-so-popular/",
+    "template": "Article"
+  },
+  {
+    "path": "/Blog/pregnant-suffering-from-heartburn/",
+    "template": "Article"
+  },
+  {
+    "path": "/Blog/why-i-love-international-garlic-day/",
+    "template": "Article"
+  },
+  {
+    "path": "/Blog/why-do-you-have-bad-breath/",
+    "template": "Article"
+  },
+  {
+    "path": "/Blog/the-history-of-alovera-the-magical-plant/",
+    "template": "Article"
+  },
+  {
+    "path": "/Blog/mako-recomends-aloefirst-in-your-hospital-bag/",
+    "template": "Article"
+  },
+  {
+    "path": "/recommendations-/",
+    "template": "Testimonials"
+  },
+  {
+    "path": "/recommendations-/ניצן-שמואלי/",
+    "template": "Testimonial"
+  },
+  {
+    "path": "/recommendations-/1752/",
+    "template": "Testimonial"
+  },
+  {
+    "path": "/recommendations-/אלה-מסלר/",
+    "template": "Testimonial"
+  },
+  {
+    "path": "/recommendations-/אתי-פרידלנדר/",
+    "template": "Testimonial"
+  },
+  {
+    "path": "/recommendations-/שני-לניאדו/",
+    "template": "Testimonial"
+  },
+  {
+    "path": "/recommendations-/דר-יעל-צורגיל/",
+    "template": "Testimonial"
+  },
+  {
+    "path": "/recommendations-/הגר-מרקוס/",
+    "template": "Testimonial"
+  },
+  {
+    "path": "/recommendations-/דר-יעל-צורגיל-גונן/",
+    "template": "Testimonial"
+  },
+  {
+    "path": "/recommendations-/שרית-רוזיליו-יש-אור-בקצה-המנהרה/",
+    "template": "Testimonial"
+  },
+  {
+    "path": "/recommendations-/אסנת-הראל/",
+    "template": "Testimonial"
+  },
+  {
+    "path": "/recommendations-/הייתי-מאוד-סקפטית/",
+    "template": "Testimonial"
+  },
+  {
+    "path": "/recommendations-/חגית-גאהוזי/",
+    "template": "Testimonial"
+  },
+  {
+    "path": "/recommendations-/סימה-בירנבאום/",
+    "template": "Testimonial"
+  },
+  {
+    "path": "/products/",
+    "template": "Catalog"
+  },
+  {
+    "path": "/products/forever-kids/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/aloe-lips-soothes-dry-chapped-lips-all-year-round/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/aloe-lips-12-units-in-new-packaging/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/natures-super-food-bee-pollen-tablets/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-absorbent-c/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/aloe-cooling-lotion-for-back-pain-tired-muscles-joint-relaxation/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/argi/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/infinte-restoring-cream/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/aloefirst-an-addition-to-your-first-aid-kit/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/aloe-ever-sheild-deodorant/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-hydrating-serum/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/aloe-propolis-cream-nourishes-and-relieves-irritated-dry-and-cracked-skin/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-b12-plus/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/alo-liquid-soap/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/smoothing-exfoliator/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/gentelmans-pride-aftershave/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/infinte-by-forever-firming-serum/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/dandruff-treatment-shampoo-organic-aloe-vera-and-jojoba-without-salts/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/infinte-by-forever-hydrating-cleanser/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/aloe-bio-cellulose-mask/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-daily/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/aloe-msm-relieves-pain-and-inflammation/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/aloe-vera-and-jojoba-softening-hair-conditioner-from-forever/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-factor-r3/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/awakening-eye-cream/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/garcinia-plus-aids-in-weight-loss/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/aloe-body-lotion-for-all-skin-types/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/aloe-body-wash/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-aloe-scrub/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/bee-propolis-the-natural-antibiotics/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/best-sunscreen-for-face-and-body/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/natural-aloe-vera-gel-for-immediate-treatment-and-relaxation/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/alo-avocado-pace-and-body-soap/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-royal-jelly-relieves-tension-and-stress/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-garlic-thyme/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-fiber/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-lean-decreases-the-absorption-of-calories-from-fats-and-carbohydrates/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/aloe-activator-forever-living/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/fields-of-green-an-essential-supplement-to-a-healthy-diet/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/aloe-moisturizing-lotion/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-calcium/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/mask-powder-forever-living-products/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-bright-toothgel/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-move-for-muscle-and-joint-inflammation/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/sonya-aloe-deep-moisturinzing-cream/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-alpha-e-factor/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/lean-9-to-detoxify-the-body-without-starvation-and-fad-diets/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/peach-flavored-aloe-vera-drink-for-weight-loss-clean-9-program-alosnat/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/for-a-healthy-lifestyle-aloe-vera-with-cranberry-clean-9-program-with-alosnat/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/aloe-vera-with-cranberry-antioxidant-drink-that-really-works/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-cranberry-aloe-vera-gel-natural-antioxidants-in-one-drink/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-living-organic-alovera-drinking-pack/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-artic-see/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-ivision/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/start-your-week-with-forever-alovera-drink-bits-and-peaches/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/feel-alert-with-forever-natural-aloe-vera-drinking-gel/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/alovera-gel-mango/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-aloe-peaches/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-freedom-aloe-vera/",
+    "template": "Product"
+  },
+  {
+    "path": "/products/forever-freedom-joint-supplement/",
+    "template": "Product"
+  },
+  {
+    "path": "/rec-categories/home-rec/",
+    "template": "Testimonials"
+  },
+  {
+    "path": "/rec-categories/about-me-rec/",
+    "template": "Testimonials"
+  },
+  {
+    "path": "/Blog-Categories/forever-living-products-pregnancy-birth-childbirth/",
+    "template": "Blog"
+  },
+  {
+    "path": "/Blog-Categories/wellness/",
+    "template": "Blog"
+  },
+  {
+    "path": "/Blog-Categories/forever-living-product-list/",
+    "template": "Blog"
+  },
+  {
+    "path": "/Blog-Categories/selected-posts/",
+    "template": "Blog"
+  },
+  {
+    "path": "/Blog-Categories/the-alo-vera-plant/",
+    "template": "Blog"
+  },
+  {
+    "path": "/prodact-department/aloe-first-and-maternity-products/",
+    "template": "Category"
+  },
+  {
+    "path": "/prodact-department/aloe-vera-gel-drink/",
+    "template": "Category"
+  },
+  {
+    "path": "/prodact-department/personal-care-products/",
+    "template": "Category"
+  },
+  {
+    "path": "/prodact-department/skin-care-based-on-aloe-vera/",
+    "template": "Category"
+  },
+  {
+    "path": "/prodact-department/facial-skin-care-based-on-aloe-vera/",
+    "template": "Category"
+  },
+  {
+    "path": "/prodact-department/beehive-products/",
+    "template": "Category"
+  },
+  {
+    "path": "/prodact-department/products-for-the-elderly/",
+    "template": "Category"
+  },
+  {
+    "path": "/prodact-department/boost-the-immune-system-with-forever-living-products/",
+    "template": "Category"
+  },
+  {
+    "path": "/prodact-department/sport-health-and-wellness/",
+    "template": "Category"
+  },
+  {
+    "path": "/prodact-department/nutrition-and-supplements/",
+    "template": "Category"
+  },
+  {
+    "path": "/prodact-department/weight-management-natural-detox/",
+    "template": "Category"
+  },
+  {
+    "path": "/prodact-department/gift-boxes-forever-living-products/",
+    "template": "Category"
+  },
+  {
+    "path": "/privacy-policy/",
+    "template": "Information"
+  },
+  {
+    "path": "/site-policy/",
+    "template": "Information"
+  },
+  {
+    "path": "/accessibility/",
+    "template": "Information"
+  }
+]

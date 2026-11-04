@@ -1,0 +1,13 @@
+---
+const {compact=false}=Astro.props;
+---
+<form class:list={['contact-form', {compact}]} data-contact-form>
+  <h2>השאירו הודעה אישית</h2>
+  <label><span>שם מלא <span aria-hidden="true">*</span></span><input name="name" autocomplete="name" required placeholder="איך לפנות אליך?" /></label>
+  <label>כתובת אימייל <input name="email" type="email" autocomplete="email" placeholder="yourname@example.com" dir="auto" /></label>
+  <label><span>מספר טלפון <span aria-hidden="true">*</span></span><input name="phone" type="tel" autocomplete="tel" required placeholder="050 000 0000" dir="auto" /></label>
+  {!compact&&<label>נושא הפנייה<select name="topic"><option value="התאמה אישית">מה מעניין אותך? התאמה אישית...</option><option>מוצרי אלוורה</option><option>הצטרפות למועדון הלקוחות</option><option>הזדמנות עסקית</option><option>שאלה אחרת</option></select></label>}
+  <label>מה חשוב לך שאדע?<textarea name="message" rows="4" placeholder="מוזמנים לכתוב בקצרה, ונחשוב יחד על הדרך שמתאימה לכם."></textarea></label>
+  <p class="form-note">ההודעה תיפתח בוואטסאפ, שם תוכלו לבדוק ולשלוח אותה לאסנת.</p>
+  <button class="button green" type="submit">שליחת ההודעה בוואטסאפ <span aria-hidden="true">←</span></button>
+</form>

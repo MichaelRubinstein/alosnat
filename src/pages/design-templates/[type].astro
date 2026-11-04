@@ -1,0 +1,20 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import templates from '../../data/template-references.json';
+import Home from '../../templates/reference/home.astro';
+import Category from '../../templates/reference/category.astro';
+import Article from '../../templates/reference/article.astro';
+import Recommendations from '../../templates/reference/product.astro';
+import Comparison from '../../templates/reference/comparison.astro';
+import About from '../../templates/reference/about.astro';
+import Blog from '../../templates/reference/blog.astro';
+import Post from '../../templates/reference/post.astro';
+import Thanks from '../../templates/reference/thanks.astro';
+import Contact from '../../templates/reference/contact.astro';
+import Notfound from '../../templates/reference/notfound.astro';
+import Signup from '../../templates/reference/signup.astro';
+export function getStaticPaths(){return templates.map(t=>({params:{type:t.id},props:{template:t}}));}
+const components={home:Home,category:Category,article:Article,product:Recommendations,comparison:Comparison,about:About,blog:Blog,post:Post,thanks:Thanks,contact:Contact,notfound:Notfound,signup:Signup};
+const {template}=Astro.props;const Template=components[template.id as keyof typeof components];
+---
+<Layout title={template.label+' | Design template'} noindex><Template /></Layout>

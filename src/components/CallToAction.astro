@@ -1,0 +1,5 @@
+---
+import {whatsapp,shop,paths} from '../lib/content';
+const {business=false}=Astro.props;
+---
+<section class="section cta-section"><div class="container center"><h2>לא בטוחים מה מתאים לכם?</h2><p>בואו נעשה סדר יחד. שיחת התאמה קצרה ללא תשלום או התחייבות תעזור לכם לבחור נכון.</p><div class="button-row center"><a class="button green" href={whatsapp} target="_blank" rel="noopener noreferrer">דברו איתי ב־WhatsApp</a><a class="button white" href={shop} target="_blank" rel="noopener noreferrer">לרכישה בחנות הרשמית</a></div>{business&&<div class="business-card"><span class="tag">הזדמנות עסקית</span><h3>יש כאן גם אפשרות לבנות עסק משלכם</h3><p>מעוניינים בתוספת הכנסה, גמישות לעבודה מהבית וליווי עסקי צמוד? מוזמנים להכיר את האפשרויות ולשמוע את כל הפרטים.</p><a class="button yellow" href={paths.business}>לגלות את ההזדמנות העסקית</a></div>}</div></section>

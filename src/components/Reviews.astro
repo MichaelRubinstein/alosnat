@@ -1,0 +1,5 @@
+---
+import {pages,testimonialQuote,shortTitle,paths} from '../lib/content';
+const reviews=pages.filter(p=>p.kind==='testimonial'&&['אלה-מסלר','שני-לניאדו','שרית-רוזיליו'].some(name=>p.path.includes(name))).slice(0,3);
+---
+<div class="reviews-grid" dir="rtl">{reviews.map(p=><article class="review-card"><span class="quote-mark" aria-hidden="true">״</span><p>״{testimonialQuote(p).slice(0,230)}…״</p><a class="text-link" href={p.path}>{shortTitle(p)} ←</a></article>)}</div><div class="center section-actions"><a class="text-link" href={paths.testimonials}>לכל סיפורי הלקוחות ←</a></div>

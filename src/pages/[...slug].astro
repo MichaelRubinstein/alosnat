@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageContent from '../components/PageContent.astro';
+import {pages} from '../lib/content';
+import redirects from '../data/redirects.json';
+export function getStaticPaths(){
+  const key=(path:string)=>path.replace(/^\/+|\/+$/g,'').replace(/\/{2,}/g,'/');
+  const paths=new Map<string,any>();
+  for(const page of pages.filter(p=>p.path!=='/'))paths.set(key(page.path),{params:{slug:key(page.path)},props:{page}});
+  for(const r of redirects){const slug=key(r.from);if(slug&&!paths.has(slug))paths.set(slug,{params:{slug},props:{redirect:r.to}});}
+  // Repair the old navigation link that already returns 404 on the source site.
+  const old='prodact-department/aloe-vera-drinks';if(!paths.has(old))paths.set(old,{params:{slug:old},props:{redirect:'/prodact-department/aloe-vera-gel-drink/'}});
+  return [...paths.values()];
+}
+const {page,redirect}=Astro.props;
+---
+{redirect?<html lang="he" dir="rtl"><head><meta charset="UTF-8" /><meta http-equiv="refresh" content={'0;url='+redirect} /><link rel="canonical" href={new URL(redirect,'https://alosnat.com').href} /><meta name="robots" content="noindex, follow" /><title>מעבר לעמוד המבוקש | Alosnat</title></head><body><p><a href={redirect}>מעבר לעמוד המבוקש ←</a></p></body></html>:<Layout page={page}><PageContent page={page} /></Layout>}

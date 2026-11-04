@@ -1,0 +1,7 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Home from '../templates/Home.astro';
+import {pages} from '../lib/content';
+const page=pages.find(p=>p.kind==='home')!;
+---
+<Layout page={page} home><Home page={page} /></Layout>
