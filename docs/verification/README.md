@@ -1,4 +1,12 @@
-# Validation — 2 November 2026
+# Validation — 16 November 2026
+
+- Astro check and `npm run verify` re-run after the editorial articles, topic hubs and guides were added.
+- Static build: 298 HTML outputs, including 207 template-rendered content pages (114 imported minus 13 retired testimonials, plus 105 editorial articles under `/Blog/`) and 43 topic pages (7 hubs, 35 guides, `/solutions/`).
+- Build verification: 219 template assignments, 636 substantial narrative blocks, 240 local assets and all 43 topic pages checked (route, sitemap entry, hub-to-guide links, FAQPage JSON-LD on guides with questions). No errors or warnings. Report: `build.json`.
+- `npm run verify:http` now requests the editorial articles and topic pages as well as the imported routes: 252 requests against the local preview on port 4321, 0 failures. Report: `http.json`.
+- The 2 November entry below is kept for history.
+
+## Validation — 2 November 2026
 
 - Astro check: zero errors, warnings or hints.
 - Static build: 149 HTML outputs, including 114 content pages, 19 public alias fallbacks, 12 reference layouts, the reference gallery, the viewport review utility, the thank-you page and the custom 404.

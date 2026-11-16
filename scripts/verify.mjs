@@ -6,6 +6,8 @@ const redirects=JSON.parse(await fs.readFile('src/data/redirects.json','utf8'));
 const migrated=new Set(redirects.filter(rule=>rule.from.startsWith('/recommendations-/')).map(rule=>rule.from));
 const imported=JSON.parse(await fs.readFile('src/data/pages.json','utf8'));
 const pages=[...imported.filter(page=>!migrated.has(page.path)),...editorialPages];
+const topics=JSON.parse(await fs.readFile('src/data/topics.json','utf8'));
+const topicRoutes=[{path:'/solutions/',kind:'solutions'},...topics.flatMap(topic=>[{path:'/'+topic.slug+'/',kind:'topic',guides:(topic.guides??[]).length},...(topic.guides??[]).map(guide=>({path:'/'+topic.slug+'/'+guide.slug+'/',kind:'guide',questions:(guide.questions??[]).length}))])];
 const assignments=JSON.parse(await fs.readFile('src/data/page-templates.json','utf8'));
 assignments.push(...editorialPages.map(({path,template})=>({path,template})));
 const errors=[];const warnings=[];const files=[];const seen=new Set();let header='';let narrativeBlocks=0;
@@ -25,6 +27,16 @@ for(const page of pages){
  }catch(e){errors.push('Missing page: '+page.path+' '+e.message);}
 }
 const sitemap=await fs.readFile('dist/sitemap.xml','utf8');for(const p of pages)if(!sitemap.includes('https://alosnat.com'+p.path))errors.push('Missing sitemap URL: '+p.path);
+let topicPagesChecked=0;
+for(const route of topicRoutes){
+ try{
+  const $=load(await fs.readFile(output(route.path),'utf8'));topicPagesChecked++;
+  if(!$('main#main-content').length)errors.push('Missing main content: '+route.path);
+  if(!sitemap.includes('https://alosnat.com'+route.path))errors.push('Missing sitemap URL: '+route.path);
+  if(route.kind==='topic'){const links=new Set($('main a[href]').map((_,a)=>$(a).attr('href')).get());for(const guide of topicRoutes.filter(r=>r.kind==='guide'&&r.path.startsWith(route.path)))if(!links.has(guide.path)&&!links.has('https://alosnat.com'+guide.path))errors.push('Topic does not link its guide: '+route.path+' -> '+guide.path);}
+  if(route.kind==='guide'&&route.questions){const types=$('script[type="application/ld+json"]').map((_,e)=>$(e).text()).get().join(' ');if(!types.includes('"FAQPage"'))errors.push('Guide with questions lacks FAQPage JSON-LD: '+route.path);}
+ }catch(e){errors.push('Missing page: '+route.path+' '+e.message);}
+}
 for(const file of files){
  const raw=await fs.readFile(file,'utf8');const $=load(raw);if($('meta[http-equiv="refresh"]').length)continue;
  const reference=file.includes('design-templates');
@@ -48,5 +60,5 @@ for(const file of files){
  }
 }
 for(const p of pages.filter(p=>p.kind==='testimonial'))if(p.text.length<80)errors.push('Missing testimonial narrative: '+p.path);
-const report={created:new Date().toISOString(),contentPages:pages.length,productPages:pages.filter(p=>p.kind==='product').length,htmlOutputs:files.length,templateAssignments:assignments.length,localAssetsChecked:seen.size,narrativeBlocksChecked:narrativeBlocks,sharedHeaderConsistent:!errors.some(e=>e.includes('header')),errors:[...new Set(errors)],warnings};
+const report={created:new Date().toISOString(),contentPages:pages.length,topicPages:topicRoutes.length,topicPagesChecked,productPages:pages.filter(p=>p.kind==='product').length,htmlOutputs:files.length,templateAssignments:assignments.length,localAssetsChecked:seen.size,narrativeBlocksChecked:narrativeBlocks,sharedHeaderConsistent:!errors.some(e=>e.includes('header')),errors:[...new Set(errors)],warnings};
 await fs.mkdir('docs/verification',{recursive:true});await fs.writeFile('docs/verification/build.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));if(errors.length)process.exitCode=1;
