@@ -1,80 +1,35 @@
 ---
-import "../styles/reference.css";
-import type {Page} from "../lib/content";
-import ContactForm from "../components/ContactForm.astro";
-interface Props{page?:Page;}
-
-import FAQ from "../components/FAQ.astro";
-import {faqs} from "../data/faqs";
+import '../styles/service.css';
+import ContactForm from '../components/ContactForm.astro';
+import FAQ from '../components/FAQ.astro';
+import { faqs } from '../data/faqs';
+import { whatsapp } from '../lib/content';
 ---
-
-<div class="pdf-template live-template" data-reference="contact"><div class="d19 d38 d57 d59 d122 d224 d271" data-name="contact-osnat-page">
-      
-      <div class="d14 d38 d57 d59 d74 d120 d207 d222 d224 d250 d362" data-name="Contact-Hero">
-        <div class="d9 d106 d224 d235 d250 d343" data-name="Rectangle"/>
-        <h1 class="d4 d65 d138 d163 d165 d224 d250 d272 d299 d305 d361" dir="auto">
-          בואו נדבר על הבריאות שלכם
-        </h1>
-        <p class="d4 d62 d67 d135 d163 d224 d250 d273 d288 d305 d361" dir="auto">
-          לפעמים כל מה שצריך זה אוזן קשבת וליווי מקצועי שיעשה סדר בבלבול. השאירו פרטים ונצא למסע משותף.
-        </p>
-      </div>
-      <div class="d38 d57 d82 d122 d185 d224 d250 d362" data-name="Contact-Split-Content">
-        <ContactForm/>
-        <div class="d38 d57 d59 d77 d122 d224 d250 d345" data-name="Osnat-Info-Column">
-          <div class="d11 d38 d57 d59 d100 d122 d175 d224 d237 d250 d362" data-name="Osnat-Image">
-            <div class="d58 d162 d224 d362" data-name="Rectangle">
-              <img alt="אסנת שמש שור" class="d5 d116 d159 d167 d192 d271" src="/design/contact-imgRectangle.png" loading="lazy"/>
-            </div>
-          </div>
-          <div class="d17 d38 d57 d59 d73 d122 d183 d224 d237 d250 d362" data-name="Credentials-Box">
-            <p class="d4 d65 d141 d165 d224 d250 d272 d290 d307 d362" dir="auto">
-              אסנת שמש שור
-            </p>
-            <p class="d4 d62 d67 d133 d224 d250 d272 d285 d307 d362" dir="auto">
-              מלווה מוסמכת לבריאות טבעית משנת 2005. מתמחה בפרוטוקולים רפואיים המבוססים על אלוורה נקייה בשילוב תוספי תזונה קליניים מובחרים.
-            </p>
-            <div class="d85 d224 d250 d362" data-name="Line">
-              <div class="d5 d117">
-                <img alt="" class="d23 d159 d271" src="/design/contact-imgLine.svg" loading="lazy"/>
-              </div>
-            </div>
-            <div class="d4 d38 d57 d59 d84 d121 d141 d224 d250 d272 d284 d362 d363" data-name="Frame">
-              <p class="d61 d66 d224 d250" dir="auto">
-                שעות מענה וקבלת קהל:
-              </p>
-              <p class="d62 d67 d224 d250" dir="auto">
-                ימי א׳-ה׳: 09:00 - 18:00
-              </p>
-              <p class="d62 d67 d224 d250" dir="auto">ליווי אישי בעולם האלוורה ומוצרי Forever משנת 2005. אני כאן כדי להקשיב, להכיר את הצרכים שלכם ולעזור לכם למצוא את הדרך שמתאימה לכם.</p>
-            </div>
-          </div>
-          <div class="d14 d38 d57 d72 d120 d181 d224 d233 d250 d362" data-name="Direct-Whatsapp-CTA">
-            <a class="d9 d38 d57 d120 d124 d177 d224 d231 d250" data-name="WA-Btn" href="https://wa.me/972546707001" target="_blank" rel="noopener noreferrer">
-              <div class="d224 d250 d258" data-name="circle-x">
-                <img alt="" class="d5 d23 d116 d159 d271" src="/design/contact-imgCircleX1.svg" loading="lazy"/>
-              </div>
-            </a>
-            <div class="d4 d38 d57 d58 d59 d76 d122 d141 d164 d224 d307" data-name="Frame">
-              <p class="d61 d66 d224 d250 d272 d285 d362" dir="auto">
-                ייעוץ ישיר בוואטסאפ
-              </p>
-              <p class="d62 d67 d224 d250 d273 d283 d362" dir="auto">
-                מענה מהיר בתוך שעות בודדות: 054-670-7001
-              </p>
-            </div>
-          </div>
+<div class="service-page">
+  <section class="service-opening">
+    <div class="container service-split">
+      <div class="service-copy">
+        <h1>בואו נדבר.</h1>
+        <p>מתלבטים בין מוצרים, רוצים לדעת איך מזמינים, או יש לכם שאלה אחרי הרכישה? כתבו לי ואעזור לכם לעשות סדר.</p>
+        <div class="button-row">
+          <a class="button yellow" href={whatsapp} target="_blank" rel="noopener noreferrer">לדבר בוואטסאפ</a>
+          <a class="button outline" href="tel:+972546707001" dir="ltr">054-670-7001</a>
         </div>
+        <a class="service-email" href="mailto:osnat@alosnat.co.il" dir="ltr">osnat@alosnat.co.il</a>
       </div>
-      <div class="d14 d38 d57 d59 d79 d122 d207 d222 d224 d250 d362" data-name="FAQ-Section">
-        <div class="d38 d57 d59 d71 d120 d224 d250 d362" data-name="Frame">
-          <div class="d9 d106 d224 d235 d250 d343" data-name="Rectangle"/>
-          <p class="d4 d65 d141 d163 d165 d224 d250 d272 d294 d305 d361" dir="auto">
-            שאלות נפוצות לפני פנייה
-          </p>
-        </div>
-        <div class="d38 d57 d59 d72 d120 d224 d250 d356" data-name="FAQ-List"><FAQ items={faqs.contact}/></div>
+      <figure class="service-portrait">
+        <img src="/design/contact-imgRectangle.png" alt="אסנת שמש שור" width="640" height="640" fetchpriority="high" />
+        <figcaption>אסנת שמש שור</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container service-split service-body">
+      <div class="service-faq">
+        <h2>לפני שפונים</h2>
+        <FAQ items={faqs.contact} />
       </div>
-      
-    </div></div>
-
+      <ContactForm />
+    </div>
+  </section>
+</div>

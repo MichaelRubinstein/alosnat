@@ -1,0 +1,92 @@
+---
+import CallToAction from '../../components/CallToAction.astro';
+import ReadingOpening from '../../components/ReadingOpening.astro';
+import Layout from '../../layouts/Layout.astro';
+import { findPage, paths } from '../../lib/content';
+import { topicPhoto } from '../../lib/reading-visuals';
+import topics from '../../data/topics.json';
+import '../../styles/reading.css';
+
+export function getStaticPaths() {
+  return topics.flatMap(topic => (topic.guides ?? []).map(guide => ({
+    params: { topic: topic.slug, guide: guide.slug },
+    props: { topic, guide },
+  })));
+}
+
+const { topic, guide } = Astro.props;
+const product = 'product' in guide && guide.product;
+const productPage = product ? findPage(product.path) : undefined;
+const faqSchema = guide.questions?.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: guide.questions.map(([question, answer]) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+} : undefined;
+const topicPath = `/${topic.slug}/`;
+const siblings = (topic.guides ?? []).filter(item => item.slug !== guide.slug);
+---
+<Layout title={`${guide.title} | אלוסנת`} description={guide.answer}>
+  {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, '\u003c')} />}
+  <ReadingOpening title={guide.title} description={guide.answer} photo={topicPhoto(topic.slug)} root={{ href: '/solutions/', label: 'פתרונות' }} topic={{ href: topicPath, label: topic.title }} />
+  <div class="section reading-section">
+    <div class="container reading-spread">
+      <aside class="reading-rail">
+        <nav class="reading-index" aria-label="תוכן המדריך">
+          <h2>במדריך הזה</h2>
+          {guide.sections.map(([heading], index) => <a href={`#guide-section-${index + 1}`}>{heading}<span aria-hidden="true">↙</span></a>)}
+          {guide.questions?.length > 0 && <a href="#guide-questions">שאלות נפוצות<span aria-hidden="true">↙</span></a>}
+        </nav>
+        {product && <section class="reading-product-links">
+          <h2>מידע על המוצר</h2>
+          <a href={product.path}>
+            {productPage?.image && <img src={productPage.image} alt="" width="66" height="66" loading="lazy" />}
+            <span class="reading-product-name">{product.title}</span>
+            <span aria-hidden="true">←</span>
+          </a>
+        </section>}
+      </aside>
+      <article class="prose reading-text">
+        {guide.sections.map(([heading, paragraph], index) => (
+          <section class="guide-body"><h2 id={`guide-section-${index + 1}`}>{heading}</h2><p>{paragraph}</p></section>
+        ))}
+        {guide.questions && (
+          <section aria-labelledby="guide-questions">
+            <h2 id="guide-questions">שאלות נפוצות</h2>
+            <div class="faq-list">
+              {guide.questions.map(([question, answer]) => (
+                <details class="faq-item">
+                  <summary>{question}<span aria-hidden="true">+</span></summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+        {guide.source && <p>מקור לקריאה נוספת · <a href={guide.source}>{guide.sourceName}</a></p>}
+        {guide.slug === 'join-osnats-team' && <a class="button yellow" href={paths.contact}>לשיחת היכרות עם אסנת</a>}
+      </article>
+    </div>
+  </div>
+  <section class="section reading-recommendations" aria-labelledby="guide-related">
+    <div class="container">
+      <h2 id="guide-related">עוד בנושא {topic.title}</h2>
+      <nav class="guide-related-nav" aria-label={`עוד מדריכים בנושא ${topic.title}`}>
+        {siblings.map(item => <a href={`${topicPath}${item.slug}/`}>{item.title}<span aria-hidden="true">←</span></a>)}
+      </nav>
+      <a class="text-link guide-topic-link" href={topicPath}>לכל המדריכים בנושא {topic.title} ←</a>
+    </div>
+  </section>
+  <CallToAction />
+</Layout>
+<style>
+  .guide-body:first-child h2 { margin-block-start: 0; }
+  .guide-related-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 5vw, 72px); }
+  .guide-related-nav a { border-block-start: 1px solid var(--line); padding-block: 17px; display: flex; align-items: center; justify-content: space-between; gap: 15px; font-size: clamp(18px, 2vw, 24px); font-weight: 700; line-height: 1.35; }
+  .guide-related-nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .guide-topic-link { display: inline-block; margin-block-start: 17px; }
+  @media (max-width: 620px) { .guide-related-nav { grid-template-columns: minmax(0, 1fr); } }
+</style>

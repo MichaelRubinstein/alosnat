@@ -1,11 +1,11 @@
 {
-  "created": "2026-11-02T21:28:34.480Z",
-  "contentPages": 114,
+  "created": "2026-11-16T10:43:52.455Z",
+  "contentPages": 207,
   "productPages": 60,
-  "htmlOutputs": 149,
-  "templateAssignments": 114,
-  "localAssetsChecked": 222,
-  "narrativeBlocksChecked": 429,
+  "htmlOutputs": 298,
+  "templateAssignments": 219,
+  "localAssetsChecked": 240,
+  "narrativeBlocksChecked": 636,
   "sharedHeaderConsistent": true,
   "errors": [],
   "warnings": []

@@ -1,10 +1,19 @@
 ---
-import { media, shortTitle, excerpt } from '../lib/content';
-import type {Page} from '../lib/content';
-interface Props {page:Page; compact?:boolean;}
-const {page,compact=false}=Astro.props;
+import { media, shortTitle, excerpt, type Page } from '../lib/content';
+import { productPresentation } from '../lib/product-presentation';
+interface Props { page: Page; compact?: boolean; }
+const { page, compact = false } = Astro.props;
+const isProduct = page.kind === 'product';
+const product = isProduct ? productPresentation(page) : undefined;
+const title = product?.title ?? shortTitle(page);
+const description = product?.description ?? (excerpt(page, 125) + (excerpt(page, 126).length > 125 ? '…' : ''));
 ---
-<article class:list={['page-card',{compact,'product-card':page.kind==='product'}]} data-card data-search={`${page.heading} ${page.category} ${page.summary}`} data-category={page.category}>
-  {page.image&&<a class="card-image" href={page.path} tabindex="-1" aria-hidden="true"><img src={media(page.image)} alt="" loading="lazy" width="480" height="320" /></a>}
-  <div class="card-content"><span class="eyebrow">{page.category|| (page.kind==='article'?'מהבלוג של אסנת':'Forever Living Products')}</span><h3><a href={page.path}>{shortTitle(page)}</a></h3><p>{excerpt(page,125)}{excerpt(page,126).length>125?'…':''}</p><a class="text-link" href={page.path}>{page.kind==='article'?'לקריאת המאמר':'לפרטים נוספים'} <span aria-hidden="true">←</span></a></div>
+<article class:list={['page-card', { compact, 'product-card': isProduct }]} data-card data-search={`${title} ${page.heading} ${page.category} ${description} ${page.summary}`} data-category={page.category}>
+  {page.image && <a class="card-image" href={page.path} tabindex="-1" aria-hidden="true"><img src={media(page.image)} alt="" loading="lazy" width="480" height="320" /></a>}
+  <div class="card-content">
+    <span class="eyebrow">{page.category || (page.kind === 'article' ? 'מהבלוג של אסנת' : 'Forever Living Products')}</span>
+    <h3><a href={page.path}>{title}</a></h3>
+    <p>{description}</p>
+    <a class="text-link" href={page.path}>{page.kind === 'article' ? 'לקריאת המאמר' : 'לפרטים נוספים'} <span aria-hidden="true">←</span></a>
+  </div>
 </article>

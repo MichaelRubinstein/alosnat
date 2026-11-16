@@ -1,0 +1,31 @@
+.service-page { background: var(--cream); }
+.service-page .service-opening { background: #292522; color: #fffdf7; padding-block: clamp(32px, 6vw, 88px); }
+.service-page .service-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 6vw, 88px); }
+.service-page .service-copy h1 { font-size: clamp(45px, 6.3vw, 84px); line-height: 1.05; text-wrap: balance; }
+.service-page .service-copy p { font-size: clamp(18px, 2.1vw, 23px); margin-block: 22px; color: #fffdf1; max-width: 34ch; }
+.service-page .service-opening .outline:hover { color: var(--ink); background: white; }
+.service-page .service-opening .yellow, .service-page .signup-help .yellow { color: #251e17; }
+.service-page .service-email { display: inline-block; margin-block-start: 18px; text-decoration: underline; text-underline-offset: 4px; }
+.service-page .service-email:hover { color: var(--yellow); }
+.service-page .service-portrait { position: relative; margin: 0; }
+.service-page .service-portrait img, .service-page .service-story-photo { width: 100%; height: clamp(300px, 39vw, 510px); object-fit: cover; object-position: center 32%; border-radius: 12px; }
+.service-page .service-portrait figcaption { position: absolute; inset: auto 14px 14px auto; padding: 6px 12px; border-radius: 4px; background: #221b15db; font-weight: 650; }
+.service-page .service-body { align-items: start; }
+.service-page .service-body h2, .service-page .service-resources h2 { font-size: clamp(28px, 3.5vw, 48px); line-height: 1.13; }
+.service-page .service-body .contact-form h2 { font-size: 26px; }
+.service-page .service-faq > h2, .service-page .service-story { margin-block-end: 20px; }
+.service-page .service-story { margin-block-start: 24px; }
+.service-page .service-resources { background: var(--sage); }
+.service-page .service-resources p { margin-block-start: 14px; max-width: 35ch; font-size: 19px; }
+.service-page .service-links { display: grid; gap: 0; border-block-start: 1px solid var(--line); }
+.service-page .service-links a { display: flex; justify-content: space-between; gap: 12px; padding-block: 13px; border-block-end: 1px solid var(--line); font-weight: 700; font-size: 18px; }
+.service-page .signup-value { color: var(--yellow); display: inline-block; direction: ltr; }
+.service-page .service-steps { list-style-position: inside; padding: 0; margin: 0; }
+.service-page .service-steps li { padding-block: 15px; border-block-end: 1px solid var(--line); font-size: 19px; }
+.service-page .signup-help { display: grid; gap: 15px; justify-items: start; padding: clamp(24px, 4vw, 48px); border-radius: 12px; background: var(--sage); }
+.service-page .signup-help img { width: 112px; height: 112px; object-fit: cover; object-position: center 32%; border-radius: 50%; }
+@media (max-width: 760px) {
+  .service-page .service-split { grid-template-columns: 1fr; }
+  .service-page .service-body > .contact-form { grid-row: 1; }
+  .service-page .service-portrait img, .service-page .service-story-photo { height: clamp(270px, 75vw, 420px); }
+}

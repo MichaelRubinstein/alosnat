@@ -1,16 +1,59 @@
 ---
-import type {Page} from '../lib/content';
-import {pages,members,shortTitle,body,whatsapp,design} from '../lib/content';
-import PageHero from '../components/PageHero.astro';
+import '../styles/commerce.css';
+import type { Page } from '../lib/content';
+import { body, design, members, pages, whatsapp } from '../lib/content';
+import { catalogCategoryTitle } from '../lib/product-presentation';
 import ArchiveGrid from '../components/ArchiveGrid.astro';
-import SectionHeading from '../components/SectionHeading.astro';
 import CallToAction from '../components/CallToAction.astro';
-interface Props{page:Page;}const {page}=Astro.props;
-const items=members(page);const image=page.image||items[0]?.image||design.category.imgIntroImage;
-const others=pages.filter(p=>p.kind==='product-category'&&p.path!==page.path);
+import CommerceHero from '../components/CommerceHero.astro';
+
+interface Props { page: Page; }
+const { page } = Astro.props;
+const items = members(page);
+const title = catalogCategoryTitle(page);
+const image = page.image || items[0]?.image || design.category.imgIntroImage;
+const others = pages.filter(candidate => candidate.kind === 'product-category' && candidate.path !== page.path);
+const consult = whatsapp + '?text=' + encodeURIComponent('שלום אסנת, אשמח לשאול על מוצרים בתחום ' + title);
 ---
-<PageHero page={page} />
-<section class="section"><div class="container category-intro"><div><span class="eyebrow">מסלולי בריאות מהטבע</span><h2>מכירים את האפשרויות.<br />בוחרים מה שמתאים לכם.</h2><p>{page.summary||page.description}</p><a class="text-link" href="#category-products">למוצרים בתחום ←</a></div><div class="category-photo"><img src={image} alt={shortTitle(page)} width="560" height="380" fetchpriority="high" /></div></div></section>
-<section class="section muted" id="category-products"><div class="container"><SectionHeading title="הפתרונות שכדאי להכיר" subtitle={'מוצרי Forever בתחום '+shortTitle(page)} /><ArchiveGrid items={items} /></div></section>
-{page.bodyHtml.trim()&&<section class="section"><div class="container reading-layout"><aside class="reading-sidebar"><div class="aside-card"><h2>אני כאן בשבילכם</h2><p>אפשר להתלבט, לשאול ולהכיר את המוצרים בקצב שלכם.</p><a class="button green" href={whatsapp} target="_blank" rel="noopener noreferrer">להתאמה אישית ←</a></div></aside><article class="prose" set:html={body(page)} /></div></section>}
-<section class="section"><div class="container"><SectionHeading title="עוד מסלולים לבריאות שלכם" yellow /><nav class="category-links" aria-label="קטגוריות נוספות">{others.map(p=><a href={p.path}>{shortTitle(p)} ←</a>)}</nav></div></section><CallToAction />
+
+<div class="commerce-collection">
+  <CommerceHero
+    title={title}
+    description="הכירו את המוצרים בתחום והשוו בין האפשרויות. בעמוד של כל מוצר תמצאו פרטים וקישור למחיר ולזמינות בחנות הרשמית."
+    image={image}
+    imageAlt={page.imageAlt}
+    target={items.length ? '#category-products' : '#category-information'}
+    actionLabel={items.length ? 'לכל המוצרים' : 'פרטים והזמנות'}
+  />
+  {items.length > 0 && (
+    <section class="section commerce-assortment" id="category-products" aria-labelledby="category-products-heading">
+      <div class="container">
+        <div class="commerce-section-heading">
+          <h2 id="category-products-heading">מוצרים בתחום</h2>
+          <p>בחרו מוצר לצפייה בתמונות, בפרטים ובדרך הרכישה.</p>
+        </div>
+        <ArchiveGrid items={items} categoryFilter={false} />
+      </div>
+    </section>
+  )}
+  <section class="section commerce-category-story" id="category-information">
+    <div class="container commerce-story-layout">
+      {page.bodyHtml.trim() && <article class="prose" set:html={body(page)} />}
+      <aside class="commerce-shop-aside">
+        <img src={design.home.imgOsnatPhoto} alt="אסנת שמש שור" width="96" height="96" loading="lazy" />
+        <h2>שאלה על אחד המוצרים?</h2>
+        <p>אני אסנת. אפשר לדבר איתי על ההבדלים בין המוצרים ואיך מזמינים מהחנות הרשמית.</p>
+        <a class="button yellow" href={consult} target="_blank" rel="noopener noreferrer">לשיחה בוואטסאפ</a>
+      </aside>
+    </div>
+  </section>
+  <section class="section commerce-discovery" aria-labelledby="other-categories">
+    <div class="container">
+      <div class="commerce-section-heading"><h2 id="other-categories">עוד תחומים בחנות</h2></div>
+      <nav class="commerce-category-links" aria-label="תחומים נוספים">
+        {others.map(category => <a href={category.path}>{catalogCategoryTitle(category)} <span aria-hidden="true">←</span></a>)}
+      </nav>
+    </div>
+  </section>
+</div>
+<CallToAction />

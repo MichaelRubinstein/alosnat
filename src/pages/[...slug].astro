@@ -7,7 +7,7 @@ export function getStaticPaths(){
   const key=(path:string)=>path.replace(/^\/+|\/+$/g,'').replace(/\/{2,}/g,'/');
   const paths=new Map<string,any>();
   for(const page of pages.filter(p=>p.path!=='/'))paths.set(key(page.path),{params:{slug:key(page.path)},props:{page}});
-  for(const r of redirects){const slug=key(r.from);if(slug&&!paths.has(slug))paths.set(slug,{params:{slug},props:{redirect:r.to}});}
+  for(const r of redirects){const slug=key(r.from);if(slug&&(!paths.has(slug)||r.from.startsWith("/recommendations-/")))paths.set(slug,{params:{slug},props:{redirect:r.to}});}
   // Repair the old navigation link that already returns 404 on the source site.
   const old='prodact-department/aloe-vera-drinks';if(!paths.has(old))paths.set(old,{params:{slug:old},props:{redirect:'/prodact-department/aloe-vera-gel-drink/'}});
   return [...paths.values()];

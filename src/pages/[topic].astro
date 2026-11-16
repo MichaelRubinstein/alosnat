@@ -1,0 +1,199 @@
+---
+import CallToAction from '../components/CallToAction.astro';
+import Layout from '../layouts/Layout.astro';
+import { members, pages, paths, shortTitle, whatsapp } from '../lib/content';
+import { topicPresentation } from '../lib/topic-presentation';
+import topics from '../data/topics.json';
+
+export function getStaticPaths() {
+  return topics.map(topic => ({
+    params: { topic: topic.slug },
+    props: { topic },
+  }));
+}
+
+const { topic } = Astro.props;
+const category = topic.slug === 'postpartum-recovery' ? 'היריון ולידה' : topic.title;
+const visual = topicPresentation[topic.slug];
+const catalog = pages.find(page => page.path === visual?.catalog);
+const productPaths = (topic.guides ?? []).flatMap(guide => 'product' in guide && guide.product ? [guide.product.path] : []);
+const shelf = catalog ? members(catalog) : [];
+const guideProducts = productPaths.flatMap(path => pages.find(page => page.path === path) ?? []);
+const nutritionProducts = [
+  { path: '/products/forever-daily/', label: 'פוראוור דיילי' },
+  { path: '/products/forever-artic-see/', label: 'פוראוור סופר אומגה 3' },
+  { path: '/products/forever-calcium/', label: 'פוראוור קלציום' },
+];
+const featured = topic.slug === 'boosting-immunity-naturally-guide'
+  ? nutritionProducts.flatMap(({ path, label }) => {
+    const product = pages.find(page => page.path === path);
+    return product ? [{ ...product, label }] : [];
+  })
+  : [...new Map([...guideProducts, ...shelf].filter(page => page.image).map(page => [page.path, page])).values()]
+      .slice(0, 3).map(page => ({ ...page, label: shortTitle(page) }));
+const guides = topic.guides ?? [];
+const [leadGuide, ...otherGuides] = guides;
+const reading = pages.filter(page => page.kind === 'article' && page.category === category);
+---
+<Layout title={`${topic.title} | אסנת שמש שור`} description={topic.description}>
+  <section class="topic-hero">
+    <picture class="topic-hero-media">
+      {visual.smallImage && <source media="(max-width: 760px)" srcset={visual.smallImage} />}
+      <img src={visual.image} alt="" width="1440" height="960" fetchpriority="high" />
+    </picture>
+    <div class="container topic-hero-inner">
+      <div>
+      <nav class="breadcrumb" aria-label="מיקומך באתר">
+        <a href="/">ראשי</a><span aria-hidden="true">/</span>
+        <a href="/solutions/">מדריכים לפי נושא</a><span aria-hidden="true">/</span>
+        <span>{topic.title}</span>
+      </nav>
+      <h1>{topic.title}</h1>
+      <p>{topic.description}</p>
+      <div class="button-row">
+        <a class="button yellow" href={visual.catalog ? '#topic-products' : paths.contact}>{visual.catalog ? 'להכיר את המוצרים' : 'לשיחת היכרות עם אסנת'}</a>
+        <a class="button outline" href="#topic-guides">למדריכים בנושא</a>
+      </div>
+      </div>
+
+    </div>
+  </section>
+  {leadGuide && (
+    <section class="section topic-guide-section" id="topic-guides" aria-labelledby="topic-guide-heading">
+      <div class="container">
+        <h2 id="topic-guide-heading">מדריכים בנושא {topic.title}</h2>
+        <div class="topic-guide-layout">
+          <a class="lead-guide" href={`/${topic.slug}/${leadGuide.slug}/`}>
+            <img src={visual.featureImage} alt="" loading="lazy" width="720" height="480" />
+            <div class="lead-guide-copy">
+              <h3>{leadGuide.title}</h3>
+              <p>{leadGuide.answer}</p>
+              <span>למדריך המלא <span aria-hidden="true">←</span></span>
+            </div>
+          </a>
+          <div class="topic-guide-list">
+            {otherGuides.map(guide => (
+              <a class="topic-guide-link" href={`/${topic.slug}/${guide.slug}/`}>
+                <span><strong>{guide.title}</strong><small>{guide.answer}</small></span>
+                <span class="guide-arrow" aria-hidden="true">←</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+  {visual.catalog && (
+    <section class="section muted" id="topic-products" aria-labelledby="topic-product-heading">
+      <div class="container">
+        <h2 id="topic-product-heading">מוצרי פוראוור בתחום</h2>
+        {featured.length > 0 && (
+          <div class="topic-shelf">
+            {featured.map(product => (
+              <a class="shelf-product" href={product.path}>
+                <span class="shelf-photo"><img src={product.image} alt="" loading="lazy" width="320" height="320" /></span>
+                <span class="shelf-label"><strong>{product.label}</strong><span aria-hidden="true">←</span></span>
+              </a>
+            ))}
+          </div>
+        )}
+        <div class="button-row">
+          <a class="button yellow" href={visual.catalog}>לכל המוצרים בתחום</a>
+          <a class="button outline" href={whatsapp} target="_blank" rel="noopener noreferrer">לשאלה לאסנת בוואטסאפ</a>
+        </div>
+      </div>
+    </section>
+  )}
+  {reading.length > 0 && (
+    <section class="container content-section" aria-labelledby="topic-reading">
+      <h2 id="topic-reading">מאמרים בנושא {topic.title}</h2>
+      <ul class="topic-reading">
+        {reading.map(page => <li><a href={page.path}>{shortTitle(page)} <span aria-hidden="true">←</span></a></li>)}
+      </ul>
+    </section>
+  )}
+  {topic.quotes && (
+    <section class="container content-section">
+      <h2>מה מספרים על הליווי של אסנת</h2>
+      <div class="cards-grid">
+        {topic.quotes.map(quote => (
+          <figure class="review-card">
+            <blockquote><p>״{quote.text}״</p></blockquote>
+            <figcaption>{quote.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+  {topic.sections && (
+    <article class="container narrow prose content-section">
+      {topic.sections.map(([heading, paragraph]) => (
+        <section><h2>{heading}</h2><p>{paragraph}</p></section>
+      ))}
+      <div class="button-row">
+        <a class="button yellow" href={paths.contact}>לקביעת שיחת היכרות</a>
+        <a class="button outline" href={paths.business}>עוד על העבודה עם פוראוור</a>
+      </div>
+    </article>
+  )}
+  <CallToAction />
+</Layout>
+<style>
+  .topic-hero { position: relative; isolation: isolate; background: #262321; color: white; }
+  .topic-hero-media, .topic-hero::after { position: absolute; inset: 0; z-index: -1; }
+  .topic-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+  .topic-hero::after { content: ''; background: linear-gradient(270deg, #201b16f5 0%, #241d16cf 29%, #241d1660 58%, #241d1610 85%); }
+  .topic-hero-inner { display: grid; align-items: end; min-height: clamp(435px, 55vw, 640px); padding-block: clamp(36px, 7vw, 92px); }
+  .topic-hero-inner > div { max-width: 550px; }
+  .topic-hero h1 { font-size: clamp(46px, 7vw, 92px); line-height: 1.03; text-wrap: balance; }
+  .topic-hero p { color: #fff; margin-block: 18px 26px; font-size: clamp(18px, 2vw, 23px); max-width: 35ch; }
+  .topic-hero .breadcrumb { color: #fff; }
+  .topic-hero .breadcrumb a:hover { color: var(--yellow); }
+  .topic-hero .outline:hover { background: white; color: var(--ink); }
+  .topic-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 38px); margin-block: 24px; }
+  .shelf-product { border-block-end: 1px solid var(--line); }
+  .shelf-photo { display: grid; place-items: center; aspect-ratio: 1.38; padding: 18px; border-radius: 10px; background: #fffdfa; }
+  .shelf-photo img { height: 100%; max-height: 230px; width: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .shelf-label { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 15px; }
+  .shelf-label strong { font-size: 20px; line-height: 1.3; }
+  .topic-reading { list-style: none; padding: 0; margin: 24px 0 0; columns: 2; column-gap: clamp(25px, 6vw, 84px); }
+  .topic-reading li { break-inside: avoid; border-block-end: 1px solid var(--line); }
+  .topic-reading a { display: flex; justify-content: space-between; gap: 16px; padding-block: 12px; font-size: 18px; font-weight: 650; }
+  .topic-reading a span { color: var(--green-dark); }
+  @media (max-width: 760px) {
+    .topic-hero::after { background: linear-gradient(0deg, #201b16fa 0%, #241d16b5 46%, #241d1630 100%); }
+    .topic-hero-inner { min-height: 490px; }
+    .topic-shelf { grid-template-columns: 1fr; }
+    .shelf-photo { aspect-ratio: 1.6; }
+    .topic-reading { columns: 1; }
+  }
+  .review-card, .review-card blockquote { margin: 0; }
+  .review-card { min-height: 0; }
+  .cards-grid { margin-block-start: 24px; }
+  .button-row { margin-block-start: 20px; }
+  .topic-guide-section { background: var(--cream); }
+  .topic-guide-section h2 { font-size: clamp(28px, 4vw, 46px); margin-block-end: 30px; }
+  .topic-guide-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 70px); align-items: stretch; }
+  .lead-guide { position: relative; isolation: isolate; display: grid; align-items: end; min-height: 460px; border-radius: 16px; overflow: hidden; color: white; background: var(--ink); }
+  .lead-guide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; z-index: -2; transition: transform .4s ease; }
+  .lead-guide::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 12%, rgb(25 20 16 / .64) 55%, rgb(25 20 16 / .97)); }
+  .lead-guide-copy { padding: clamp(22px, 4vw, 46px); }
+  .lead-guide h3 { font-size: clamp(26px, 3vw, 39px); }
+  .lead-guide p { color: #fff; margin-block: 12px 20px; }
+  .lead-guide-copy > span { color: var(--yellow); font-weight: 700; }
+  .lead-guide:hover { color: white; }
+  .lead-guide:hover img { transform: scale(1.04); }
+  .topic-guide-list { display: flex; flex-direction: column; justify-content: center; border-block-start: 1px solid var(--line); }
+  .topic-guide-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding-block: 18px; border-block-end: 1px solid var(--line); }
+  .topic-guide-link strong { display: block; font-size: clamp(18px, 2vw, 23px); line-height: 1.3; }
+  .topic-guide-link small { display: block; margin-block-start: 7px; font-size: 15px; }
+  .guide-arrow { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; }
+  .topic-guide-link:hover .guide-arrow { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+  @media (max-width: 760px) {
+    .topic-guide-layout { grid-template-columns: 1fr; }
+    .lead-guide { min-height: 370px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lead-guide img { transition: none; }
+  }
+</style>

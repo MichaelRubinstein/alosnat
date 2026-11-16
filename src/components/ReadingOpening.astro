@@ -1,0 +1,50 @@
+---
+import { paths } from '../lib/content';
+import { authorPortrait } from '../lib/reading-visuals';
+
+interface Props {
+  title: string;
+  description: string;
+  photo: { src: string; srcset?: string };
+  alt?: string;
+  root?: { href: string; label: string };
+  topic?: { href: string; label: string };
+  duration?: number;
+}
+const { title, description, photo, alt = '', root = { href: paths.blog, label: 'מדריכים ומאמרים' }, topic, duration } = Astro.props;
+---
+<header class="reading-opening">
+  <div class="container opening-inner">
+    <div class="opening-copy">
+      <nav class="breadcrumb" aria-label="מיקומך באתר">
+        <a href="/">ראשי</a><span aria-hidden="true">/</span>
+        <a href={root.href}>{root.label}</a>
+        {topic && <><span aria-hidden="true">/</span><a href={topic.href}>{topic.label}</a></>}
+      </nav>
+      <h1>{title}</h1>
+      <p>{description}</p>
+      {duration && <div class="opening-author">
+        <img src={authorPortrait} alt="" width="42" height="42" />
+        <a href={paths.about}>אסנת שמש שור</a><span aria-hidden="true">·</span><span>{duration} דקות קריאה</span>
+      </div>}
+      <slot />
+    </div>
+    <img class="opening-photo" src={photo.src} srcset={photo.srcset} sizes="(max-width: 800px) 92vw, 46vw" alt={alt} fetchpriority="high" width="960" height="780" />
+  </div>
+</header>
+<style>
+  .reading-opening { background: #f5efdf; color: var(--ink); }
+  .opening-inner { display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: center; padding-block: clamp(35px, 6vw, 88px); }
+  .opening-copy { min-width: 0; }
+  .opening-copy .breadcrumb { margin-block: 0 28px; flex-wrap: wrap; }
+  h1 { font-size: clamp(33px, 4.15vw, 65px); line-height: 1.12; text-wrap: balance; }
+  p { font-size: clamp(18px, 2vw, 23px); line-height: 1.65; max-width: 42ch; margin-block: 22px 0; }
+  .opening-photo { width: 100%; height: clamp(310px, 42vw, 520px); object-fit: cover; object-position: center 42%; border-radius: 6px 62px 6px 6px; }
+  .opening-author { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-block-start: 27px; font-size: 14px; font-weight: 650; }
+  .opening-author img { object-fit: cover; object-position: center 29%; border-radius: 50%; }
+  @media (max-width: 800px) {
+    .opening-inner { grid-template-columns: 1fr; }
+    .opening-copy .breadcrumb { margin-block-end: 17px; }
+    .opening-photo { height: clamp(225px, 65vw, 340px); border-start-end-radius: 36px; }
+  }
+</style>

@@ -1,10 +1,59 @@
 ---
-import type {Page} from '../lib/content';
-import {pages,shortTitle} from '../lib/content';
-import PageHero from '../components/PageHero.astro';
+import '../styles/commerce.css';
+import type { Page } from '../lib/content';
+import { design, pages } from '../lib/content';
+import { catalogCategoryTitle } from '../lib/product-presentation';
 import ArchiveGrid from '../components/ArchiveGrid.astro';
-import SectionHeading from '../components/SectionHeading.astro';
 import CallToAction from '../components/CallToAction.astro';
-interface Props{page:Page;}const {page}=Astro.props;
+import CommerceHero from '../components/CommerceHero.astro';
+
+const products = pages.filter(item => item.kind === 'product');
+const categories = pages.filter(item => item.kind === 'product-category');
+const featuredCategories = [
+  '/prodact-department/aloe-vera-gel-drink/',
+  '/prodact-department/skin-care-based-on-aloe-vera/',
+  '/prodact-department/nutrition-and-supplements/',
+];
+const categoryHighlights = featuredCategories
+  .map(path => categories.find(category => category.path === path))
+  .filter((category): category is Page => !!category);
 ---
-<PageHero page={page} /><section class="section"><div class="container"><SectionHeading title="מוצאים את הדרך שמתאימה לכם" subtitle="כל מוצרי Forever, עם מידע מפורט וליווי אישי של אסנת" /><nav class="category-links" aria-label="קטגוריות המוצרים">{pages.filter(p=>p.kind==='product-category').map(p=><a href={p.path}>{shortTitle(p)}</a>)}</nav><ArchiveGrid items={pages.filter(p=>p.kind==='product')} /></div></section><CallToAction />
+
+<div class="commerce-collection">
+  <CommerceHero
+    title="מוצרי האלוורה של פוראוור"
+    description="משקאות אלוורה, טיפוח ותוספי תזונה. הכירו את המוצרים, השוו בין האפשרויות ועברו לחנות הרשמית למחיר ולזמינות."
+    image={design.home.imgHeroMainPhoto}
+    target="#catalog-products"
+    catalog
+  />
+  <section class="section commerce-discovery" aria-labelledby="catalog-categories">
+    <div class="container">
+      <div class="commerce-section-heading">
+        <h2 id="catalog-categories">בחרו תחום שמעניין אתכם</h2>
+        <p>לחצו על תמונה כדי לראות את המוצרים בתחום.</p>
+      </div>
+      <div class="commerce-collections">
+        {categoryHighlights.map((category, index) => (
+          <a href={category.path} class="commerce-collection-link">
+            <img src={['/design/home-imgRectangle1.png', '/design/home-imgRectangle.png', '/design/home-imgRectangle2.png'][index]} alt="" width="480" height="400" loading="lazy" decoding="async" />
+            <div><span>{['משקאות אלוורה', 'טיפוח העור', 'תוספי תזונה'][index]}</span><span aria-hidden="true">←</span></div>
+          </a>
+        ))}
+      </div>
+      <nav class="commerce-category-links" aria-label="כל תחומי המוצרים">
+        {categories.filter(category => !featuredCategories.includes(category.path)).map(category => <a href={category.path}>{catalogCategoryTitle(category)} <span aria-hidden="true">←</span></a>)}
+      </nav>
+    </div>
+  </section>
+  <section class="section commerce-assortment" id="catalog-products" aria-labelledby="catalog-products-heading">
+    <div class="container">
+      <div class="commerce-section-heading">
+        <h2 id="catalog-products-heading">כל מוצרי פוראוור</h2>
+        <p>חפשו לפי שם או סננו לפי תחום.</p>
+      </div>
+      <ArchiveGrid items={products} />
+    </div>
+  </section>
+</div>
+<CallToAction />

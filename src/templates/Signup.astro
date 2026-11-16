@@ -1,328 +1,53 @@
 ---
-import "../styles/reference.css";
-import {body,pages} from "../lib/content";
-import type {Page} from "../lib/content";
-interface Props{page?:Page;}
-const page=Astro.props.page||pages.find(p=>p.kind==="signup")!;
+import '../styles/service.css';
+import FAQ from '../components/FAQ.astro';
+import { faqs } from '../data/faqs';
+import { body, pages, shop, whatsapp } from '../lib/content';
+import type { Page } from '../lib/content';
 
-import FAQ from "../components/FAQ.astro";
-import {faqs} from "../data/faqs";
+interface Props { page?: Page; }
+const page = Astro.props.page ?? pages.find(page => page.kind === 'signup')!;
+const registration = 'https://flpil.co.il/join-forever/?agent=38376';
 ---
-
-<div class="pdf-template live-template" data-reference="signup"><div class="d19 d38 d57 d59 d122 d224 d271" data-name="preferred-customer-signup-page">
-      
-      <div class="d21 d38 d57 d69 d82 d111 d120 d175 d185 d224 d250 d309 d362" data-name="hero">
-        <div class="d5 d57 d96 d120 d124 d146 d310 d329">
-          <div class="d60 d225">
-            <div class="d93 d224 d328" data-name="aloe-leaf-decorative">
-              <div class="d5 d118">
-                <img alt="" class="d23 d159 d271" src="/design/signup-imgAloeLeafDecorative.svg" loading="lazy"/>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="d5 d57 d98 d120 d124 d142 d312 d332">
-          <div class="d0 d60">
-            <div class="d93 d224 d328" data-name="aloe-leaf-decorative">
-              <div class="d5 d118">
-                <img alt="" class="d23 d159 d271" src="/design/signup-imgAloeLeafDecorative1.svg" loading="lazy"/>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="d38 d57 d107 d120 d124 d224 d250 d349" data-name="hero-visual">
-          <div class="d105 d224 d237 d250 d348" data-name="hero-image">
-            <img alt="אלוורה ובריאות מהטבע" class="d5 d116 d159 d167 d192 d237 d271" src="/design/signup-imgHeroImage.png" loading="lazy"/>
-          </div>
-        </div>
-        <div class="d38 d57 d58 d59 d75 d121 d164 d224" data-name="hero-content">
-          <div class="d9 d38 d57 d122 d202 d220 d224 d228 d250" data-name="badge-tag">
-            <p class="d4 d61 d66 d141 d224 d250 d283 d308 d363" dir="auto">
-              הטבת הצטרפות מיוחדת
-            </p>
-          </div>
-          <h1 class="d4 d65 d126 d163 d165 d224 d250 d272 d301 d307 d361">
-            <span class="d140 d160" dir="auto" style="display:block">
-              רוצים לקבל 5% הנחה
-            </span>
-            <span class="d140" dir="auto" style="display:block">
-              כבר מהרכישה הראשונה?
-            </span>
-          </h1>
-          <p class="d4 d62 d67 d136 d163 d224 d250 d273 d288 d307 d361" dir="auto">
-            מצטרפים כלקוח מועדף (Preferred Customer) של Forever Living ללא כל התחייבות, ונהנים מחיסכון מיידי על כל מוצרי האלוורה הרשמיים והאיכותיים.
-          </p>
-          <div class="d4 d38 d57 d59 d71 d121 d141 d224 d250 d362" data-name="Frame">
-            <a class="d9 d38 d43 d57 d59 d80 d120 d124 d206 d212 d224 d234 d250 d305 d308 d336 d363" data-name="primary-button" href="https://flpil.co.il/join-forever/?agent=38376" target="_blank" rel="noopener noreferrer">
-              <p class="d61 d66 d224 d250 d287" dir="auto">
-                להצטרפות וקבלת 5% הנחה
-              </p>
-              <p class="d62 d67 d173 d224 d250 d281" dir="auto">
-                מעבר לחנות Forever הרשמית
-              </p>
-            </a>
-            <p class="d62 d67 d163 d224 d250 d273 d282 d307 d361" dir="auto">
-              * ההרשמה והרכישה מתבצעות בביטחון מלא בחנות הרשמית של Forever Living.
-            </p>
-          </div>
+<div class="service-page">
+  <section class="service-opening">
+    <div class="container service-split">
+      <div class="service-copy">
+        <h1>מצטרפים ומקבלים <span class="signup-value">5%</span> הנחה.</h1>
+        <p>הצטרפו כלקוחות מועדפים של פוראוור ישראל. ההרשמה בחינם וללא התחייבות, וההנחה כפופה לתנאי החנות.</p>
+        <div class="button-row">
+          <a class="button yellow" href={registration} target="_blank" rel="noopener noreferrer">להרשמה באתר פוראוור</a>
+          <a class="button outline" href={shop} target="_blank" rel="noopener noreferrer">כבר רשומים? לחנות הרשמית</a>
         </div>
       </div>
-      <div class="d16 d38 d57 d59 d74 d120 d124 d207 d219 d224 d250 d362" data-name="discount-highlight">
-        <div class="d17 d38 d47 d57 d59 d120 d124 d224 d242 d250 d255" data-name="highlight-badge">
-          <p class="d4 d65 d141 d165 d224 d250 d272 d303 d363">
-            5%
-          </p>
-        </div>
-        <p class="d4 d65 d141 d163 d165 d224 d250 d272 d292 d305 d361" dir="auto">
-          הנחה אוטומטית כבר מהרכישה הראשונה שלכם
-        </p>
-        <p class="d4 d62 d67 d141 d163 d224 d250 d273 d285 d305 d361" dir="auto">
-          ללא אותיות קטנות וללא דמי מנוי שנתיים. פשוט פותחים חשבון וקונים חכם.
-        </p>
+      <figure class="service-portrait service-signup-photo">
+        <img src="/design/signup-imgHeroImage.png" alt="" width="640" height="640" fetchpriority="high" />
+      </figure>
+    </div>
+  </section>
+  <section class="section service-resources">
+    <div class="container service-split">
+      <div><h2>כך מתחילים</h2><p>אפשר לעבור להרשמה ולרכישה ישירות באתר פוראוור ישראל. אם ההרשמה לא הצליחה וייתכן שכבר יש לכם חשבון, כתבו לי לפני פתיחת חשבון נוסף.</p></div>
+      <ol class="service-steps">
+        <li>ממלאים פרטים בטופס ההרשמה הרשמי.</li>
+        <li>נכנסים לחנות בחשבון האישי.</li>
+        <li>בודקים את המחיר וההנחה לפני התשלום.</li>
+      </ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container service-split service-body">
+      <div class="service-faq">
+        <h2>שאלות על ההצטרפות</h2>
+        <FAQ items={faqs.signup} />
+        <details class="source-details"><summary>כל הפרטים על ההצטרפות</summary><div class="prose" set:html={body(page)} /></details>
       </div>
-      <div class="d38 d57 d59 d79 d122 d207 d222 d224 d250 d362" data-name="why-join">
-        <div class="d38 d57 d59 d71 d120 d224 d250 d362" data-name="Frame">
-          <div class="d9 d106 d224 d235 d250 d343" data-name="Rectangle"/>
-          <p class="d4 d65 d141 d163 d165 d224 d250 d272 d294 d305 d361" dir="auto">
-            למה כדאי לכם להצטרף אלינו?
-          </p>
-          <p class="d4 d62 d67 d141 d163 d224 d250 d273 d287 d305 d361" dir="auto">
-            הנה הסיבות לכך שאלפי לקוחות כבר עשו את הצעד הזה
-          </p>
-        </div>
-        <div class="d38 d57 d74 d122 d224 d250 d362" data-name="benefits-grid">
-          <div class="d22 d24 d28 d35 d38 d56 d57 d58 d59 d72 d122 d164 d181 d224 d233 d247" data-name="benefit-card">
-            <div class="d38 d57 d122 d200 d220 d224 d228 d250" data-name="badge-number">
-              <p class="d4 d65 d141 d165 d224 d250 d272 d285 d363">
-                01
-              </p>
-            </div>
-            <div class="d4 d38 d57 d59 d84 d122 d224 d250 d307 d362" data-name="Frame">
-              <p class="d65 d141 d165 d224 d250 d272 d287 d362" dir="auto">
-                5% הנחה מיידית
-              </p>
-              <p class="d62 d67 d128 d224 d250 d273 d284 d362" dir="auto">
-                חיסכון אמיתי על כל סל הקניות שלכם כבר מהרגע הראשון
-              </p>
-            </div>
-          </div>
-          <div class="d22 d24 d28 d35 d38 d56 d57 d58 d59 d72 d122 d164 d181 d224 d233 d247" data-name="benefit-card">
-            <div class="d38 d57 d122 d200 d220 d224 d228 d250" data-name="badge-number">
-              <p class="d4 d65 d141 d165 d224 d250 d272 d285 d363">
-                02
-              </p>
-            </div>
-            <div class="d4 d38 d57 d59 d84 d122 d224 d250 d307 d362" data-name="Frame">
-              <p class="d65 d141 d165 d224 d250 d272 d287 d362" dir="auto">
-                ללא דמי רישום
-              </p>
-              <p class="d62 d67 d128 d224 d250 d273 d284 d362" dir="auto">
-                הצטרפות נקייה, שקופה וחינמית לחלוטין למועדון הלקוחות
-              </p>
-            </div>
-          </div>
-          <div class="d22 d24 d28 d35 d38 d56 d57 d58 d59 d72 d122 d164 d181 d224 d233 d247" data-name="benefit-card">
-            <div class="d38 d57 d122 d200 d220 d224 d228 d250" data-name="badge-number">
-              <p class="d4 d65 d141 d165 d224 d250 d272 d285 d363">
-                03
-              </p>
-            </div>
-            <div class="d4 d38 d57 d59 d84 d122 d224 d250 d307 d362" data-name="Frame">
-              <p class="d65 d141 d165 d224 d250 d272 d287 d362" dir="auto">
-                קונים מתי שמתאים
-              </p>
-              <p class="d62 d67 d128 d224 d250 d273 d284 d362" dir="auto">
-                אין מינימום הזמנה חודשי ואין כל דרישה לרכישות חוזרות מאולצות
-              </p>
-            </div>
-          </div>
-          <div class="d22 d24 d28 d35 d38 d56 d57 d58 d59 d72 d122 d164 d181 d224 d233 d247" data-name="benefit-card">
-            <div class="d38 d57 d122 d200 d220 d224 d228 d250" data-name="badge-number">
-              <p class="d4 d65 d141 d165 d224 d250 d272 d285 d363">
-                04
-              </p>
-            </div>
-            <div class="d4 d38 d57 d59 d84 d122 d224 d250 d307 d362" data-name="Frame">
-              <p class="d65 d141 d165 d224 d250 d272 d287 d362" dir="auto">
-                תוקף קבוע
-              </p>
-              <p class="d62 d67 d128 d224 d250 d273 d284 d362" dir="auto">
-                החשבון שלכם נשאר פעיל ללא צורך בחידוש שנתי או בירוקרטיה
-              </p>
-            </div>
-          </div>
-          <div class="d22 d24 d28 d35 d38 d56 d57 d58 d59 d72 d122 d164 d181 d224 d233 d247" data-name="benefit-card">
-            <div class="d38 d57 d122 d200 d220 d224 d228 d250" data-name="badge-number">
-              <p class="d4 d65 d141 d165 d224 d250 d272 d285 d363">
-                05
-              </p>
-            </div>
-            <div class="d4 d38 d57 d59 d84 d122 d224 d250 d307 d362" data-name="Frame">
-              <p class="d65 d141 d165 d224 d250 d272 d287 d362" dir="auto">
-                ליווי אישי מקיף
-              </p>
-              <p class="d62 d67 d128 d224 d250 d273 d284 d362" dir="auto">
-                גישה ישירה אליי להתאמה מדויקת של פרוטוקול השימוש
-              </p>
-            </div>
-          </div>
-        </div>
+      <div class="signup-help">
+        <img src="/media/home/osnat-720.webp" alt="אסנת שמש שור" width="180" height="180" loading="lazy" />
+        <h2>צריך עזרה בהרשמה?</h2>
+        <p>כתבו לי מה קרה ואעזור לכם לבדוק איך להמשיך.</p>
+        <a class="button yellow" href={whatsapp} target="_blank" rel="noopener noreferrer">לדבר עם אסנת בוואטסאפ</a>
       </div>
-      <div class="d22 d38 d57 d82 d120 d207 d223 d224 d250 d362" data-name="personal-branding">
-        <div class="d4 d38 d57 d58 d59 d74 d121 d164 d224 d307" data-name="branding-content">
-          <p class="d65 d141 d165 d224 d250 d272 d297 d362" dir="auto">
-            והכי חשוב – יש לכם אותי
-          </p>
-          <p class="d62 d67 d135 d224 d250 d273 d287 d362" dir="auto">
-            יותר מסתם הנחה – יש לכם כתובת מקצועית ואמיתית לכל שאלה. עם מעל 21 שנות ניסיון מעשי בליווי לקוחות לבריאות טבעית, אני כאן כדי לעזור לכם לבחור את המוצרים המדויקים ביותר עבורכם ולתמוך בכם גם לאחר הרכישה.
-          </p>
-          <div class="d38 d57 d59 d61 d66 d71 d121 d141 d224 d250 d275 d285 d362" data-name="Frame">
-            <p class="d224 d250 d362" dir="auto">
-              ✓ 21+ שנות ניסיון ומומחיות מוכחת
-            </p>
-            <p class="d224 d250 d362" dir="auto">
-              ✓ ליווי אישי ופרוטוקול שימוש מותאם אישית
-            </p>
-            <p class="d224 d250 d362" dir="auto">
-              ✓ זמינות מלאה בוואטסאפ לכל התייעצות
-            </p>
-          </div>
-        <details class="source-details"><summary>כל הפרטים על ההצטרפות</summary><div class="prose" set:html={body(page)} /></details></div>
-        <div class="d16 d38 d57 d104 d122 d175 d224 d237 d250 d342" data-name="branding-photo">
-          <div class="d58 d115 d164 d224" data-name="Rectangle">
-            <img alt="אסנת שמש שור" class="d5 d116 d159 d167 d192 d271" src="/design/signup-imgRectangle.png" loading="lazy"/>
-          </div>
-        </div>
-      </div>
-      <div class="d19 d38 d57 d59 d79 d122 d207 d222 d224 d250 d362" data-name="how-to-join">
-        <div class="d38 d57 d59 d71 d120 d224 d250 d362" data-name="Frame">
-          <div class="d9 d106 d224 d235 d250 d343" data-name="Rectangle"/>
-          <p class="d4 d65 d141 d163 d165 d224 d250 d272 d294 d305 d361" dir="auto">
-            איך מצטרפים ומקבלים את ההטבה?
-          </p>
-          <p class="d4 d62 d67 d141 d163 d224 d250 d273 d287 d305 d361" dir="auto">
-            3 שלבים פשוטים וקצרים בחנות הרשמית שלנו
-          </p>
-        </div>
-        <div class="d4 d38 d57 d74 d122 d224 d250 d307 d362" data-name="steps-row">
-          <div class="d19 d24 d28 d35 d38 d57 d58 d59 d72 d122 d164 d181 d224 d233 d247" data-name="step-item">
-            <p class="d65 d141 d165 d224 d250 d276 d297 d362">
-              01
-            </p>
-            <p class="d65 d141 d165 d224 d250 d272 d288 d362" dir="auto">
-              לוחצים על הכפתור
-            </p>
-            <p class="d62 d67 d128 d224 d250 d273 d284 d362" dir="auto">
-              לחיצה על הכפתור הירוק כאן בעמוד תעביר אתכם ישירות לטופס ההרשמה המאובטח של חברת Forever Living הרשמית.
-            </p>
-          </div>
-          <div class="d19 d24 d28 d35 d38 d57 d58 d59 d72 d122 d164 d181 d224 d233 d247" data-name="step-item">
-            <p class="d65 d141 d165 d224 d250 d276 d297 d362">
-              02
-            </p>
-            <p class="d65 d141 d165 d224 d250 d272 d288 d362" dir="auto">
-              בוחרים לקוח מועדף
-            </p>
-            <p class="d62 d67 d128 d224 d250 d273 d284 d362" dir="auto">
-              ממלאים את הפרטים הבסיסיים שלכם ומוודאים שמסומן לקוח מועדף (Preferred Customer) כדי להבטיח את ההנחה.
-            </p>
-          </div>
-          <div class="d19 d24 d28 d35 d38 d57 d58 d59 d72 d122 d164 d181 d224 d233 d247" data-name="step-item">
-            <p class="d65 d141 d165 d224 d250 d276 d297 d362">
-              03
-            </p>
-            <p class="d65 d141 d165 d224 d250 d272 d288 d362" dir="auto">
-              משלימים רכישה
-            </p>
-            <p class="d62 d67 d128 d224 d250 d273 d284 d362" dir="auto">
-              החשבון שלכם נפתח מיד. מעתה, כל מוצר שתבחרו לרכוש יקבל אוטומטית 5% הנחה בקופה!
-            </p>
-          </div>
-        </div>
-      </div>
-      <a class="d4 d16 d38 d57 d59 d72 d120 d141 d207 d218 d224 d250 d305 d362" data-name="secondary-cta" href="https://flpil.co.il/join-forever/?agent=38376" target="_blank" rel="noopener noreferrer">
-        <a class="d9 d38 d43 d57 d59 d80 d120 d124 d206 d212 d224 d234 d250 d308 d339 d363" data-name="primary-button" href="https://flpil.co.il/join-forever/?agent=38376" target="_blank" rel="noopener noreferrer">
-          <p class="d61 d66 d224 d250 d287" dir="auto">
-            להצטרפות וקבלת 5% הנחה עכשיו
-          </p>
-          <p class="d62 d67 d173 d224 d250 d281" dir="auto">
-            הרשמה מהירה ב-2 דקות
-          </p>
-        </a>
-        <p class="d62 d67 d163 d224 d250 d273 d283 d361" dir="auto">
-          ללא כל דמי חבר או התחייבות לרכישות עתידיות
-        </p>
-      </a>
-      <div class="d38 d57 d59 d122 d185 d224 d250 d362" data-name="important-to-know">
-        <div class="d22 d25 d30 d35 d38 d46 d57 d59 d72 d122 d183 d224 d234 d250 d362" data-name="info-box">
-          <div class="d38 d57 d71 d120 d224 d250 d362" data-name="Frame">
-            <div class="d224 d250 d259" data-name="info">
-              <img alt="" class="d5 d23 d116 d159 d271" src="/design/signup-imgInfo.svg" loading="lazy"/>
-            </div>
-            <p class="d4 d58 d65 d141 d164 d165 d224 d272 d290 d307" dir="auto">
-              חשוב לדעת לפני ההרשמה
-            </p>
-          </div>
-          <p class="d4 d62 d67 d134 d224 d250 d272 d286 d307 d362" dir="auto">
-            כדי שאוכל להיות הכתובת שלכם להמשך ולספק לכם את הליווי האישי, ההדרכה המדויקת והתאמת המוצרים ללא עלות נוספת, חשוב לבצע את ההרשמה אך ורק דרך הקישור האישי שלי כאן בעמוד. רק כך המערכת תשייך אתכם אליי ונוכל לצעוד יחד בדרך הנכונה.
-          </p>
-        </div>
-      </div>
-      <div class="d22 d38 d57 d59 d122 d185 d224 d250 d362" data-name="troubleshooting">
-        <div class="d16 d24 d28 d35 d38 d57 d79 d120 d184 d224 d237 d250 d362" data-name="trouble-card">
-          <div class="d4 d38 d57 d58 d59 d72 d121 d164 d224 d307" data-name="Frame">
-            <p class="d65 d141 d165 d224 d250 d272 d292 d362" dir="auto">
-              כבר ניסיתם להירשם וההצטרפות לא הצליחה?
-            </p>
-            <p class="d62 d67 d133 d224 d250 d273 d285 d362" dir="auto">
-              במידה וכבר יש לכם חשבון פעיל ב-Forever, או שנתקלתם בשגיאה טכנית במהלך הניסיון לפתוח חשבון לקוח מועדף חדש – אנא אל תנסו להירשם שוב או לפתוח חשבון פיקטיבי. שלחו לי הודעה ישירה ונפתור את זה יחד במהירות.
-            </p>
-          </div>
-          <a class="d6 d38 d55 d57 d71 d120 d124 d205 d211 d224 d234 d250 d334" data-name="whatsapp-button" href="https://wa.me/972546707001" target="_blank" rel="noopener noreferrer">
-            <div class="d224 d250 d258" data-name="circle-x">
-              <img alt="" class="d5 d23 d116 d159 d271" src="/design/signup-imgCircleX.svg" loading="lazy"/>
-            </div>
-            <p class="d4 d61 d66 d141 d224 d250 d285 d305 d308 d363" dir="auto">
-              לא הצלחתם להירשם? אשמח לעזור
-            </p>
-          </a>
-        </div>
-      </div>
-      <div class="d38 d57 d59 d79 d122 d207 d222 d224 d250 d362" data-name="faq">
-        <div class="d38 d57 d59 d71 d120 d224 d250 d362" data-name="Frame">
-          <div class="d9 d106 d224 d235 d250 d343" data-name="Rectangle"/>
-          <p class="d4 d65 d141 d163 d165 d224 d250 d272 d294 d305 d361" dir="auto">
-            שאלות ותשובות נפוצות
-          </p>
-        </div>
-        <div class="d38 d57 d59 d72 d120 d224 d250 d356" data-name="faq-list"><FAQ items={faqs.signup}/></div>
-      </div>
-      <div class="d16 d38 d57 d59 d120 d207 d223 d224 d250 d362" data-name="closing-section">
-        <div class="d38 d57 d79 d120 d224 d250 d362" data-name="closing-box">
-          <div class="d38 d57 d58 d59 d74 d121 d164 d224" data-name="Frame">
-            <p class="d4 d65 d141 d163 d165 d224 d250 d272 d294 d307 d361" dir="auto">
-              אני כאן איתכם גם אחרי ההרשמה
-            </p>
-            <p class="d4 d62 d67 d135 d163 d224 d250 d273 d287 d307 d361" dir="auto">
-              ההרשמה היא רק הצעד הראשון בדרך לאורח חיים בריא ונכון יותר. לכל שאלה, הכוונה, עזרה בבחירת ערכת מוצרים או סתם התייעצות קלה – אל תהססו לפנות אליי בכל שלב.
-            </p>
-            <a class="d6 d38 d55 d57 d71 d120 d124 d205 d211 d224 d234 d250 d333" data-name="whatsapp-button" href="https://wa.me/972546707001" target="_blank" rel="noopener noreferrer">
-              <div class="d224 d250 d258" data-name="circle-x">
-                <img alt="" class="d5 d23 d116 d159 d271" src="/design/signup-imgCircleX.svg" loading="lazy"/>
-              </div>
-              <p class="d4 d61 d66 d141 d224 d250 d285 d305 d308 d363" dir="auto">
-                דברו איתי ב-WhatsApp
-              </p>
-            </a>
-          </div>
-          <div class="d22 d38 d57 d122 d175 d224 d230 d250 d262" data-name="closing-portrait">
-            <div class="d58 d115 d164 d224" data-name="Rectangle">
-              <img alt="אסנת שמש שור" class="d5 d116 d159 d167 d192 d271" src="/design/signup-imgRectangle1.png" loading="lazy"/>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-    </div></div>
-
-
+    </div>
+  </section>
+</div>

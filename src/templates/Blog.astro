@@ -1,11 +1,110 @@
 ---
-import type {Page} from '../lib/content';
-import {pages,paths,members,shortTitle,reading,design,whatsapp,body} from '../lib/content';
-import ArchiveGrid from '../components/ArchiveGrid.astro';
-interface Props{page:Page;}const {page}=Astro.props;
-const articles=page.kind==='blog-category'?members(page):pages.filter(p=>p.kind==='article');const featured=articles[0];
-const categories=pages.filter(p=>p.kind==='blog-category');
+import CallToAction from '../components/CallToAction.astro';
+import JournalCard from '../components/JournalCard.astro';
+import { pages, paths, members, shortTitle, body, type Page } from '../lib/content';
+import { articlePhoto, authorPortrait } from '../lib/reading-visuals';
+import topics from '../data/topics.json';
+
+interface Props { page: Page; }
+const { page } = Astro.props;
+const isCategory = page.kind === 'blog-category';
+const articles = isCategory ? members(page) : pages.filter(item => item.kind === 'article');
+const featured = isCategory ? articles[0] : articles.find(item => item.path === '/Blog/the-history-of-alovera-the-magical-plant/') ?? articles[0];
+const photo = featured && articlePhoto(featured);
+const filters = [...new Set(articles.map(item => item.category).filter(Boolean))];
+const archives = pages.filter(item => item.kind === 'blog-category');
+const introduction = isCategory ? (page.summary || page.description) : 'מדריכים לבחירת מוצרי אלוורה, טיפוח הגוף והעור, תזונה והחלמה אחרי לידה. חפשו שאלה או התחילו בנושא שמעניין אתכם.';
 ---
-<section class="blog-heading"><div class="container"><span class="eyebrow">ידע שעושה טוב</span><h1>{page.kind==='blog-category'?shortTitle(page):'בלוג החיים הטובים'}</h1><p>ידע, כלים והשראה לחיים בריאים ומאוזנים – מהניסיון שלי אליכם.</p></div></section>
-{featured&&<section class="featured-section"><div class="container"><article class="featured-article"><div><span class="tag">{featured.category||'נבחר מהבלוג'}</span><h2><a href={featured.path}>{shortTitle(featured)}</a></h2><p>{featured.description}</p><div class="author-meta"><img src={design.home.imgOsnatPhoto} alt="" width="36" height="36" /><span>אסנת שמש שור · {reading(featured)} דקות קריאה</span></div><a class="button green" href={featured.path}>לקריאת המאמר המלא ←</a></div><a href={featured.path} tabindex="-1" aria-hidden="true"><img src={featured.image} alt="" width="600" height="430" fetchpriority="high" /></a></article></div></section>}
-<section class="section blog-archive"><div class="container"><nav class="category-tabs" aria-label="נושאי הבלוג"><a href={paths.blog} aria-current={page.kind==='blog'?'page':undefined}>הכל</a>{categories.map(c=><a href={c.path} aria-current={c.path===page.path?'page':undefined}>{shortTitle(c)}</a>)}</nav><div class="blog-layout"><div><ArchiveGrid items={articles} categoryFilter={false} />{page.bodyHtml.trim()&&<details class="source-details"><summary>עוד בנושא</summary><div class="prose" set:html={body(page)} /></details>}</div><aside class="reading-sidebar"><div class="aside-card"><h2>מומלצים לקריאה</h2>{articles.slice(0,4).map(p=><a href={p.path}>{shortTitle(p)} ←</a>)}</div><div class="aside-card dark"><h2>לא חייבים להחליט לבד</h2><p>אשמח להקשיב לשאלות שלכם ולעזור לכם למצוא את הכיוון שמתאים לכם.</p><a class="button yellow" href={whatsapp} target="_blank" rel="noopener noreferrer">בואו נדבר ←</a></div></aside></div></div></section>
+<header class="journal-hero">
+  <div class:list={['container journal-hero-grid', { 'journal-hero-solo': !featured }]}>
+    <div class="journal-opening">
+      {isCategory && <a class="journal-back" href={paths.blog}>← לכל המדריכים והמאמרים</a>}
+      <h1>{isCategory ? shortTitle(page) : 'המדריכים של אסנת שמש שור'}</h1>
+      <p>{introduction}</p>
+      <div class="button-row">
+        <a class="button yellow" href="#journal-archive">לחיפוש במאמרים</a>
+        {!isCategory && <a class="button outline" href="#journal-topics">לעיון לפי נושא</a>}
+      </div>
+    </div>
+    {featured && photo && <a class="journal-feature" href={featured.path}>
+      <img src={photo.src} srcset={photo.srcset} sizes="(max-width: 800px) 92vw, 53vw" alt="" fetchpriority="high" width="960" height="700" />
+      <div class="journal-feature-copy">
+        <span class="journal-feature-category">{featured.category || 'מדריך האלוורה'}</span>
+        <h2>{shortTitle(featured)}</h2>
+        <span class="journal-feature-link">לקריאת המאמר <b aria-hidden="true">←</b></span>
+      </div>
+    </a>}
+  </div>
+</header>
+{!isCategory && <section class="journal-topic-band" id="journal-topics" aria-labelledby="journal-topic-title">
+  <div class="container">
+    <h2 id="journal-topic-title">מה תרצו להכיר?</h2>
+    <nav class="journal-topics" aria-label="מדריכים לפי נושא">
+      {topics.map(topic => <a href={`/${topic.slug}/`}>{topic.title}<span aria-hidden="true">←</span></a>)}
+    </nav>
+  </div>
+</section>}
+<section class="section" id="journal-archive">
+  <div class="container">
+    <div class="journal-archive-header">
+      <h2>{isCategory ? 'מאמרים בנושא' : 'כל המדריכים והמאמרים'}</h2>
+      <a href={paths.about} class="journal-byline"><img src={authorPortrait} alt="" width="38" height="38" /> מאת אסנת שמש שור</a>
+    </div>
+    <div data-filter-grid>
+      <div class="filter-toolbar">
+        <label class="sr-only" for="journal-search">חיפוש במאמרים</label>
+        <input id="journal-search" type="search" data-filter-input placeholder="חפשו נושא או שאלה" />
+        {!isCategory && filters.length > 1 && <>
+          <label class="sr-only" for="journal-category">סינון לפי תחום</label>
+          <select id="journal-category" data-filter-category><option value="">כל התחומים</option>{filters.map(category => <option>{category}</option>)}</select>
+        </>}
+        <span class="filter-count" data-filter-count aria-live="polite">{articles.length} תוצאות</span>
+      </div>
+      <div class="journal-archive-grid">{articles.map(item => <JournalCard page={item} filterable />)}</div>
+      <p class="empty-state" data-empty hidden={articles.length !== 0}>לא נמצאו תוצאות. נסו לחפש מילה אחרת.</p>
+    </div>
+    {page.bodyHtml.trim() && <details class="source-details"><summary>עוד בנושא</summary><div class="prose" set:html={body(page)} /></details>}
+    {archives.length > 0 && <nav class="journal-archive-links" aria-label="ארכיוני מאמרים">
+      <a href={paths.blog}>כל המאמרים</a>
+      {archives.map(archive => <a href={archive.path} aria-current={archive.path === page.path ? 'page' : undefined}>{shortTitle(archive)}</a>)}
+    </nav>}
+  </div>
+</section>
+<CallToAction />
+<style>
+  .journal-hero { background: var(--ink); color: white; }
+  .journal-hero-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr); gap: clamp(26px, 6vw, 80px); align-items: center; padding-block: clamp(32px, 6vw, 81px); }
+  .journal-hero-solo { grid-template-columns: 1fr; }
+  .journal-hero h1 { font-size: clamp(38px, 5.3vw, 77px); line-height: 1.08; text-wrap: balance; }
+  .journal-hero p { margin-block: 20px 25px; color: #faf4e6; font-size: clamp(17px, 1.75vw, 23px); max-width: 37ch; }
+  .journal-hero .outline { color: white; }
+  .journal-hero .outline:hover { background: white; color: var(--ink); }
+  .journal-back { display: inline-block; margin-block-end: 20px; color: #f7db8f; }
+  .journal-feature { display: grid; align-items: end; min-height: clamp(390px, 46vw, 595px); padding: clamp(20px, 4vw, 55px); isolation: isolate; position: relative; overflow: hidden; border-radius: 4px 64px 4px 4px; background: #3a342e; color: white; }
+  .journal-feature img, .journal-feature::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .journal-feature img { object-fit: cover; object-position: center 45%; z-index: -2; transition: transform .35s ease; }
+  .journal-feature::after { content: ''; background: linear-gradient(0deg, #191715ed, #1917156b 58%, transparent 90%); z-index: -1; }
+  .journal-feature:hover { color: white; }
+  .journal-feature:hover img { transform: scale(1.035); }
+  .journal-feature-category, .journal-feature-link { color: #f7d67b; font-size: 14px; font-weight: 750; }
+  .journal-feature-link b { margin-inline-start: 8px; }
+  .journal-feature h2 { font-size: clamp(26px, 3.65vw, 50px); line-height: 1.17; margin-block: 10px 15px; text-wrap: balance; }
+  .journal-topic-band { padding-block: clamp(28px, 4vw, 56px); background: #f5efdf; }
+  .journal-topic-band h2, .journal-archive-header h2 { font-size: clamp(28px, 4vw, 47px); }
+  .journal-topics { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 18px; }
+  .journal-topics a { display: inline-flex; align-items: center; gap: 10px; border: 1px solid #d8c9a6; border-radius: 3px; padding: 9px 15px; font-weight: 650; }
+  .journal-topics a:hover { background: var(--ink); border-color: var(--ink); color: white; }
+  .journal-archive-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-block-end: 22px; }
+  .journal-byline { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .journal-byline img { object-fit: cover; object-position: center 30%; border-radius: 50%; }
+  .journal-archive-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 55px) clamp(14px, 3vw, 40px); }
+  .journal-archive-links { display: flex; flex-wrap: wrap; border-block-start: 1px solid var(--line); gap: 18px; margin-block-start: 45px; padding-block-start: 18px; }
+  .journal-archive-links a[aria-current] { text-decoration: underline; }
+  @media (max-width: 980px) { .journal-archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 800px) {
+    .journal-hero-grid { grid-template-columns: 1fr; }
+    .journal-feature { min-height: clamp(305px, 75vw, 450px); border-start-end-radius: 36px; }
+  }
+  @media (max-width: 620px) { .journal-archive-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .journal-feature img { transition: none; } }
+</style>

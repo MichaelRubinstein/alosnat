@@ -1,6 +1,18 @@
+import {editorialPages} from '../src/lib/editorial-pages.mjs';
 import fs from 'node:fs/promises';
-const pages=JSON.parse(await fs.readFile('src/data/pages.json','utf8'));
+let pages=JSON.parse(await fs.readFile('src/data/pages.json','utf8'));
+const topics=JSON.parse(await fs.readFile('src/data/topics.json','utf8'));
+pages.push(
+  ...editorialPages,
+  {path:'/solutions/',kind:'guide',heading:'מדריכים לפי נושא',description:'מדריכים לפי תחום מאת אלוסנת',category:'מדריכים'},
+  ...topics.flatMap(topic=>[
+    {path:'/'+topic.slug+'/',kind:'guide',heading:topic.title,description:topic.description,category:'מדריכים'},
+    ...(topic.guides||[]).map(guide=>({path:'/'+topic.slug+'/'+guide.slug+'/',kind:'guide',heading:guide.title,description:guide.answer,category:topic.title})),
+  ]),
+);
 const redirects=JSON.parse(await fs.readFile('src/data/redirects.json','utf8'));
+const migratedTestimonials=new Set(redirects.filter(r=>r.from.startsWith('/recommendations-/')).map(r=>r.from));
+pages=pages.filter(p=>!migratedTestimonials.has(p.path));
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const xml=rows=>'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+rows.map(p=>`<url><loc>${escape('https://alosnat.com'+p.path)}</loc>${p.lastmod?'<lastmod>'+p.lastmod+'</lastmod>':''}</url>`).join('\n')+'\n</urlset>';
 await fs.mkdir('public',{recursive:true});

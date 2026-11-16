@@ -1,13 +1,50 @@
 ---
-import {paths,whatsapp,design} from '../lib/content';
-const current=Astro.url.pathname;
-const links=[['על אסנת',paths.about],['מסלולי בריאות','/#solutions'],['מוצרי אלוורה',paths.products],['בלוג ומאמרים',paths.blog],['צור קשר',paths.contact]];
+import { design, paths, whatsapp } from '../lib/content';
+const current = Astro.url.pathname;
+const links = [
+  ['מוצרים', paths.products],
+  ['לפי נושא', '/solutions/'],
+  ['מדריכים ומאמרים', paths.blog],
+  ['על אסנת', paths.about],
+  ['צור קשר', paths.contact],
+];
 ---
 <header class="site-header" data-site-header>
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="אסנת שמש שור – דף הבית"><img class="brand-image" src={design.category.imgImage4} alt="אסנת שמש שור – אלוורה, הכל אפשרי בצמח אחד" width="333" height="90" /></a>
-    <button class="menu-toggle" aria-label="פתיחת תפריט ניווט" aria-expanded="false" aria-controls="main-nav">☰</button>
-    <nav id="main-nav" class="main-nav" aria-label="ניווט ראשי">{links.map(([label,url])=><a href={url} aria-current={current===url?'page':undefined}>{label}</a>)}</nav>
-    <a class="button green header-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer"><img src={design.home.imgPhoneCall} alt="" width="18" height="18" /><span>לייעוץ חינם בוואטסאפ</span></a>
+    <a class="brand" href="/" aria-label="אסנת שמש שור – דף הבית">
+      <img class="brand-image" src={design.category.imgImage4} alt="אסנת שמש שור" width="333" height="90" />
+    </a>
+    <nav id="main-nav" class="main-nav" aria-label="ניווט ראשי">
+      {links.map(([label, url]) => <a href={url} aria-current={current === url ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <div class="header-tools">
+      <button class="header-icon" type="button" data-open-search aria-label="חיפוש באתר" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+      </button>
+      <a class="button yellow header-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer">דברו עם אסנת</a>
+      <button class="menu-toggle header-icon" type="button" aria-label="פתיחת תפריט ניווט" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
 </header>
+
+<style>
+  .site-header { background: #fffdf8; border-block-end: 1px solid #eaddc4; }
+  .header-inner { min-height: 86px; gap: 20px; }
+  .brand-image { width: clamp(190px, 19vw, 280px); height: 70px; object-fit: contain; object-position: right; }
+  .header-tools { display: flex; align-items: center; gap: 9px; flex: none; }
+  .header-icon { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); background: transparent; border-radius: 50%; padding: 0; cursor: pointer; }
+  .header-icon:hover { background: var(--sage); }
+  .menu-toggle { display: none; }
+  .main-nav { gap: clamp(14px, 2vw, 28px); }
+  .main-nav a { font-weight: 700; white-space: nowrap; }
+  .main-nav a[aria-current] { text-decoration: underline; text-underline-offset: 8px; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+  @media (max-width: 900px) {
+    .header-inner { min-height: 72px; gap: 10px; }
+    .brand-image { width: min(48vw, 225px); height: 60px; }
+    .menu-toggle { display: grid; }
+    .header-icon { width: 40px; height: 40px; }
+    .main-nav a { white-space: normal; }
+  }
+</style>

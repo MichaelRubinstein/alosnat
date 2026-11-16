@@ -3,6 +3,7 @@ import '../styles/global.css';
 import '../styles/templates.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ContactForm from '../components/ContactForm.astro';
 import {design} from '../lib/content';
 import type {Page} from '../lib/content';
 interface Props{page?:Page;title?:string;description?:string;home?:boolean;noindex?:boolean;}
@@ -11,8 +12,9 @@ const pageTitle=title||page?.title||'אסנת שמש שור | Alosnat';
 const desc=description||page?.description||'פתרונות אלוורה מבית Forever Living Products, ידע וליווי אישי עם אסנת שמש שור.';
 const canonical=new URL(page?.path||Astro.url.pathname,'https://alosnat.com').href;
 const schema:Record<string,unknown>={'@context':'https://schema.org','@type':page?.kind==='article'?'Article':page?.kind==='product'?'Product':'WebPage',name:page?.heading||pageTitle,description:desc,url:canonical};
+if(canonical==='https://alosnat.com/forever-living-products-osnat-shemesh-schur/')schema.mainEntity={'@type':'Person','@id':canonical+'#osnat',name:'אסנת שמש שור',url:canonical,jobTitle:'משווקת עצמאית של מוצרי פוראוור'};
 if(page?.image)schema.image=new URL(page.image,'https://alosnat.com').href;
-if(page?.kind==='article'){schema.headline=page.heading;schema.author={'@type':'Person',name:'אסנת שמש שור',url:'https://alosnat.com/forever-living-products-osnat-shemesh-schur/'};}
+if(page?.kind==='article'){schema.headline=page.heading;schema.author={'@type':'Person',name:'אסנת שמש שור',url:'https://alosnat.com/forever-living-products-osnat-shemesh-schur/','@id':'https://alosnat.com/forever-living-products-osnat-shemesh-schur/#osnat'};}
 if(page?.kind==='product')schema.brand={'@type':'Brand',name:'Forever Living Products'};
 ---
 <!doctype html><html lang="he" dir="rtl"><head>
@@ -24,6 +26,12 @@ if(page?.kind==='product')schema.brand={'@type':'Brand',name:'Forever Living Pro
 <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
 </head><body class:list={{'home-page':home}}>
 <a class="skip-link" href="#main-content">דילוג לתוכן הראשי</a><Header /><main id="main-content" data-template={page?.template}><slot /></main><Footer />
+<nav class="floating-contact" aria-label="יצירת קשר מהירה">
+  <button class="floating-contact-link floating-email" type="button" data-open-contact aria-label="פתיחת טופס פנייה לאסנת" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span class="floating-contact-label">יצירת קשר</span></button>
+  <a class="floating-contact-link" href="https://wa.me/972546707001" target="_blank" rel="noopener noreferrer" aria-label="פנייה לאסנת בוואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.3 8.3 0 0 1-12.3 7.3L3 20l1.3-4.5A8.3 8.3 0 1 1 20 11.5Z"/><path d="M8.3 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.5 2.3.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.7-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-1.9.6-1.1-.2-2.5-.9-3.9-2.1-1.2-1.1-2-2.4-2.3-3.5-.3-1 .1-2 .5-2.5Z"/></svg><span class="floating-contact-label">WhatsApp</span></a>
+  <a class="floating-contact-link" href="tel:+972546707001" aria-label="התקשרות לאסנת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l1.5 4-2 1.5a15 15 0 0 0 6 6l1.5-2 4 1.5v3c0 1.1-.9 2-2 2C10 19 5 14 5 5c0-1.1.9-2 2-2Z"/></svg><span class="floating-contact-label">התקשרו</span></a>
+</nav>
+<dialog class="contact-drawer" aria-labelledby="contact-drawer-title"><button class="drawer-close" type="button" data-close-contact aria-label="סגירה">×</button><span class="drawer-accent" aria-hidden="true"></span><h2 id="contact-drawer-title">בואו נדבר על מה שמתאים לכם</h2><p class="drawer-intro">מלאו את הפרטים לפתיחת הודעה בוואטסאפ. תוכלו לבדוק אותה לפני השליחה.</p><ContactForm compact={true} /></dialog>
 <dialog class="search-dialog" aria-labelledby="search-heading"><div class="search-top"><h2 id="search-heading">מה תרצו למצוא?</h2><button type="button" class="dialog-close" aria-label="סגירת חיפוש">×</button></div><label class="sr-only" for="site-search">חיפוש מוצרים ומאמרים</label><input id="site-search" type="search" placeholder="חיפוש מוצר, שאלה או תחום בריאות…" autocomplete="off" /><p class="search-count" role="status" aria-live="polite"></p><ul class="search-results"></ul></dialog>
 <script src="../scripts/site.ts"></script>
 </body></html>

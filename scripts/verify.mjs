@@ -1,8 +1,13 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {load} from 'cheerio';
-const pages=JSON.parse(await fs.readFile('src/data/pages.json','utf8'));
+import {editorialPages} from '../src/lib/editorial-pages.mjs';
+const redirects=JSON.parse(await fs.readFile('src/data/redirects.json','utf8'));
+const migrated=new Set(redirects.filter(rule=>rule.from.startsWith('/recommendations-/')).map(rule=>rule.from));
+const imported=JSON.parse(await fs.readFile('src/data/pages.json','utf8'));
+const pages=[...imported.filter(page=>!migrated.has(page.path)),...editorialPages];
 const assignments=JSON.parse(await fs.readFile('src/data/page-templates.json','utf8'));
+assignments.push(...editorialPages.map(({path,template})=>({path,template})));
 const errors=[];const warnings=[];const files=[];const seen=new Set();let header='';let narrativeBlocks=0;
 const output=p=>path.join('dist',decodeURI(p).replace(/^\//,''),p.endsWith('.html')?'':'index.html');
 const norm=s=>s.replace(/\s+/g,'').replace(/\u00a0/g,'');
