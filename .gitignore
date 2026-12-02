@@ -3,3 +3,6 @@ dist/
 .astro/
 .env
 .openai/local/
+
+# Design source PDF (132 MB, over GitHub limit); kept locally only
+ops/*.pdf

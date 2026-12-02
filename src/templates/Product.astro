@@ -99,8 +99,7 @@ const sections = info.toc.filter(section => section.title.length < 95);
 
   <section class="section" aria-labelledby="product-faq-heading">
     <div class="container narrow">
-      <div class="commerce-section-heading"><h2 id="product-faq-heading">שאלות על הזמנות ומוצרים</h2></div>
-      <FAQ items={faqs.product} />
+      <FAQ items={faqs.product} heading="שאלות על הזמנות ומוצרים" id="product-faq" schema />
     </div>
   </section>
   {suggested.length > 0 && <section class="section commerce-assortment" aria-labelledby="similar-products">

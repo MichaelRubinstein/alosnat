@@ -1,4 +1,80 @@
 ---
-interface Props{items:readonly (readonly [string,string])[];firstOpen?:boolean;}const {items,firstOpen=false}=Astro.props;
+// The one FAQ panel for the whole site (house pattern, QA gate 27): dark panel, numbered questions,
+// the first question open, one open at a time, Osnat at the foot opening the contact drawer,
+// and FAQPage JSON-LD built from the same items so the two cannot drift.
+interface Props {
+  items: readonly (readonly [string, string])[];
+  heading?: string;
+  eyebrow?: string;
+  id?: string;
+  firstOpen?: boolean;
+  schema?: boolean;
+}
+const { items, heading, eyebrow = 'שאלות נפוצות', id, firstOpen = true, schema = false } = Astro.props;
+const headingId = id ? `${id}-heading` : undefined;
+const faqSchema = schema && items.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map(([question, answer]) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+} : undefined;
+const number = (index: number) => String(index + 1).padStart(2, '0');
 ---
-<div class="faq-list" dir="rtl">{items.map(([q,a],i)=><details class="faq-item" open={firstOpen&&i===0}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div>
+{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, '\\u003c')} />}
+<div class="faq-panel" id={id} dir="rtl" aria-labelledby={heading ? headingId : undefined}>
+  {heading && <div class="faq-panel-head"><span class="faq-eyebrow">{eyebrow}</span><h2 id={headingId}>{heading}</h2></div>}
+  <div class="faq-list" data-faq-group>
+    {items.map(([question, answer], index) => (
+      <details class="faq-item" open={firstOpen && index === 0}>
+        <summary><span class="faq-number">{number(index)}</span><span class="faq-question">{question}</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </div>
+  <div class="faq-foot">
+    <img src="/media/editorial/osnat-240.jpg" alt="" width="56" height="56" loading="lazy" />
+    <p>נשארה לכם שאלה?</p>
+    <button class="faq-ask" type="button" data-open-contact aria-haspopup="dialog">לשאול את אסנת</button>
+  </div>
+</div>
+<script>
+  // Opening one question closes the others in the same panel.
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach(group => {
+    group.querySelectorAll<HTMLDetailsElement>('details').forEach(item => {
+      item.addEventListener('toggle', () => {
+        if (!item.open) return;
+        group.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(other => { if (other !== item) other.open = false; });
+      });
+    });
+  });
+</script>
+<style is:global>
+  .faq-panel { --faq-bg: #302f31; --faq-ink: #fffdf7; --faq-soft: #d9d2c4; background: var(--faq-bg); color: var(--faq-ink); border-radius: 24px; padding: clamp(22px, 4vw, 44px); max-width: 1063px; margin-inline: auto; width: 100%; }
+  .faq-panel-head { margin-block-end: 22px; }
+  .faq-eyebrow { display: block; color: var(--yellow); font-weight: 700; font-size: 15px; margin-block-end: 6px; }
+  .faq-panel-head h2 { color: var(--faq-ink); font-size: clamp(26px, 3.4vw, 38px); line-height: 1.2; margin: 0; }
+  .faq-panel .faq-list { max-width: none; margin: 0; display: flex; flex-direction: column; gap: 0; }
+  .faq-panel .faq-item { background: transparent; border: 0; border-block-start: 1px solid #ffffff26; border-radius: 0; padding: 0; }
+  .faq-panel .faq-item:last-child { border-block-end: 1px solid #ffffff26; }
+  .faq-panel .faq-item summary { cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding-block: 18px; font-family: 'Assistant', sans-serif; font-size: clamp(17px, 1.6vw, 20px); font-weight: 700; line-height: 1.45; color: var(--faq-ink); list-style: none; }
+  .faq-panel .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-panel .faq-item summary:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+  .faq-number { font-family: 'Secular One', sans-serif; font-size: 15px; color: var(--faq-soft); min-width: 2ch; }
+  .faq-toggle { position: relative; width: 30px; height: 30px; border-radius: 50%; background: var(--yellow); flex-shrink: 0; transition: transform .25s ease; }
+  .faq-toggle::before, .faq-toggle::after { content: ''; position: absolute; inset-inline-start: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; background: var(--ink); }
+  .faq-toggle::after { transform: rotate(90deg); }
+  .faq-panel .faq-item[open] summary span.faq-toggle { transform: rotate(45deg); }
+  .faq-panel .faq-item[open] .faq-question, .faq-panel .faq-item[open] .faq-number { color: var(--yellow); }
+  .faq-panel .faq-item p { color: var(--faq-soft); font-size: 17px; line-height: 1.7; padding: 0 0 20px; margin: 0; padding-inline-start: calc(2ch + 16px); animation: faq-in .3s ease; }
+  .faq-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-block-start: 24px; }
+  .faq-foot img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--yellow); }
+  .faq-foot p { margin: 0; font-weight: 700; color: var(--faq-ink); }
+  .faq-ask { margin-inline-start: auto; background: var(--yellow); color: var(--ink); border: 0; border-radius: 999px; padding: 11px 22px; font: inherit; font-weight: 700; cursor: pointer; }
+  .faq-ask:hover, .faq-ask:focus-visible { background: #fff; }
+  @keyframes faq-in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .faq-toggle { transition: none; } .faq-panel .faq-item p { animation: none; } }
+  @media (max-width: 620px) { .faq-ask { margin-inline-start: 0; width: 100%; } .faq-panel .faq-item p { padding-inline-start: 0; } }
+</style>

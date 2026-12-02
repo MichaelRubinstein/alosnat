@@ -1,3 +1,4 @@
+import productNames from '../data/product-names.json';
 import {editorialPages} from './editorial-pages.mjs';
 import source from '../data/pages.json';
 import designAssets from '../data/design-assets.json';
@@ -18,6 +19,8 @@ export function members(page:Page){const kind=page.kind==='product-category'?'pr
 export function related(page:Page,count=3){const linked=page.links.map(a=>findPage(a.href)).filter((p):p is Page=>!!p&&p.kind===page.kind&&p.path!==page.path);const rest=pages.filter(p=>p.kind===page.kind&&p.path!==page.path);const matching=rest.filter(p=>p.category===page.category);const fallback=page.kind==='article'?rest:[];return [...new Map([...linked,...matching,...fallback].map(p=>[p.path,p])).values()].slice(0,count);}
 export function excerpt(page:Page,count=150){return(page.summary||page.description||page.text).slice(0,count);}
 export function testimonialQuote(page:Page){const $=load(page.bodyHtml);return $('.quote').text()||$('p').map((_,e)=>$(e).text()).get().sort((a,b)=>b.length-a.length)[0]||page.text;}
+/** Neutral display names for product cards on hubs and guides (no claims from the old headings). */
+export function productName(page:Page){return (productNames as Record<string,string>)[page.path] ?? shortTitle(page);}
 export function shortTitle(page:Page){return page.heading.replace(/\s*\|\s*Alosnat/gi,'').trim();}
 export function reading(page:Page){return Math.max(2,Math.ceil(page.text.length/1000));}
 export function productInfo(page:Page){

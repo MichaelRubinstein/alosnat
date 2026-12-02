@@ -1,0 +1,13 @@
+# Silo 2 round 2: slop detector REJECTED (4 blocking, 8 minor). Saved by the main session. Round 1: 8 of 10 fixed.
+B1 sluggish: kit contents / recipes / "follow the booklet" said 2-3 times. Keep the kit contents only in "מה כוללת". Step 1: "מתחילים מהערכה ופועלים לפי החוברת שבה." FAQ 1: cut the booklet sentence; add "Clean 9 נמשכת תשעה ימים בלבד. מי שרוצה להמשיך אחריה מתכנן את התפריט עם דיאטנית." Bluf 2: only "היא נועדה להתחלה של שינוי הרגלים ולא מבטיחה ירידה במשקל."
+B2 pillar FAQ 1 and 3 repeat the body. FAQ 3 -> "אפשר לנהל יומן בלי לרשום מידות וכמויות?" / "כן. די לרשום שעה, מה אכלתם ושתיתם, ותחושה במילים. כמויות מדויקות לא נדרשות כדי לראות דפוס, אבל המינון של תרופה ושעת הנטילה כן חשובים." FAQ 1: cut the NCCIH repeat; keep only what's new.
+B3 constipation FAQ 2: replace with "כמה זמן אחרי שמתחילים פייבר מצפים לשינוי?" (only if the fiber page says; else drop the question). Keep the aloe/senna line once in the body. Bloating FAQ 3 -> "מה עושים עם קפה או מיץ שמופיעים ביומן לפני כל שורה?" / "מוציאים אותם לכמה ימים כמו כל מזון חשוד, ובודקים ביומן אם התחושה משתנה."
+B4 gut-flora: "ask the doctor before a supplement" said 3-4 times. Keep once in the routine intro ("מי שנוטל אנטיביוטיקה או תרופות קבועות, מי שבהריון או מניקה ומי שסובל ממחלה כרונית שואלים רופא או רוקח לפני תוסף תזונה."). Products paragraph ends on "לא מצאנו מחקר שמראה שמוצר כלשהו משקם את הפלורה." Remove one restatement each on bloating and reflux too.
+M5 sluggish example: "דוגמה: ארבעה שבועות שהמשקל לא זז, למרות שהפחתתם את הארוחה הגדולה של הערב. זה הרגע לקבוע תור. לא מוסיפים עוד תוכנית לפני שהרופא בודק אם תרופה או בעיה רפואית אחרת משפיעות." (name thyroid only with a source)
+M6 the peach ingredients appear twice per page (bloating, reflux): keep them in "מה יש במוצרים" only.
+M7 cut "באתר אין תוסף פרוביוטי." and "לכן משקה האלוורה לא מופיע בעמוד הזה."
+M8 cut the closers: "ימים בלי תחושה חשובים באותה מידה..." (or "ימים בלי תחושה נשארים בטבלה, כי גם הם מראים מה אכלתם."); sluggish "...והיא לא דרך להוציא רעלים מהגוף" (end on "אין מחקרי טווח ארוך."); FAQ "לכן ההרגלים אחרי התוכנית הם מה שקובע."; reflux and gut-flora bluf 2: "משקה האלוורה הוא תוסף תזונה לשגרה. אין עדות שהוא מטפל בצרבת."
+M9 pillar "איך מחליטים": five bullets (use the "- " list format, STYLE-FIXES 17).
+M10 pillar "מה להביא": cut the second "מתי התחיל התסמין" and "הרופא מכיר את התמונה הרפואית שלכם...". "הביאו גם שאלות כתובות: אם התסמין קשור לארוחות, מה ניסיתם ומה קרה."
+M11 sluggish FAQ "האם Clean 9 היא דיאטה?" repeats bluf 2: replace with "אפשר להמשיך לאכול כרגיל ולקחת רק את הערכה?" (only if the product page answers; else needsOsnat).
+M12 "אסנת ממליצה על ג׳ל האלוורה הטבעי..." -> "לפי עמוד התוכנית, אפשר להחליף את הטעם הטבעי בטעם אפרסק או חמוציות." (unless the Clean 9 page says Osnat recommends it)

@@ -1,7 +1,9 @@
 ---
 import CallToAction from '../components/CallToAction.astro';
+import Prose from '../components/Prose.astro';
+import FAQ from '../components/FAQ.astro';
 import Layout from '../layouts/Layout.astro';
-import { members, pages, paths, shortTitle, whatsapp } from '../lib/content';
+import { members, pages, paths, productName, shortTitle, whatsapp } from '../lib/content';
 import { topicPresentation } from '../lib/topic-presentation';
 import topics from '../data/topics.json';
 
@@ -16,7 +18,10 @@ const { topic } = Astro.props;
 const category = topic.slug === 'postpartum-recovery' ? 'היריון ולידה' : topic.title;
 const visual = topicPresentation[topic.slug];
 const catalog = pages.find(page => page.path === visual?.catalog);
-const productPaths = (topic.guides ?? []).flatMap(guide => 'product' in guide && guide.product ? [guide.product.path] : []);
+const productPaths = (topic.guides ?? []).flatMap(guide => {
+  const g = guide as typeof guide & { product?: { path?: string }; products?: { primary?: string[] } };
+  return [...(g.products?.primary ?? []), ...(g.product?.path ? [g.product.path] : [])];
+});
 const shelf = catalog ? members(catalog) : [];
 const guideProducts = productPaths.flatMap(path => pages.find(page => page.path === path) ?? []);
 const nutritionProducts = [
@@ -30,12 +35,23 @@ const featured = topic.slug === 'boosting-immunity-naturally-guide'
     return product ? [{ ...product, label }] : [];
   })
   : [...new Map([...guideProducts, ...shelf].filter(page => page.image).map(page => [page.path, page])).values()]
-      .slice(0, 3).map(page => ({ ...page, label: shortTitle(page) }));
+      .slice(0, 3).map(page => ({ ...page, label: productName(page) }));
 const guides = topic.guides ?? [];
 const [leadGuide, ...otherGuides] = guides;
 const reading = pages.filter(page => page.kind === 'article' && page.category === category);
+const isBusiness = topic.slug === 'build-a-wellness-business-from-home';
+type Pair = [string, string];
+const pillar = topic as typeof topic & { heading?: string; metaTitle?: string; bluf?: string[]; sections?: Pair[]; questions?: Pair[]; sources?: { name: string; url: string }[] };
+const map = guides.map(guide => {
+  const g = guide as typeof guide & { products?: { primary?: string[] } };
+  const products = (g.products?.primary ?? []).flatMap(path => {
+    const page = pages.find(p => p.path === path);
+    return page ? [{ path, title: productName(page) }] : [];
+  });
+  return { href: `/${topic.slug}/${guide.slug}/`, title: guide.title, products };
+});
 ---
-<Layout title={`${topic.title} | אסנת שמש שור`} description={topic.description}>
+<Layout title={pillar.metaTitle ?? `${topic.title} | אסנת שמש שור`} description={topic.description}>
   <section class="topic-hero">
     <picture class="topic-hero-media">
       {visual.smallImage && <source media="(max-width: 760px)" srcset={visual.smallImage} />}
@@ -48,7 +64,7 @@ const reading = pages.filter(page => page.kind === 'article' && page.category ==
         <a href="/solutions/">מדריכים לפי נושא</a><span aria-hidden="true">/</span>
         <span>{topic.title}</span>
       </nav>
-      <h1>{topic.title}</h1>
+      <h1>{pillar.heading ?? topic.title}</h1>
       <p>{topic.description}</p>
       <div class="button-row">
         <a class="button yellow" href={visual.catalog ? '#topic-products' : paths.contact}>{visual.catalog ? 'להכיר את המוצרים' : 'לשיחת היכרות עם אסנת'}</a>
@@ -58,6 +74,14 @@ const reading = pages.filter(page => page.kind === 'article' && page.category ==
 
     </div>
   </section>
+  {pillar.bluf && pillar.bluf.length > 0 && (
+    <section class="pillar-bluf" aria-label="בקצרה">
+      <div class="container">
+        <strong>בקצרה:</strong>
+        <ul>{pillar.bluf.map(line => <li>{line}</li>)}</ul>
+      </div>
+    </section>
+  )}
   {leadGuide && (
     <section class="section topic-guide-section" id="topic-guides" aria-labelledby="topic-guide-heading">
       <div class="container">
@@ -83,6 +107,41 @@ const reading = pages.filter(page => page.kind === 'article' && page.category ==
       </div>
     </section>
   )}
+  {map.length > 0 && (
+    <section class="section pillar-map-section" aria-labelledby="pillar-map-heading">
+      <div class="container">
+        <h2 id="pillar-map-heading">{isBusiness ? 'מאיפה מתחילים' : 'מה מטריד אתכם, ומה מתאים'}</h2>
+        <ol class="pillar-map">
+          {map.map((row, i) => (
+            <li>
+              <span class="pillar-map-num">{String(i + 1).padStart(2, '0')}</span>
+              <a class="pillar-map-title" href={row.href}>{row.title}</a>
+              {row.products.length > 0 && <span class="pillar-map-products">{row.products.map((product, j) => <>{j > 0 && ' · '}<a href={product.path}>{product.title}</a></>)}</span>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+  {pillar.sections && pillar.sections.length > 0 && (
+    <article class="container narrow prose content-section pillar-article">
+      {pillar.sections.map(([heading, paragraph]) => (
+        <section><h2>{heading}</h2><Prose text={paragraph} /></section>
+      ))}
+      <aside class="pillar-note">
+        <p>{isBusiness ? 'מכירה ישירה היא עסק: ההכנסה תלויה במכירות ובזמן שמשקיעים, והיא שונה מאדם לאדם.' : 'המידע כאן כללי ולא מחליף בדיקה או ייעוץ של רופא, רוקח או איש מקצוע אחר. אם התסמינים נמשכים או מחמירים, כדאי לפנות לגורם רפואי.'}</p>
+      </aside>
+      {pillar.sources && pillar.sources.length > 0 && (
+        <div class="pillar-sources"><h2>מקורות</h2><ul>{pillar.sources.map(source => <li><a href={source.url} target="_blank" rel="noopener">{source.name}</a></li>)}</ul></div>
+      )}
+      {isBusiness && (
+        <div class="button-row">
+          <a class="button yellow" href={paths.contact}>לקביעת שיחת היכרות</a>
+          <a class="button outline" href={paths.business}>עוד על העבודה עם פוראוור</a>
+        </div>
+      )}
+    </article>
+  )}
   {visual.catalog && (
     <section class="section muted" id="topic-products" aria-labelledby="topic-product-heading">
       <div class="container">
@@ -99,7 +158,7 @@ const reading = pages.filter(page => page.kind === 'article' && page.category ==
         )}
         <div class="button-row">
           <a class="button yellow" href={visual.catalog}>לכל המוצרים בתחום</a>
-          <a class="button outline" href={whatsapp} target="_blank" rel="noopener noreferrer">לשאלה לאסנת בוואטסאפ</a>
+          <a class="button outline" href={whatsapp} target="_blank" rel="noopener noreferrer">לשאול את אסנת בוואטסאפ</a>
         </div>
       </div>
     </section>
@@ -125,16 +184,10 @@ const reading = pages.filter(page => page.kind === 'article' && page.category ==
       </div>
     </section>
   )}
-  {topic.sections && (
-    <article class="container narrow prose content-section">
-      {topic.sections.map(([heading, paragraph]) => (
-        <section><h2>{heading}</h2><p>{paragraph}</p></section>
-      ))}
-      <div class="button-row">
-        <a class="button yellow" href={paths.contact}>לקביעת שיחת היכרות</a>
-        <a class="button outline" href={paths.business}>עוד על העבודה עם פוראוור</a>
-      </div>
-    </article>
+  {pillar.questions && pillar.questions.length > 0 && (
+    <section class="section pillar-faq-section">
+      <div class="container"><FAQ items={pillar.questions} heading={`שאלות על ${topic.title}`} id="pillar-faq" schema /></div>
+    </section>
   )}
   <CallToAction />
 </Layout>
@@ -195,5 +248,25 @@ const reading = pages.filter(page => page.kind === 'article' && page.category ==
   }
   @media (prefers-reduced-motion: reduce) {
     .lead-guide img { transition: none; }
+  }
+  .pillar-bluf { background: var(--sage); padding-block: 26px; }
+  .pillar-bluf strong { font-family: 'Secular One', sans-serif; font-size: 20px; }
+  .pillar-bluf ul { margin: 8px 0 0; padding-inline-start: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 36px; font-size: 17px; line-height: 1.6; }
+  .pillar-map-section h2 { font-size: clamp(28px, 4vw, 46px); margin-block-end: 22px; }
+  .pillar-map { list-style: none; padding: 0; margin: 0; border-block-start: 1px solid var(--line); }
+  .pillar-map li { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 8px 24px; align-items: baseline; padding-block: 16px; border-block-end: 1px solid var(--line); }
+  .pillar-map-num { font-family: 'Secular One', sans-serif; color: #a9780d; font-size: 22px; }
+  .pillar-map-title { font-size: clamp(18px, 2vw, 22px); font-weight: 700; }
+  .pillar-map-title:hover, .pillar-map-products a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .pillar-map-products { font-size: 16px; color: var(--green-dark); font-weight: 600; }
+  .pillar-note { margin-block: 30px; padding: 18px 22px; border-radius: 16px; background: var(--muted); font-size: 16px; }
+  .pillar-note p { margin: 0; }
+  .pillar-sources h2 { font-size: 22px; }
+  .pillar-sources ul { padding-inline-start: 20px; font-size: 16px; }
+  .pillar-faq-section { padding-block-start: 0; }
+  @media (max-width: 760px) {
+    .pillar-bluf ul { grid-template-columns: 1fr; }
+    .pillar-map li { grid-template-columns: auto minmax(0, 1fr); }
+    .pillar-map-products { grid-column: 2; }
   }
 </style>

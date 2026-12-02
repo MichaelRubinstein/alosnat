@@ -1,8 +1,7 @@
 ---
 import "../styles/reference.css";
-import {pages} from "../lib/content";
 import type {Page} from "../lib/content";
-import PageCard from "../components/PageCard.astro";
+import topics from "../data/topics.json";
 interface Props{page?:Page;}
 ---
 
@@ -17,7 +16,7 @@ interface Props{page?:Page;}
         <div class="d4 d38 d57 d59 d72 d120 d224 d250 d305 d356" data-name="Frame">
           <h1 class="d65 d139 d165 d224 d250 d272 d300 d362" dir="auto">&#x5e0;&#x5de;&#x5e9;&#x5d9;&#x5da; &#x5d0;&#x5ea; &#x5d4;&#x5e9;&#x5d9;&#x5d7;&#x5d4; &#x5d1;&#x5d5;&#x5d5;&#x5d0;&#x5d8;&#x5e1;&#x5d0;&#x5e4;</h1>
           <p class="d62 d67 d135 d224 d250 d273 d288 d362" dir="auto">
-            את ההודעה לאסנת שולחים בוואטסאפ. אם לא נפתחה שיחה, לחצו על הכפתור וכתבו לה ישירות.
+            ההודעה שלכם נשלחת אליי בוואטסאפ. אם לא נפתחה שיחה, לחצו על הכפתור וכתבו לי ישירות.
           </p>
         </div>
         <div class="d22 d24 d28 d35 d38 d48 d57 d74 d120 d181 d224 d233 d250 d352" data-name="WhatsApp-Fast-Track">
@@ -29,36 +28,24 @@ interface Props{page?:Page;}
               &#x5e9;&#x5dc;&#x5d7;&#x5d5; &#x5d4;&#x5d5;&#x5d3;&#x5e2;&#x5d4; &#x5d1;&#x5d5;&#x5d5;&#x5d0;&#x5d8;&#x5e1;&#x5d0;&#x5e4;
             </p>
           </a>
-          <div class="d4 d38 d57 d58 d59 d80 d122 d141 d164 d224 d307" data-name="Frame">
-            <p class="d65 d165 d224 d250 d272 d287 d362" dir="auto">
-              רוצים לכתוב לאסנת?
-            </p>
-            <p class="d62 d67 d224 d250 d273 d284 d362" dir="auto">
-              &#x5dc;&#x5d7;&#x5e6;&#x5d5; &#x5db;&#x5d0;&#x5df; &#x5dc;&#x5de;&#x5e2;&#x5d1;&#x5e8; &#x5d9;&#x5e9;&#x5d9;&#x5e8; &#x5dc;&#x5e9;&#x5d9;&#x5d7;&#x5d4; &#x5d0;&#x5d9;&#x5e9;&#x5d9;&#x5ea; &#x5de;&#x5d5;&#x5dc; &#x5d0;&#x5e1;&#x5e0;&#x5ea; &#x5dc;&#x5dc;&#x5d0; &#x5db;&#x5dc; &#x5d4;&#x5ea;&#x5d7;&#x5d9;&#x5d9;&#x5d1;&#x5d5;&#x5ea;
-            </p>
-          </div>
         </div>
       </div>
       <div class="d38 d57 d59 d79 d122 d207 d222 d224 d250 d362" data-name="While-You-Wait">
         <div class="d38 d57 d59 d71 d120 d224 d250 d362" data-name="Frame">
           <div class="d9 d106 d224 d235 d250 d343" data-name="Rectangle"/>
           <p class="d4 d65 d141 d163 d165 d224 d250 d272 d294 d305 d361" dir="auto">
-            בינתיים: &#x5de;&#x5d3;&#x5e8;&#x5d9;&#x5db;&#x5d9;&#x5dd; &#x5e9;&#x5d9;&#x5e2;&#x5e9;&#x5d5; &#x5dc;&#x5db;&#x5dd; &#x5e1;&#x5d3;&#x5e8;
+            בינתיים אפשר לקרוא את המדריכים לפי נושא.
           </p>
           <p class="d4 d62 d67 d141 d163 d224 d250 d273 d287 d305 d361" dir="auto">
-            &#x5d4;&#x5e0;&#x5d4; &#x5db;&#x5de;&#x5d4; &#x5de;&#x5d0;&#x5de;&#x5e8;&#x5d9;&#x5dd; &#x5e4;&#x5d5;&#x5e4;&#x5d5;&#x5dc;&#x5e8;&#x5d9;&#x5d9;&#x5dd; &#x5e9;&#x5d9;&#x5e2;&#x5d6;&#x5e8;&#x5d5; &#x5dc;&#x5db;&#x5dd; &#x5dc;&#x5d4;&#x5ea;&#x5d7;&#x5d9;&#x5dc; &#x5dc;&#x5d4;&#x5d1;&#x5d9;&#x5df; &#x5d0;&#x5d9;&#x5da; &#x5d4;&#x5d2;&#x5d5;&#x5e3; &#x5d9;&#x5db;&#x5d5;&#x5dc; &#x5dc;&#x5d4;&#x5d1;&#x5e8;&#x5d9;&#x5d0; &#x5d1;&#x5d0;&#x5d5;&#x5e4;&#x5df; &#x5d8;&#x5d1;&#x5e2;&#x5d9;
-          </p>
+            בחרו נושא ותמצאו מדריכים עם מקורות ושאלות נפוצות. זה מידע כללי ולא תחליף לייעוץ רפואי.</p>
         </div>
-        <div class="cards-grid">{pages.filter(p=>p.kind==="article").slice(0,3).map(p=><PageCard page={p} />)}</div>
-      </div>
-      <div class="d38 d57 d120 d124 d189 d207 d224 d250 d362" data-name="Personal-Note">
-        <div class="d38 d57 d59 d72 d120 d224 d250 d351" data-name="Frame">
-          <div class="d88 d224 d250 d362" data-name="Rectangle">
-            <img alt="" class="d5 d116 d159 d167 d192 d271" src="/design/thanks-imgRectangle3.png" loading="lazy"/>
-          </div>
-          <p class="d4 d62 d67 d141 d224 d250 d274 d284 d305 d362" dir="auto">&#x5d0;&#x5e0;&#x5d9; &#x5db;&#x5d0;&#x5df; &#x5db;&#x5d3;&#x5d9; &#x5dc;&#x5d4;&#x5e7;&#x5e9;&#x5d9;&#x5d1;, &#x5dc;&#x5e2;&#x5e9;&#x5d5;&#x5ea; &#x5e1;&#x5d3;&#x5e8; &#x5d5;&#x5dc;&#x5e2;&#x5d6;&#x5d5;&#x5e8; &#x5dc;&#x5db;&#x5dd; &#x5dc;&#x5d1;&#x5d7;&#x5d5;&#x5e8; &#x5d0;&#x5ea; &#x5d4;&#x5d3;&#x5e8;&#x5da; &#x5e9;&#x5de;&#x5ea;&#x5d0;&#x5d9;&#x5de;&#x5d4; &#x5dc;&#x5db;&#x5dd;.</p>
-        </div>
+        <nav class="thanks-guides" aria-label="המדריכים לפי נושא">{topics.map(topic=><a href={`/${topic.slug}/`}>{topic.title}<span aria-hidden="true">←</span></a>)}</nav>
       </div>
       
     </div></div>
 
+<style>
+  .thanks-guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; width: 100%; max-width: 1063px; margin-inline: auto; }
+  .thanks-guides a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border: 1px solid var(--line, #e6e0d4); border-radius: 14px; background: #fff; font-weight: 700; font-size: 18px; color: inherit; text-decoration: none; }
+  .thanks-guides a:hover, .thanks-guides a:focus-visible { border-color: var(--yellow, #f5c518); }
+</style>

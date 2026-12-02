@@ -4,18 +4,24 @@ import ContactForm from '../components/ContactForm.astro';
 import FAQ from '../components/FAQ.astro';
 import { faqs } from '../data/faqs';
 import { whatsapp } from '../lib/content';
+import info from '../data/contact-info.json';
 ---
 <div class="service-page">
   <section class="service-opening">
     <div class="container service-split">
       <div class="service-copy">
         <h1>בואו נדבר.</h1>
-        <p>מתלבטים בין מוצרים, רוצים לדעת איך מזמינים, או יש לכם שאלה אחרי הרכישה? כתבו לי ואעזור לכם לעשות סדר.</p>
+        <p>כתבו לי בוואטסאפ אם אתם מתלבטים בין מוצרים, אם יש לכם שאלה על הזמנה מהחנות הרשמית או על שימוש במוצר שכבר קניתם.</p>
         <div class="button-row">
           <a class="button yellow" href={whatsapp} target="_blank" rel="noopener noreferrer">לדבר בוואטסאפ</a>
           <a class="button outline" href="tel:+972546707001" dir="ltr">054-670-7001</a>
         </div>
-        <a class="service-email" href="mailto:osnat@alosnat.co.il" dir="ltr">osnat@alosnat.co.il</a>
+        <a class="service-email" href="mailto:aloeosnat@gmail.com" dir="ltr">aloeosnat@gmail.com</a>
+        <ul class="contact-details">
+          {info.hours && <li><strong>שעות מענה:</strong> {info.hours}</li>}
+          {info.area && <li><strong>אזור:</strong> {info.area}</li>}
+          <li><strong>משלוחים:</strong> ההזמנה והמשלוח מתבצעים בחנות הרשמית של פוראוור ישראל, לפי תנאי המשלוח שמופיעים שם.</li>
+        </ul>
       </div>
       <figure class="service-portrait">
         <img src="/design/contact-imgRectangle.png" alt="אסנת שמש שור" width="640" height="640" fetchpriority="high" />
@@ -26,10 +32,13 @@ import { whatsapp } from '../lib/content';
   <section class="section">
     <div class="container service-split service-body">
       <div class="service-faq">
-        <h2>לפני שפונים</h2>
-        <FAQ items={faqs.contact} />
+        <FAQ items={faqs.contact} heading="לפני שפונים" id="contact-faq" schema />
       </div>
       <ContactForm />
     </div>
   </section>
 </div>
+<style>
+  .contact-details { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; font-size: 17px; }
+  .contact-details strong { font-weight: 700; }
+</style>

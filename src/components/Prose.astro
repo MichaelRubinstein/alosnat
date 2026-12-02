@@ -1,0 +1,23 @@
+---
+/**
+ * Renders a section body written in plain text: blank lines separate paragraphs,
+ * and a block whose lines all start with "- " becomes a bulleted list.
+ */
+interface Props { text: string }
+const { text } = Astro.props;
+const blocks = text.split(/\n\s*\n/).map(block => block.trim()).filter(Boolean).map(block => {
+  const lines = block.split('\n').map(line => line.trim()).filter(Boolean);
+  if (lines.length > 0 && lines.every(line => line.startsWith('- '))) {
+    return { type: 'list' as const, items: lines.map(line => line.slice(2).trim()) };
+  }
+  if (lines.length > 1 && lines.slice(1).every(line => line.startsWith('- ')) && lines[0].endsWith(':')) {
+    return { type: 'lead-list' as const, lead: lines[0], items: lines.slice(1).map(line => line.slice(2).trim()) };
+  }
+  return { type: 'paragraph' as const, text: lines.join(' ') };
+});
+---
+{blocks.map(block => block.type === 'list'
+  ? <ul>{block.items.map(item => <li>{item}</li>)}</ul>
+  : block.type === 'lead-list'
+    ? <><p>{block.lead}</p><ul>{block.items.map(item => <li>{item}</li>)}</ul></>
+    : <p>{block.text}</p>)}

@@ -1,4 +1,9 @@
-import articles from '../data/editorial-articles.json' with { type: 'json' };
+import allArticles from '../data/editorial-articles.json' with { type: 'json' };
+import published from '../data/editorial-published.json' with { type: 'json' };
+
+// Articles are built only once their slug is in editorial-published.json (approved by the three content
+// guardians and expanded to the plan). Until then they are not routed, listed or in the sitemap (1.12.2026).
+const articles = allArticles.filter(article => published.includes(article.slug));
 
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 

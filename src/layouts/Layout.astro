@@ -12,7 +12,7 @@ const pageTitle=title||page?.title||'אסנת שמש שור | Alosnat';
 const desc=description||page?.description||'פתרונות אלוורה מבית Forever Living Products, ידע וליווי אישי עם אסנת שמש שור.';
 const canonical=new URL(page?.path||Astro.url.pathname,'https://alosnat.com').href;
 const schema:Record<string,unknown>={'@context':'https://schema.org','@type':page?.kind==='article'?'Article':page?.kind==='product'?'Product':'WebPage',name:page?.heading||pageTitle,description:desc,url:canonical};
-if(canonical==='https://alosnat.com/forever-living-products-osnat-shemesh-schur/')schema.mainEntity={'@type':'Person','@id':canonical+'#osnat',name:'אסנת שמש שור',url:canonical,jobTitle:'משווקת עצמאית של מוצרי פוראוור'};
+if(canonical==='https://alosnat.com/forever-living-products-osnat-shemesh-schur/')schema.mainEntity={'@type':'Person','@id':canonical+'#osnat',name:'אסנת שמש שור',url:canonical,jobTitle:'משווקת עצמאית של מוצרי פוראוור',image:'https://alosnat.com/media/home/osnat-720.webp',telephone:'+972546707001',email:'aloeosnat@gmail.com',knowsAbout:['מוצרי אלוורה','Forever Living Products'],memberOf:{'@type':'Organization',name:'נשרים עפים גבוה',foundingDate:'2005',founder:{'@id':canonical+'#osnat'}}};
 if(page?.image)schema.image=new URL(page.image,'https://alosnat.com').href;
 if(page?.kind==='article'){schema.headline=page.heading;schema.author={'@type':'Person',name:'אסנת שמש שור',url:'https://alosnat.com/forever-living-products-osnat-shemesh-schur/','@id':'https://alosnat.com/forever-living-products-osnat-shemesh-schur/#osnat'};}
 if(page?.kind==='product')schema.brand={'@type':'Brand',name:'Forever Living Products'};

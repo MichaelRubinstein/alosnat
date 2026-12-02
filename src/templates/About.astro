@@ -2,19 +2,19 @@
 import '../styles/service.css';
 import ContactForm from '../components/ContactForm.astro';
 import FAQ from '../components/FAQ.astro';
-import { faqs } from '../data/faqs';
-import { body, pages, paths, returns, shipping, shop, whatsapp } from '../lib/content';
-import type { Page } from '../lib/content';
+import Reviews from '../components/Reviews.astro';
+import about from '../data/about.json';
+import topics from '../data/topics.json';
+import { returns, shipping, shop, whatsapp } from '../lib/content';
 
-interface Props { page?: Page; }
-const page = Astro.props.page ?? pages.find(page => page.kind === 'about')!;
+const faqItems = about.faq as [string, string][];
 ---
 <div class="service-page">
   <section class="service-opening">
     <div class="container service-split">
       <div class="service-copy">
         <h1>נעים להכיר,<br />אני אסנת שמש שור.</h1>
-        <p>משווקת עצמאית של מוצרי פוראוור משנת 2005. אני עוזרת ללקוחות להבין מה יש במוצרים, להשוות ביניהם ולהזמין מהחנות הרשמית.</p>
+        <p>{about.hero}</p>
         <div class="button-row">
           <a class="button yellow" href={whatsapp} target="_blank" rel="noopener noreferrer">לדבר איתי בוואטסאפ</a>
           <a class="button outline" href="#about-story">לסיפור שלי</a>
@@ -28,8 +28,15 @@ const page = Astro.props.page ?? pages.find(page => page.kind === 'about')!;
   <section class="section" id="about-story">
     <div class="container service-split service-body">
       <div>
-        <h2>מההיכרות עם האלוורה ועד אלוסנת</h2>
-        <div class="prose service-story" set:html={body(page)} />
+        <h2>{about.storyHeading}</h2>
+        <div class="prose service-story">
+          {about.story.map(text => <p>{text}</p>)}
+          <h3>איך אני עובדת איתכם</h3>
+          <ul>{about.work.map(text => <li>{text}</li>)}</ul>
+          <h3>איך נכתב המידע באתר</h3>
+          {about.standards.map(text => <p>{text}</p>)}
+          <p>על צמח האלוורה עצמו יש באתר מאמר: <a href="/Blog/the-history-of-alovera-the-magical-plant/">מה יש בעלה ומה ידוע על השימוש בו</a>.</p>
+        </div>
       </div>
       <img class="service-story-photo" src="/design/about-imgImage2.png" alt="אסנת שמש שור" width="560" height="620" loading="lazy" />
     </div>
@@ -37,21 +44,36 @@ const page = Astro.props.page ?? pages.find(page => page.kind === 'about')!;
   <section class="section service-resources">
     <div class="container service-split">
       <div>
-        <h2>קונים בתנאים ברורים</h2>
-        <p>הרכישה, התשלום והמשלוח מתבצעים מול פוראוור ישראל. קישורי הרכישה כוללים שיוך אליי כמשווקת.</p>
+        <h2>תשלום, משלוח והחזרות</h2>
+        <p>את התנאים קובעת החנות הרשמית של פוראוור ישראל. קישורי הרכישה באתר כוללים שיוך אליי כמשווקת.</p>
       </div>
-      <nav class="service-links" aria-label="קישורים לרכישה ולהמשך היכרות">
+      <nav class="service-links" aria-label="קישורים לרכישה">
         <a href={shop} target="_blank" rel="noopener noreferrer">לחנות הרשמית <span aria-hidden="true">↗</span></a>
         <a href={shipping} target="_blank" rel="noopener noreferrer">משלוחים ותשלום <span aria-hidden="true">↗</span></a>
         <a href={returns} target="_blank" rel="noopener noreferrer">החזרות והחלפות <span aria-hidden="true">↗</span></a>
-        <a href="/Blog/the-history-of-alovera-the-magical-plant/">מדריך לצמח האלוורה <span aria-hidden="true">←</span></a>
-        <a href="/build-a-wellness-business-from-home/">ליווי לעסק עצמאי מהבית <span aria-hidden="true">←</span></a>
       </nav>
+    </div>
+  </section>
+  <section class="section service-resources">
+    <div class="container service-split">
+      <div>
+        <h2>המדריכים באתר</h2>
+        <p>שבעה נושאים. בכל נושא יש עמוד מרכזי וחמישה מדריכים, ובכל אחד מהם רשימת מקורות ושאלות נפוצות.</p>
+      </div>
+      <nav class="service-links" aria-label="המדריכים לפי נושא">
+        {topics.map(topic => <a href={`/${topic.slug}/`}>{topic.title} <span aria-hidden="true">←</span></a>)}
+      </nav>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="about-team">
+    <div class="container">
+      <h2 id="about-team" class="about-team-heading">מה אומרים אנשים שאני מלווה</h2>
+      <Reviews />
     </div>
   </section>
   <section class="section">
     <div class="container service-split service-body">
-      <div class="service-faq"><h2>שאלות נפוצות על הליווי</h2><FAQ items={faqs.contact} /></div>
+      <div class="service-faq"><FAQ items={faqItems} heading="שאלות עליי ועל הליווי" id="about-faq" schema /></div>
       <ContactForm compact />
     </div>
   </section>

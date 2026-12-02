@@ -12,6 +12,8 @@ const assignments=JSON.parse(await fs.readFile('src/data/page-templates.json','u
 assignments.push(...editorialPages.map(({path,template})=>({path,template})));
 const errors=[];const warnings=[];const files=[];const seen=new Set();let header='';let narrativeBlocks=0;
 const output=p=>path.join('dist',decodeURI(p).replace(/^\//,''),p.endsWith('.html')?'':'index.html');
+// Pages whose imported text was replaced on purpose (1.12.2026: the old About text made disease claims and unverified counts).
+const replacedNarrative=new Set(['/forever-living-products-osnat-shemesh-schur/']);
 const norm=s=>s.replace(/\s+/g,'').replace(/\u00a0/g,'');
 async function walk(dir){for(const e of await fs.readdir(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())await walk(p);else if(p.endsWith('.html'))files.push(p);}}
 await walk('dist');
@@ -20,12 +22,13 @@ for(const page of pages){
   const raw=await fs.readFile(output(page.path),'utf8');const $=load(raw);
   if(assignments.find(p=>p.path===page.path)?.template!==page.template)errors.push('Template assignment mismatch: '+page.path);
   if($('main').attr('data-template')!==page.template)errors.push('Wrong rendered template: '+page.path);
-  if(['product','article','about','page','business','signup','testimonial'].includes(page.kind)){
+  if(['product','article','about','page','business','signup','testimonial'].includes(page.kind)&&!replacedNarrative.has(page.path)){
    const source=load(page.bodyHtml);const rendered=norm($('main').text());
    source('p,li').each((_,e)=>{const text=source(e).text().trim();if(text.length>=90){narrativeBlocks++;if(!rendered.includes(norm(text)))errors.push('Missing narrative block: '+page.path+' '+text.slice(0,65));}});
   }
  }catch(e){errors.push('Missing page: '+page.path+' '+e.message);}
 }
+{const {buildCaddyfile}=await import('./make-caddyfile.mjs');let cf='';try{cf=await fs.readFile('Caddyfile','utf8');}catch{}if(cf!==buildCaddyfile())errors.push('Caddyfile is missing or out of date: run node scripts/make-caddyfile.mjs (Railway serves with Caddy and ignores _redirects/_headers)');}
 const sitemap=await fs.readFile('dist/sitemap.xml','utf8');for(const p of pages)if(!sitemap.includes('https://alosnat.com'+p.path))errors.push('Missing sitemap URL: '+p.path);
 let topicPagesChecked=0;
 for(const route of topicRoutes){
