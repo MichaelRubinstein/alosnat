@@ -1,0 +1,26 @@
+---
+/** Osnat's card for the sticky reading sidebar. */
+import { whatsapp } from '../../lib/content';
+import { authorPortrait } from '../../lib/reading-visuals';
+interface Props { subject?: string }
+const { subject = 'שאלה כללית' } = Astro.props;
+---
+<section class="osnat-card" aria-label="שיחה עם אסנת">
+  <div class="osnat-card-head">
+    <img src={authorPortrait} alt="" width="60" height="60" loading="lazy" />
+    <p><strong>לדבר על זה עם אסנת</strong><span>ליווי אישי במוצרי פוראוור משנת 2005</span></p>
+  </div>
+  <button type="button" class="button yellow osnat-card-button" data-open-contact data-subject={subject}>לשאול את אסנת</button>
+  <a class="osnat-card-wa" href={whatsapp} target="_blank" rel="noopener noreferrer">או ישירות בוואטסאפ, בלי טופס <span aria-hidden="true">←</span></a>
+</section>
+<style>
+  .osnat-card { display: grid; gap: 14px; padding: 20px; border-radius: 20px; background: radial-gradient(90% 70% at 100% 0%, rgb(253 197 22 / .28), transparent 70%), #f8f0d9; }
+  .osnat-card-head { display: flex; align-items: center; gap: 12px; }
+  .osnat-card-head img { margin: 0; width: 60px; height: 60px; flex: none; border-radius: 50%; object-fit: cover; object-position: center 25%; border: 2px solid white; }
+  .osnat-card-head p { margin: 0; display: grid; gap: 3px; line-height: 1.35; }
+  .osnat-card-head strong { font-size: 18px; color: var(--ink); }
+  .osnat-card-head span { font-size: 14px; color: var(--text); }
+  .osnat-card-button { width: 100%; justify-content: center; }
+  .osnat-card-wa { justify-self: center; font-size: 14px; font-weight: 700; color: var(--green-dark); }
+  .osnat-card-wa:hover { text-decoration: underline; text-underline-offset: 4px; }
+</style>

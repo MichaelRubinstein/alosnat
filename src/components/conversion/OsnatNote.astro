@@ -1,0 +1,25 @@
+---
+/** Osnat's margin note inside the text: one sentence in her voice and a quiet button that opens the drawer. */
+import { authorPortrait } from '../../lib/reading-visuals';
+interface Props { subject?: string; text: string }
+const { subject = 'שאלה כללית', text } = Astro.props;
+---
+<aside class="osnat-note" aria-label="הערה מאסנת">
+  <img src={authorPortrait} alt="" width="52" height="52" loading="lazy" />
+  <p>{text}</p>
+  <p class="osnat-note-sign">אסנת</p>
+  <button type="button" class="osnat-note-button" data-open-contact data-subject={subject}>לשאול את אסנת <span aria-hidden="true">←</span></button>
+</aside>
+<style>
+  .osnat-note { position: relative; display: grid; gap: 10px; margin-block: 8px 28px; padding: 24px 22px 20px; border-radius: 18px; background: #fdf6dc; border: 1px solid #ecd9a2; box-shadow: 0 16px 34px rgb(129 100 26 / .12); rotate: -1deg; font-size: 16px; line-height: 1.6; }
+  .osnat-note::before { content: ''; position: absolute; top: -9px; inset-inline-start: 38%; width: 70px; height: 18px; background: rgb(253 197 22 / .55); rotate: -3deg; }
+  .osnat-note img { margin: 0; justify-self: start; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: center 25%; border: 2px solid white; }
+  .osnat-note p { margin: 0; color: var(--ink); }
+  .osnat-note .osnat-note-sign { font-family: 'Secular One', sans-serif; font-size: 20px; color: var(--green); }
+  .osnat-note-button { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--ink); color: white; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; transition: background .2s; }
+  .osnat-note-button:hover { background: var(--green-dark); }
+  @media (min-width: 768px) {
+    .osnat-note { float: left; width: clamp(220px, 30%, 290px); margin: 6px clamp(22px, 3vw, 40px) 22px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .osnat-note { rotate: none; } }
+</style>

@@ -10,8 +10,16 @@ interface Props {
   root?: { href: string; label: string };
   topic?: { href: string; label: string };
   duration?: number;
+  /** Real figures about the page, shown under the description ("6 דקות קריאה", "מדריך 2 מתוך 5"). */
+  facts?: string[];
+  /** Subject that travels into Osnat's drawer. */
+  subject?: string;
 }
-const { title, description, photo, alt = '', root = { href: paths.blog, label: 'מדריכים ומאמרים' }, topic, duration } = Astro.props;
+const { title, description, photo, alt = '', root = { href: paths.blog, label: 'מדריכים ומאמרים' }, topic, duration, facts = [], subject = 'שאלה כללית' } = Astro.props;
+// Two beats: a title with ": " splits there, the second beat in a light weight.
+const cut = title.indexOf(': ');
+const [first, second] = cut > 0 ? [title.slice(0, cut + 1), title.slice(cut + 2)] : [title, ''];
+const meta = [...(duration ? [`${duration} דקות קריאה`] : []), ...facts];
 ---
 <header class="reading-opening">
   <div class="container opening-inner">
@@ -21,30 +29,48 @@ const { title, description, photo, alt = '', root = { href: paths.blog, label: '
         <a href={root.href}>{root.label}</a>
         {topic && <><span aria-hidden="true">/</span><a href={topic.href}>{topic.label}</a></>}
       </nav>
-      <h1>{title}</h1>
-      <p>{description}</p>
-      {duration && <div class="opening-author">
-        <img src={authorPortrait} alt="" width="42" height="42" />
-        <a href={paths.about}>אסנת שמש שור</a><span aria-hidden="true">·</span><span>{duration} דקות קריאה</span>
-      </div>}
+      <h1>{first}{second && <> <span>{second}</span></>}</h1>
+      <p class="opening-description">{description}</p>
+      {meta.length > 0 && <ul class="opening-meta">{meta.map(item => <li>{item}</li>)}</ul>}
+      <div class="opening-actions">
+        <a class="opening-read" href="#reading">לקריאה <span aria-hidden="true">↓</span></a>
+      </div>
+      <a class="opening-author" href={paths.about}>
+        <img src={authorPortrait} alt="" width="44" height="44" />
+        <span><strong>אסנת שמש שור</strong></span>
+      </a>
       <slot />
     </div>
-    <img class="opening-photo" src={photo.src} srcset={photo.srcset} sizes="(max-width: 800px) 92vw, 46vw" alt={alt} fetchpriority="high" width="960" height="780" />
+    <img class="opening-photo" src={photo.src} srcset={photo.srcset} sizes="(max-width: 767px) 92vw, 46vw" alt={alt} fetchpriority="high" width="960" height="780" />
   </div>
 </header>
 <style>
-  .reading-opening { background: #f5efdf; color: var(--ink); }
-  .opening-inner { display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: center; padding-block: clamp(35px, 6vw, 88px); }
+  /* Fills the fold (global rule); every size is in px, which the build turns into the proportional unit. */
+  .reading-opening { background: linear-gradient(180deg, #f8f2e2 0%, #f3ead3 100%); color: var(--ink); }
+  .opening-inner { height: 100%; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 80px; align-items: center; padding-block: 56px; }
   .opening-copy { min-width: 0; }
-  .opening-copy .breadcrumb { margin-block: 0 28px; flex-wrap: wrap; }
-  h1 { font-size: clamp(33px, 4.15vw, 65px); line-height: 1.12; text-wrap: balance; }
-  p { font-size: clamp(18px, 2vw, 23px); line-height: 1.65; max-width: 42ch; margin-block: 22px 0; }
-  .opening-photo { width: 100%; height: clamp(310px, 42vw, 520px); object-fit: cover; object-position: center 42%; border-radius: 6px 62px 6px 6px; }
-  .opening-author { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-block-start: 27px; font-size: 14px; font-weight: 650; }
-  .opening-author img { object-fit: cover; object-position: center 29%; border-radius: 50%; }
-  @media (max-width: 800px) {
-    .opening-inner { grid-template-columns: 1fr; }
-    .opening-copy .breadcrumb { margin-block-end: 17px; }
-    .opening-photo { height: clamp(225px, 65vw, 340px); border-start-end-radius: 36px; }
+  .opening-copy .breadcrumb { margin-block: 0 30px; flex-wrap: wrap; }
+  h1 { font-size: 64px; line-height: 1.08; text-wrap: balance; }
+  h1 span { display: block; margin-block-start: 6px; font-family: 'Assistant', sans-serif; font-weight: 300; font-size: .78em; line-height: 1.12; color: var(--green); }
+  .opening-description { font-size: 21px; line-height: 1.6; max-width: 40ch; margin-block: 24px 0; }
+  .opening-meta { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 24px 0 0; padding: 0; font-size: 15px; font-weight: 700; color: var(--green-dark); }
+  .opening-meta li + li::before { content: '·'; margin-inline-end: 22px; color: var(--gold); }
+  .opening-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-block-start: 34px; }
+  .opening-read { font-weight: 700; color: var(--ink); border-block-end: 2px solid var(--yellow); padding-block-end: 3px; }
+  .opening-author { display: flex; align-items: center; gap: 12px; width: fit-content; margin-block-start: 38px; padding-block-start: 22px; border-block-start: 1px solid var(--line); font-size: 14px; line-height: 1.4; color: var(--text); }
+  .opening-author img { width: 44px; height: 44px; object-fit: cover; object-position: center 25%; border-radius: 50%; }
+  .opening-author strong { display: block; font-size: 15px; color: var(--ink); }
+  .opening-photo { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center 42%; border-radius: 8px 80px 8px 8px; }
+  /* Phones and portrait tablets: copy first, the photo takes the rest of the fold. */
+  @media (max-width: 1023px) and (orientation: portrait), (max-width: 767px) {
+    .opening-inner { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 22px; padding-block: 22px; }
+    .opening-copy .breadcrumb { margin-block-end: 14px; }
+    h1 { font-size: 34px; }
+    .opening-description { font-size: 17px; margin-block-start: 12px; }
+    .opening-meta { margin-block-start: 12px; font-size: 13px; gap: 4px 14px; }
+    .opening-meta li + li::before { margin-inline-end: 14px; }
+    .opening-actions { margin-block-start: 16px; }
+    .opening-author { display: none; }
+    .opening-photo { border-radius: 8px 48px 8px 8px; }
   }
 </style>

@@ -3,6 +3,8 @@ import CallToAction from '../components/CallToAction.astro';
 import JournalCard from '../components/JournalCard.astro';
 import ReadingOpening from '../components/ReadingOpening.astro';
 import FAQ from '../components/FAQ.astro';
+import OsnatCard from '../components/conversion/OsnatCard.astro';
+import LetterToOsnat from '../components/conversion/LetterToOsnat.astro';
 import pageFaqs from '../data/page-faqs.json';
 import { paths, pages, body, related, shortTitle, reading, type Page } from '../lib/content';
 import { articlePhoto, authorPortrait, topicForArticle } from '../lib/reading-visuals';
@@ -14,12 +16,13 @@ interface Props { page: Page; }
 const { page } = Astro.props;
 const $ = load(body(page), {}, false);
 const toc: { id: string; title: string }[] = [];
+// Contents list: main headings only (no sub-headings), each title once, so the sidebar stays short.
 $('h2,h3').each((index, element) => {
   const title = $(element).text().trim();
   if (!title) return;
   const id = $(element).attr('id') || 'section-' + index;
   $(element).attr('id', id);
-  toc.push({ id, title });
+  if (element.tagName === 'h2' && !toc.some(entry => entry.title === title)) toc.push({ id, title });
 });
 const topic = topicForArticle(page);
 const photo = articlePhoto(page);
@@ -28,10 +31,21 @@ const products = [...new Set(page.links.map(link => link.href))]
   .map(path => pages.find(item => item.path === path && item.kind === 'product'))
   .filter((item): item is Page => Boolean(item)).slice(0, 3);
 const next = related(page);
+// In-text conversion: split the body at its top-level headings. Osnat's note floats beside the text after the heading
+// about a third of the way in; the letter goes before the heading at about two thirds (or at the end of short pieces).
+const nodes = $.root().contents().toArray();
+const headings = nodes.map((node, i) => (node.type === 'tag' && /^h[23]$/.test(node.name) ? i : -1)).filter(i => i >= 0);
+const firstParagraph = nodes.findIndex(node => node.type === 'tag' && node.name === 'p');
+const noteAfter = headings.length >= 2 ? headings[Math.min(headings.length - 1, Math.round(headings.length * 0.3))] : Math.max(firstParagraph, 0);
+const letterBefore = headings.length >= 3 ? headings.find(i => i > noteAfter && i >= headings[Math.round(headings.length * 0.65)]) ?? nodes.length : nodes.length;
+const html = (from: number, to: number) => nodes.slice(from, to).map(node => $.html(node)).join('');
+const bodyParts = [html(0, noteAfter + 1), html(noteAfter + 1, letterBefore), html(letterBefore, nodes.length)];
+const letterTopic = topic?.title ?? 'מוצרי האלוורה';
+const subject = shortTitle(page);
 const faqItems = (pageFaqs as unknown as Record<string, [string, string][]>)[page.path];
 ---
-<ReadingOpening title={shortTitle(page)} description={page.description} photo={photo} alt={page.imageAlt} duration={reading(page)} topic={topic ? { href: `/${topic.slug}/`, label: topic.title } : undefined} />
-<section class="section reading-section">
+<ReadingOpening title={shortTitle(page)} description={page.description} photo={photo} alt={page.imageAlt} duration={reading(page)} topic={topic ? { href: `/${topic.slug}/`, label: topic.title } : undefined} facts={faqItems?.length ? [faqItems.length === 1 ? 'שאלה ותשובה אחת' : `${faqItems.length} שאלות ותשובות`] : []} subject={subject} />
+<section class="section reading-section" id="reading">
   <div class="container reading-spread">
     <aside class="reading-rail">
       <nav class="reading-index" aria-label="תוכן המאמר">
@@ -39,6 +53,7 @@ const faqItems = (pageFaqs as unknown as Record<string, [string, string][]>)[pag
         {toc.length > 0 ? toc.map(entry => <a href={'#' + entry.id}>{entry.title}<span aria-hidden="true">↙</span></a>) : <a href="#article-body">למאמר המלא<span aria-hidden="true">↙</span></a>}
         {faqItems && <a href="#article-faq">שאלות נפוצות<span aria-hidden="true">↙</span></a>}
       </nav>
+      <OsnatCard subject={subject} />
       {products.length > 0 && <section class="reading-product-links">
         <h2>מוצרים שהוזכרו במאמר</h2>
         {products.map(product => <a href={product.path}>
@@ -49,7 +64,12 @@ const faqItems = (pageFaqs as unknown as Record<string, [string, string][]>)[pag
       </section>}
     </aside>
     <div class="reading-text">
-      <article class="prose" id="article-body" set:html={$.html()} />
+      <article class="prose" id="article-body">
+        <Fragment set:html={bodyParts[0]} />
+        <Fragment set:html={bodyParts[1]} />
+        <LetterToOsnat topic={letterTopic} id={`letter-${page.path.replace(/[^a-z0-9]+/gi, '-')}`} />
+        <Fragment set:html={bodyParts[2]} />
+      </article>
       {faqItems && <div class="article-faq"><FAQ items={faqItems} heading="שאלות נפוצות על צמח האלוורה" id="article-faq" schema /></div>}
       <div class="reading-author-box">
         <img src={authorPortrait} alt="אסנת שמש שור" width="88" height="88" loading="lazy" />

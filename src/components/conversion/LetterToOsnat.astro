@@ -1,0 +1,43 @@
+---
+/** "A short letter to Osnat": the visitor completes one sentence and it opens as a WhatsApp message to review. */
+import { authorPortrait } from '../../lib/reading-visuals';
+interface Props { topic: string; id?: string }
+const { topic, id = 'letter' } = Astro.props;
+---
+<form class="osnat-letter" data-letter={topic} aria-labelledby={`${id}-title`}>
+  <div class="letter-head">
+    <img src={authorPortrait} alt="" width="44" height="44" loading="lazy" />
+    <p><strong id={`${id}-title`}>מכתב קצר לאסנת</strong><span>השלימו את החלקים החסרים.</span></p>
+  </div>
+  <p class="letter-line">
+    שלום אסנת, יש לי שאלה על <b>{topic}</b>. השאלה היא
+    <label class="sr-only" for={`${id}-for`}>בשביל מי השאלה</label>
+    <select id={`${id}-for`} name="for" required>
+      <option value="בשבילי">בשבילי</option>
+      <option value="בשביל בן או בת משפחה">בשביל בן או בת משפחה</option>
+      <option value="בשביל תינוק או ילד">בשביל תינוק או ילד</option>
+    </select>,
+    ומה שמעסיק אותי כרגע הוא
+    <label class="sr-only" for={`${id}-worry`}>מה מעסיק אותך</label>
+    <input id={`${id}-worry`} name="worry" required maxlength="160" placeholder="כתבו כאן במילים שלכם" autocomplete="off" />.
+  </p>
+  <div class="letter-foot">
+    <button class="button yellow" type="submit">לפתוח את ההודעה בוואטסאפ</button>
+    <small>ההודעה לא נשלחת מהאתר. תראו אותה לפני שתשלחו, ותוכלו לשנות בה מה שתרצו.</small>
+  </div>
+</form>
+<style>
+  .osnat-letter { clear: both; margin-block: clamp(36px, 4vw, 56px); padding: clamp(24px, 3vw, 40px); background: white; border: 1px solid var(--line); border-block-start: 4px solid var(--yellow); border-radius: 6px 6px 22px 22px; box-shadow: 0 18px 40px rgb(65 64 66 / .07); }
+  .letter-head { display: flex; align-items: center; gap: 14px; margin-block-end: 18px; }
+  .letter-head img { margin: 0; flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: center 25%; }
+  .letter-head p { margin: 0; display: grid; gap: 2px; line-height: 1.4; }
+  .letter-head strong { font-family: 'Secular One', sans-serif; font-weight: 400; font-size: 1.25em; color: var(--ink); }
+  .letter-head span { font-size: 15px; color: var(--text); }
+  .letter-line { margin: 0; font-size: clamp(18px, 1.45vw, 22px); line-height: 2.2; color: var(--ink); }
+  .letter-line select, .letter-line input { font: inherit; font-weight: 700; color: var(--green-dark); background: transparent; border: 0; border-block-end: 2px dashed var(--gold); border-radius: 0; padding: 0 4px; margin-inline: 2px; }
+  .letter-line select { cursor: pointer; appearance: none; field-sizing: content; min-width: 4em; padding-inline-end: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2370540d' stroke-width='2'/%3E%3C/svg%3E") no-repeat left 4px center / 11px; }
+  .letter-line input { width: min(100%, 15em); }
+  .letter-line :is(select, input):focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; border-block-end-style: solid; }
+  .letter-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-block-start: 22px; }
+  .letter-foot small { font-size: 14px; color: var(--text); }
+</style>

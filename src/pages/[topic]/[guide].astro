@@ -3,6 +3,8 @@ import CallToAction from '../../components/CallToAction.astro';
 import Prose from '../../components/Prose.astro';
 import FAQ from '../../components/FAQ.astro';
 import ReadingOpening from '../../components/ReadingOpening.astro';
+import OsnatCard from '../../components/conversion/OsnatCard.astro';
+import LetterToOsnat from '../../components/conversion/LetterToOsnat.astro';
 import Layout from '../../layouts/Layout.astro';
 import { findPage, paths, productName, whatsapp } from '../../lib/content';
 import { topicPhoto } from '../../lib/reading-visuals';
@@ -48,6 +50,18 @@ const reviewSchema = guide.review ? {
     : { '@type': 'Person', name: 'אסנת שמש שור', url: 'https://alosnat.com/forever-living-products-osnat-shemesh-schur/' },
 } : undefined;
 const topicPath = `/${topic.slug}/`;
+// In-text conversion: Osnat's note beside the text about a third of the way in, the letter after about two thirds.
+const sectionCount = guide.sections.length;
+const noteAt = Math.min(sectionCount - 1, Math.max(0, Math.round(sectionCount * 0.3)));
+const letterAfter = Math.max(noteAt + 1, Math.round(sectionCount * 0.65)) - 1;
+const subject = guide.title;
+const words = [guide.answer, ...(guide.bluf ?? []), ...guide.sections.flat(), guide.protocol?.intro ?? '', ...(guide.protocol?.steps.flat() ?? []), ...(guide.questions?.flat() ?? [])].join(' ').split(/\s+/).length;
+const minutes = Math.max(2, Math.round(words / 180));
+const position = (topic.guides ?? []).findIndex(item => item.slug === guide.slug) + 1;
+const facts = [
+  ...(guide.questions?.length ? [guide.questions.length === 1 ? 'שאלה ותשובה אחת' : `${guide.questions.length} שאלות ותשובות`] : []),
+  `מדריך ${position} מתוך ${topic.guides?.length ?? 1}`,
+];
 const siblings = (topic.guides ?? []).filter(item => item.slug !== guide.slug);
 const index: Pair[] = [
   ...guide.sections.map(([heading], i): Pair => [heading, `guide-section-${i + 1}`]),
@@ -58,14 +72,15 @@ const index: Pair[] = [
 ---
 <Layout title={guide.metaTitle ?? `${guide.title} | אלוסנת`} description={guide.answer}>
   {reviewSchema && <script type="application/ld+json" set:html={JSON.stringify(reviewSchema).replace(/</g, '\\u003c')} />}
-  <ReadingOpening title={guide.title} description={guide.answer} photo={topicPhoto(topic.slug)} root={{ href: '/solutions/', label: 'פתרונות' }} topic={{ href: topicPath, label: topic.title }} />
-  <div class="section reading-section">
+  <ReadingOpening title={guide.title} description={guide.answer} photo={topicPhoto(topic.slug)} root={{ href: '/solutions/', label: 'פתרונות' }} topic={{ href: topicPath, label: topic.title }} duration={minutes} facts={facts} subject={subject} />
+  <div class="section reading-section" id="reading">
     <div class="container reading-spread">
       <aside class="reading-rail">
         <nav class="reading-index" aria-label="תוכן המדריך">
           <h2>במדריך הזה</h2>
           {index.map(([label, id]) => <a href={`#${id}`}>{label}<span aria-hidden="true">↙</span></a>)}
         </nav>
+        <OsnatCard subject={subject} />
         {primary.length > 0 && <section class="reading-product-links">
           <h2>המוצרים במדריך</h2>
           {primary.map(product => (
@@ -85,7 +100,10 @@ const index: Pair[] = [
           </aside>
         )}
         {guide.sections.map(([heading, paragraph], i) => (
-          <section class="guide-body"><h2 id={`guide-section-${i + 1}`}>{heading}</h2><Prose text={paragraph} /></section>
+          <>
+            <section class="guide-body"><h2 id={`guide-section-${i + 1}`}>{heading}</h2><Prose text={paragraph} /></section>
+            {i === Math.min(letterAfter, sectionCount - 1) && <LetterToOsnat topic={isBusiness ? 'עסק עצמאי מהבית' : topic.title} id={`letter-${guide.slug}`} />}
+          </>
         ))}
         {guide.protocol && (
           <section class="guide-protocol" aria-labelledby="guide-protocol">

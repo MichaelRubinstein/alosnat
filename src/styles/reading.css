@@ -31,3 +31,6 @@
 @media (max-width: 620px) {
   .reading-recommendation-grid { grid-template-columns: minmax(0, 1fr); }
 }
+/* Osnat's card sits between the contents and the products; the rail never needs its own scrollbar on normal screens. */
+.reading-rail .osnat-card { margin-block-start: 26px; }
+@media (min-width: 768px) and (max-height: 860px) { .reading-rail .reading-product-links { display: none; } }

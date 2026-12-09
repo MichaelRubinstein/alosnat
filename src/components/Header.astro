@@ -29,11 +29,14 @@ const links = [
 </header>
 
 <style>
-  .site-header { background: #fffdf8; border-block-end: 1px solid #eaddc4; }
+  /* Sticky on every page. Height never changes on scroll, so nothing below it jumps. */
+  .site-header { position: sticky; top: 0; z-index: 40; background: rgb(255 253 248 / .94); backdrop-filter: saturate(1.2) blur(10px); border-block-end: 1px solid #eaddc4; transition: box-shadow .2s; }
+  .site-header[data-scrolled] { box-shadow: 0 6px 24px rgb(48 47 49 / .07); }
   .header-inner { min-height: 86px; gap: 20px; }
   .brand-image { width: clamp(190px, 19vw, 280px); height: 70px; object-fit: contain; object-position: right; }
   .header-tools { display: flex; align-items: center; gap: 9px; flex: none; }
   .header-icon { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); background: transparent; border-radius: 50%; padding: 0; cursor: pointer; }
+  .header-icon svg { width: 22px; height: 22px; }
   .header-icon:hover { background: var(--sage); }
   .menu-toggle { display: none; }
   .main-nav { gap: clamp(14px, 2vw, 28px); }

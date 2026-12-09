@@ -1,0 +1,18 @@
+
+> alosnat-astro@1.0.0 verify
+> node scripts/verify.mjs
+
+{
+  "created": "2026-12-09T12:31:15.834Z",
+  "contentPages": 102,
+  "topicPages": 43,
+  "topicPagesChecked": 43,
+  "productPages": 60,
+  "htmlOutputs": 193,
+  "templateAssignments": 114,
+  "localAssetsChecked": 240,
+  "narrativeBlocksChecked": 395,
+  "sharedHeaderConsistent": true,
+  "errors": [],
+  "warnings": []
+}

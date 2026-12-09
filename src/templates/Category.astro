@@ -32,7 +32,7 @@ const consult = whatsapp + '?text=' + encodeURIComponent('שלום אסנת, א�
           <h2 id="category-products-heading">מוצרים בתחום</h2>
           <p>בחרו מוצר לצפייה בתמונות, בפרטים ובדרך הרכישה.</p>
         </div>
-        <ArchiveGrid items={items} categoryFilter={false} />
+        <ArchiveGrid items={items} categoryFilter={false} help={`בחירת מוצר: ${catalogCategoryTitle(page)}`} />
       </div>
     </section>
   )}

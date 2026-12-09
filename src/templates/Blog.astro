@@ -1,6 +1,7 @@
 ---
 import CallToAction from '../components/CallToAction.astro';
 import JournalCard from '../components/JournalCard.astro';
+import HelpTile from '../components/conversion/HelpTile.astro';
 import { pages, paths, members, shortTitle, body, type Page } from '../lib/content';
 import { articlePhoto, authorPortrait } from '../lib/reading-visuals';
 import topics from '../data/topics.json';
@@ -60,7 +61,7 @@ const introduction = isCategory ? (page.summary || page.description) : 'מדרי
         </>}
         <span class="filter-count" data-filter-count aria-live="polite">{articles.length} תוצאות</span>
       </div>
-      <div class="journal-archive-grid">{articles.map(item => <JournalCard page={item} filterable />)}</div>
+      <div class="journal-archive-grid">{articles.map((item, i) => <>{i === Math.min(2, articles.length - 1) && <HelpTile title="לא מצאתם את התשובה?" text="כתבו לי מה חיפשתם, ואפנה אתכם למדריך המתאים." subject="שאלה ממרכז הידע" count={articles.length} />}<JournalCard page={item} filterable /></>)}</div>
       <p class="empty-state" data-empty hidden={articles.length !== 0}>לא נמצאו תוצאות. נסו לחפש מילה אחרת.</p>
     </div>
     {page.bodyHtml.trim() && <details class="source-details"><summary>עוד בנושא</summary><div class="prose" set:html={body(page)} /></details>}

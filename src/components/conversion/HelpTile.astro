@@ -1,0 +1,37 @@
+---
+/** A calm tile inside a product or article grid: Osnat helps choose. It stays visible while the grid is filtered. */
+import { authorPortrait } from '../../lib/reading-visuals';
+interface Props { title: string; text: string; subject: string; count: number }
+const { title, text, subject, count } = Astro.props;
+// The tile widens to fill the row it leaves open, so the grid never ends with a lone card (3 and 2 columns).
+const s3 = 3 - (count % 3);
+const s2 = count % 2 === 0 ? 2 : 1;
+---
+<aside class:list={["help-tile", { "wide3": s3 > 1, "wide2": s2 > 1 }]} aria-label="עזרה בבחירה" style={`--s3:${s3};--s2:${s2}`}>
+  <div class="help-tile-inner">
+  <img src={authorPortrait} alt="" width="64" height="64" loading="lazy" />
+  <h3>{title}</h3>
+  <p>{text}</p>
+  <button type="button" class="button yellow" data-open-contact data-subject={subject}>לשאול את אסנת</button>
+  <span class="help-tile-sign">אסנת</span>
+  </div>
+</aside>
+<style>
+  .help-tile { display: grid; align-content: center; padding: 32px 28px; border-radius: 24px; background: radial-gradient(110% 80% at 100% 0%, rgb(253 197 22 / .3), transparent 65%), #f8f0d9; border: 1px solid #ecd9a2; min-height: 100%; box-sizing: border-box; }
+  .help-tile-inner { display: grid; justify-items: start; gap: 14px; }
+  /* Wide (it fills two or three columns of the grid): photo, words and button in one row. */
+  @media (min-width: 1024px) { .wide3 .help-tile-inner { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'img title button' 'img text button' 'img sign button'; align-items: center; gap: 6px 28px; } }
+  @media (min-width: 768px) and (max-width: 1023px) { .wide2 .help-tile-inner { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'img title button' 'img text button' 'img sign button'; align-items: center; gap: 6px 28px; } }
+  @media (min-width: 768px) {
+    :is(.wide3, .wide2) .help-tile-inner > img { grid-area: img; }
+    :is(.wide3, .wide2) .help-tile-inner > h3 { grid-area: title; }
+    :is(.wide3, .wide2) .help-tile-inner > p { grid-area: text; max-width: 60ch; }
+    :is(.wide3, .wide2) .help-tile-inner > .button { grid-area: button; margin: 0; }
+    :is(.wide3, .wide2) .help-tile-inner > .help-tile-sign { grid-area: sign; }
+  }
+  .help-tile img { margin: 0; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: center 25%; border: 3px solid white; box-shadow: 0 8px 20px rgb(65 64 66 / .12); }
+  .help-tile h3 { font-size: 26px; line-height: 1.2; color: var(--ink); }
+  .help-tile p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); max-width: 30ch; }
+  .help-tile .button { margin-block-start: 6px; }
+  .help-tile-sign { font-size: 13px; font-weight: 700; color: var(--green-dark); }
+</style>

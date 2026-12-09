@@ -5,6 +5,7 @@ import { design, pages, paths, productInfo, related, returns, shipping, whatsapp
 import { catalogCategoryTitle, productPresentation } from '../lib/product-presentation';
 import PageCard from '../components/PageCard.astro';
 import FAQ from '../components/FAQ.astro';
+import OsnatNote from '../components/conversion/OsnatNote.astro';
 import { faqs } from '../data/faqs';
 
 interface Props { page: Page; }
@@ -69,6 +70,21 @@ const sections = info.toc.filter(section => section.title.length < 95);
       </div>
     </div>
   </section>
+  <div class="container product-after">
+            <p class="checkout-note">{page.purchaseUrl
+              ? 'המחיר והזמינות מתעדכנים אצל פוראוור ישראל. התשלום והמשלוח מתבצעים דרך החנות הרשמית.'
+              : 'אסנת תעזור לכם לבדוק אם המוצר זמין בחנות הרשמית.'}</p>
+            <div class="purchase-policies">
+              <a href={shipping} target="_blank" rel="noopener noreferrer">משלוחים ותשלום ↗</a>
+              <a href={returns} target="_blank" rel="noopener noreferrer">החזרות והחלפות ↗</a>
+              <a href="#product-details">מידע על המוצר ↓</a>
+            </div>
+          <a class="product-consult" href={consult} target="_blank" rel="noopener noreferrer">
+            <img src={design.home.imgOsnatPhoto} alt="" width="60" height="60" />
+            <span><strong>יש לכם שאלה על המוצר?</strong><small>דברו איתי בוואטסאפ · אסנת שמש שור</small></span>
+            <span aria-hidden="true">←</span>
+          </a>
+  </div>
 
   <section class="section product-reading" id="product-details" aria-label="מידע על המוצר">
     <div class="container product-content-layout">
@@ -77,6 +93,7 @@ const sections = info.toc.filter(section => section.title.length < 95);
         <nav aria-label="תוכן פרטי המוצר">{sections.map(section => <a href={'#' + section.id}>{section.title} <span aria-hidden="true">←</span></a>)}</nav>
       </aside>}
       <article class="product-narrative">
+        <OsnatNote subject={`שאלה על ${title}`} text="יש כמה מוצרים שנראים דומים. כתבו לי מה אתם מחפשים, ואסביר במה הם שונים." />
         <div class="prose" set:html={info.html} />
         <div class="product-care-note"><strong>הוראות שימוש והתאמה</strong><p>קראו את התווית והוראות השימוש שעל גבי המוצר. בשאלות על התאמה למצב בריאותי, תרופות או היריון יש להתייעץ עם איש מקצוע רפואי.</p></div>
       </article>
@@ -109,7 +126,7 @@ const sections = info.toc.filter(section => section.title.length < 95);
     </div>
   </section>}
 
-  <div class="mobile-purchase">
+  <div class="mobile-purchase" data-mobile-purchase hidden>
     <a class="button yellow" href={purchase} target="_blank" rel="noopener noreferrer">{buyLabel} <span aria-hidden="true">↗</span></a>
   </div>
   {mainImage && <dialog class="image-dialog" aria-label="תמונת המוצר בהגדלה">

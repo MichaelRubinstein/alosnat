@@ -5,7 +5,12 @@ document.querySelectorAll('#main-nav a').forEach(a=>a.addEventListener('click',(
 document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach(form=>form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const text=`שלום אסנת, שמי ${data.get('name')}.\nטלפון: ${data.get('phone')}\n${data.get('email')?'אימייל: '+data.get('email')+'\n':''}${data.get('topic')?'נושא: '+data.get('topic')+'\n':''}${data.get('message')||''}`;window.open('https://wa.me/972546707001?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');}));
 const contactDrawer=document.querySelector<HTMLDialogElement>('.contact-drawer');
 let contactOpener:HTMLElement|null=null;
-document.querySelectorAll<HTMLElement>('[data-open-contact]').forEach(button=>button.addEventListener('click',()=>{contactOpener=button;contactDrawer?.showModal();contactDrawer?.querySelector<HTMLInputElement>('input')?.focus();}));
+// Any element with data-open-contact opens the drawer, anywhere on the page; data-subject travels into the message.
+document.addEventListener('click',event=>{const button=(event.target as Element).closest<HTMLElement>('[data-open-contact]');if(!button||!contactDrawer)return;event.preventDefault();contactOpener=button;const topic=contactDrawer.querySelector<HTMLInputElement>('input[name="topic"]');if(topic)topic.value=button.dataset.subject||'';contactDrawer.showModal();contactDrawer.querySelector<HTMLInputElement>('input[name="name"]')?.focus();});
+// Letter to Osnat: the visitor's sentence becomes a WhatsApp message they review before sending.
+document.querySelectorAll<HTMLFormElement>('[data-letter]').forEach(form=>form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const text=`שלום אסנת, יש לי שאלה על ${form.dataset.letter}.
+השאלה היא ${data.get('for')}.
+מה שמעסיק אותי: ${data.get('worry')}`;window.open('https://wa.me/972546707001?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');}));
 contactDrawer?.querySelector('[data-close-contact]')?.addEventListener('click',()=>contactDrawer.close());
 contactDrawer?.addEventListener('click',event=>{if(event.target===contactDrawer)contactDrawer.close();});
 contactDrawer?.addEventListener('close',()=>contactOpener?.focus());
@@ -61,3 +66,10 @@ document.querySelectorAll<HTMLElement>('[data-gallery]').forEach(gallery=>{
  dialog?.querySelector('.image-dialog-close')?.addEventListener('click',()=>dialog.close());
  dialog?.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 });
+// Sticky header: a soft shadow once the page has scrolled.
+const siteHeader=document.querySelector<HTMLElement>('[data-site-header]');
+if(siteHeader){const mark=()=>siteHeader.toggleAttribute('data-scrolled',window.scrollY>4);mark();window.addEventListener('scroll',mark,{passive:true});}
+// Product pages on phones: the floating buy bar shows only after the main buy button has scrolled out of view.
+const floatingBuy=document.querySelector<HTMLElement>('[data-mobile-purchase]');
+const mainBuy=document.querySelector('.product-opening .product-buy');
+if(floatingBuy&&mainBuy)new IntersectionObserver(([entry])=>{floatingBuy.hidden=entry.isIntersecting||entry.boundingClientRect.top>0;}).observe(mainBuy);

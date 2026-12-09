@@ -1,0 +1,89 @@
+
+/  FAIL 11/11
+  360x640    fold     6  spill    6  side    0  tel 0  h1 43px (12vw)  cw 0.918  [opening]
+  390x844    fold     6  spill    0  side    0  tel 0  h1 47px (12vw)  cw 0.918  [opening]
+  430x932    fold     6  spill    0  side    0  tel 0  h1 52px (12vw)  cw 0.918  [opening]
+  768x1024   fold     6  spill    0  side    0  tel 0  h1 54px (7vw)  cw 0.941  [opening]
+  820x1180   fold     6  spill    0  side    0  tel 0  h1 57px (7vw)  cw 0.941  [opening]
+  1024x768   fold     0  spill    0  side    7 span.floating-contact-label  tel 2  h1 62px (6.1vw)  cw 0.889  [opening]
+  1280x720   fold     0  spill    0  side    0  tel 2  h1 78px (6.1vw)  cw 0.889  [opening]
+  1366x768   fold     0  spill    0  side    0  tel 2  h1 83px (6.1vw)  cw 0.889  [opening]
+  1440x900   fold     0  spill    0  side    0  tel 2  h1 88px (6.1vw)  cw 0.889  [opening]
+  1920x1080  fold     0  spill    0  side    0  tel 2  h1 117px (6.1vw)  cw 0.889  [opening]
+  2560x1440  fold    -1  spill    0  side    0  tel 2  h1 156px (6.1vw)  cw 0.889  [opening]
+
+/solutions/  FAIL 11/11
+  360x640    fold     6  spill    0  side    0  tel 0  h1 32px (9vw)  cw 0.933  [stage-hero]
+  390x844    fold     6  spill    0  side    0  tel 0  h1 43px (10.95vw)  cw 0.918  [stage-hero]
+  430x932    fold     6  spill    0  side    0  tel 0  h1 47px (10.97vw)  cw 0.918  [stage-hero]
+  768x1024   fold     6  spill    0  side    0  tel 0  h1 52px (6.75vw)  cw 0.946  [stage-hero]
+  820x1180   fold     6  spill    0  side    0  tel 0  h1 60px (7.28vw)  cw 0.941  [stage-hero]
+  1024x768   fold     0  spill    0  side    7 span.floating-contact-label  tel 1  h1 66px (6.4vw)  cw 0.889  [stage-hero]
+  1280x720   fold     0  spill    0  side    0  tel 1  h1 74px (5.76vw)  cw 0.8  [stage-hero]
+  1366x768   fold     0  spill    0  side    0  tel 1  h1 79px (5.76vw)  cw 0.8  [stage-hero]
+  1440x900   fold     0  spill    0  side    0  tel 1  h1 92px (6.4vw)  cw 0.889  [stage-hero]
+  1920x1080  fold     0  spill    0  side    0  tel 1  h1 111px (5.76vw)  cw 0.8  [stage-hero]
+  2560x1440  fold    -1  spill    0  side    0  tel 1  h1 147px (5.76vw)  cw 0.8  [stage-hero]
+
+/postpartum-recovery/  FAIL 11/11
+  360x640    fold     6  spill    0  side    0  tel 0  h1 35px (9.69vw)  cw 0.933  [topic-hero]
+  390x844    fold     6  spill    0  side    0  tel 0  h1 46px (11.79vw)  cw 0.918  [topic-hero]
+  430x932    fold     6  spill    0  side    0  tel 0  h1 51px (11.79vw)  cw 0.918  [topic-hero]
+  768x1024   fold     6  spill    0  side    0  tel 0  h1 54px (7vw)  cw 0.946  [topic-hero]
+  820x1180   fold     6  spill    0  side    0  tel 0  h1 57px (7vw)  cw 0.941  [topic-hero]
+  1024x768   fold     0  spill    0  side    7 span.floating-contact-label  tel 1  h1 65px (6.39vw)  cw 0.889  [topic-hero]
+  1280x720   fold     0  spill   12  side    0  tel 1  h1 74px (5.75vw)  cw 0.8  [topic-hero]
+  1366x768   fold     0  spill   10  side    0  tel 1  h1 79px (5.75vw)  cw 0.8  [topic-hero]
+  1440x900   fold     0  spill    0  side    0  tel 1  h1 92px (6.39vw)  cw 0.889  [topic-hero]
+  1920x1080  fold     0  spill    7  side    0  tel 1  h1 110px (5.75vw)  cw 0.8  [topic-hero]
+  2560x1440  fold    -1  spill   10  side    0  tel 1  h1 147px (5.75vw)  cw 0.8  [topic-hero]
+
+/postpartum-recovery/stitches-and-tears/  FAIL 11/11
+  360x640    fold     6  spill    0  side    0  tel 0  h1 25px (6.95vw)  cw 0.933  [reading-opening]
+  390x844    fold     6  spill    0  side    0  tel 0  h1 33px (8.46vw)  cw 0.918  [reading-opening]
+  430x932    fold     6  spill    0  side    0  tel 0  h1 36px (8.46vw)  cw 0.918  [reading-opening]
+  768x1024   fold     6  spill    0  side    0  tel 0  h1 32px (4.15vw)  cw 0.946  [reading-opening]
+  820x1180   fold     6  spill    0  side    0  tel 0  h1 34px (4.15vw)  cw 0.941  [reading-opening]
+  1024x768   fold     0  spill    0  side    7 span.floating-contact-label  tel 1  h1 42px (4.15vw)  cw 0.889  [reading-opening]
+  1280x720   fold     0  spill    0  side    0  tel 1  h1 52px (4.06vw)  cw 0.8  [reading-opening]
+  1366x768   fold     0  spill    0  side    0  tel 1  h1 55px (4.06vw)  cw 0.8  [reading-opening]
+  1440x900   fold     0  spill    0  side    0  tel 1  h1 60px (4.15vw)  cw 0.889  [reading-opening]
+  1920x1080  fold     0  spill    0  side    0  tel 1  h1 78px (4.06vw)  cw 0.8  [reading-opening]
+  2560x1440  fold    -1  spill    0  side    0  tel 1  h1 104px (4.06vw)  cw 0.8  [reading-opening]
+
+/Blog/  FAIL 8/11
+  360x640    fold     6  spill    0  side    0  tel 0  h1 29px (8vw)  cw 0.933  [journal-hero]
+  390x844    fold     6  spill    0  side    0  tel 0  h1 38px (9.74vw)  cw 0.918  [journal-hero]
+  430x932    fold     6  spill    0  side    0  tel 0  h1 42px (9.74vw)  cw 0.918  [journal-hero]
+  768x1024   fold     6  spill    0  side    0  tel 0  h1 41px (5.3vw)  cw 0.946  [journal-hero]
+  820x1180   fold     6  spill    0  side    0  tel 0  h1 43px (5.3vw)  cw 0.941  [journal-hero]
+  1024x768   fold     0  spill    0  side    7 span.floating-contact-label  tel 1  h1 54px (5.3vw)  cw 0.889  [journal-hero]
+  1280x720   fold     0  spill    0  side    0  tel 1  h1 62px (4.81vw)  cw 0.8  [journal-hero]
+  1366x768   fold     0  spill    0  side    0  tel 1  h1 66px (4.81vw)  cw 0.8  [journal-hero]
+  1440x900   fold     0  spill    0  side    0  tel 0  h1 76px (5.3vw)  cw 0.889  [journal-hero]
+  1920x1080  fold     0  spill    0  side    0  tel 0  h1 92px (4.81vw)  cw 0.8  [journal-hero]
+  2560x1440  fold    -1  spill    0  side    0  tel 0  h1 123px (4.81vw)  cw 0.8  [journal-hero]
+
+/Blog/ten-reasons-for-drinking-alovera-gel/  FAIL 6/11
+  360x640    fold     6  spill   14  side    0  tel 0  h1 25px (6.95vw)  cw 0.933  [reading-opening]
+  390x844    fold     6  spill    0  side    0  tel 0  h1 33px (8.46vw)  cw 0.918  [reading-opening]
+  430x932    fold     6  spill    0  side    0  tel 0  h1 36px (8.46vw)  cw 0.918  [reading-opening]
+  768x1024   fold     6  spill    0  side    0  tel 0  h1 32px (4.15vw)  cw 0.946  [reading-opening]
+  820x1180   fold     6  spill    0  side    0  tel 0  h1 34px (4.15vw)  cw 0.941  [reading-opening]
+  1024x768   fold     0  spill    0  side    7 span.floating-contact-label  tel 0  h1 42px (4.15vw)  cw 0.889  [reading-opening]
+  1280x720   fold     0  spill    0  side    0  tel 0  h1 52px (4.06vw)  cw 0.8  [reading-opening]
+  1366x768   fold     0  spill    0  side    0  tel 0  h1 55px (4.06vw)  cw 0.8  [reading-opening]
+  1440x900   fold     0  spill    0  side    0  tel 0  h1 60px (4.15vw)  cw 0.889  [reading-opening]
+  1920x1080  fold     0  spill    0  side    0  tel 0  h1 78px (4.06vw)  cw 0.8  [reading-opening]
+  2560x1440  fold    -1  spill    0  side    0  tel 0  h1 104px (4.06vw)  cw 0.8  [reading-opening]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Execution context was destroyed, most likely because of a navigation
+    at C:\Users\ADMIN\Documents\projects\Alosnat New Website\scripts\qa\proportions.mjs:37:26 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v24.22.3

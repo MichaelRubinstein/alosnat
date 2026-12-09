@@ -6,6 +6,7 @@ import Layout from '../layouts/Layout.astro';
 import { members, pages, paths, productName, shortTitle, whatsapp } from '../lib/content';
 import { topicPresentation } from '../lib/topic-presentation';
 import topics from '../data/topics.json';
+import { authorPortrait } from '../lib/reading-visuals';
 
 export function getStaticPaths() {
   return topics.map(topic => ({
@@ -66,12 +67,21 @@ const map = guides.map(guide => {
       </nav>
       <h1>{pillar.heading ?? topic.title}</h1>
       <p>{topic.description}</p>
+      <ul class="topic-facts">
+        <li><strong>{guides.length}</strong> {guides.length === 1 ? 'מדריך' : 'מדריכים'}</li>
+        {featured.length > 0 && <li><strong>{shelf.length || featured.length}</strong> {(shelf.length || featured.length) === 1 ? 'מוצר בתחום' : 'מוצרים בתחום'}</li>}
+        {(pillar.questions?.length ?? 0) > 0 && <li><strong>{pillar.questions?.length}</strong> {pillar.questions?.length === 1 ? 'שאלה ותשובה' : 'שאלות ותשובות'}</li>}
+      </ul>
       <div class="button-row">
         <a class="button yellow" href={visual.catalog ? '#topic-products' : paths.contact}>{visual.catalog ? 'להכיר את המוצרים' : 'לשיחת היכרות עם אסנת'}</a>
         <a class="button outline" href="#topic-guides">למדריכים בנושא</a>
       </div>
       </div>
-
+      <aside class="topic-ask" aria-label="שיחה עם אסנת">
+        <img src={authorPortrait} alt="" width="52" height="52" />
+        <p><strong>שאלה על {topic.title}?</strong>כתבו לי מה קורה אצלכם, ואצביע על המדריך שכדאי להתחיל ממנו.</p>
+        <button type="button" class="button yellow" data-open-contact data-subject={topic.title}>לשאול את אסנת</button>
+      </aside>
     </div>
   </section>
   {pillar.bluf && pillar.bluf.length > 0 && (
@@ -194,12 +204,22 @@ const map = guides.map(guide => {
 <style>
   .topic-hero { position: relative; isolation: isolate; background: #262321; color: white; }
   .topic-hero-media, .topic-hero::after { position: absolute; inset: 0; z-index: -1; }
-  .topic-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+  .topic-hero-media { overflow: hidden; }
+  .topic-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
   .topic-hero::after { content: ''; background: linear-gradient(270deg, #201b16f5 0%, #241d16cf 29%, #241d1660 58%, #241d1610 85%); }
-  .topic-hero-inner { display: grid; align-items: end; min-height: clamp(435px, 55vw, 640px); padding-block: clamp(36px, 7vw, 92px); }
-  .topic-hero-inner > div { max-width: 550px; }
-  .topic-hero h1 { font-size: clamp(46px, 7vw, 92px); line-height: 1.03; text-wrap: balance; }
-  .topic-hero p { color: #fff; margin-block: 18px 26px; font-size: clamp(18px, 2vw, 23px); max-width: 35ch; }
+  /* Fills the fold (global rule). Sizes are the 1440x900 design in px; the build scales them with the screen. */
+  .topic-hero-inner { height: 100%; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 40px; padding-block: 80px 72px; }
+  .topic-hero-inner > div { max-width: 600px; }
+  .topic-hero h1 { font-size: 88px; line-height: 1.03; text-wrap: balance; }
+  .topic-hero p { color: #fff; margin-block: 18px 0; font-size: 22px; line-height: 1.6; max-width: 35ch; }
+  .topic-facts { display: flex; flex-wrap: wrap; gap: 6px 28px; list-style: none; margin: 22px 0 0; padding: 0; font-size: 15px; color: #f3e9cf; }
+  .topic-facts strong { font-family: 'Secular One', sans-serif; font-weight: 400; font-size: 26px; color: var(--yellow); margin-inline-end: 6px; }
+  .topic-hero .button-row { margin-block-start: 26px; }
+  .topic-ask { width: 300px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 14px; padding: 20px; border-radius: 22px; background: rgb(255 253 248 / .9); backdrop-filter: blur(16px) saturate(1.3); box-shadow: 0 0 0 6px rgb(253 197 22 / .3), 0 24px 48px rgb(0 0 0 / .25); color: var(--ink); font-size: 15px; line-height: 1.5; }
+  .topic-ask img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: center 25%; }
+  .topic-ask p { margin: 0; color: var(--ink); font-size: 15px; }
+  .topic-ask strong { display: block; font-size: 17px; }
+  .topic-ask .button { grid-column: 1 / -1; justify-content: center; }
   .topic-hero .breadcrumb { color: #fff; }
   .topic-hero .breadcrumb a:hover { color: var(--yellow); }
   .topic-hero .outline:hover { background: white; color: var(--ink); }
@@ -213,9 +233,14 @@ const map = guides.map(guide => {
   .topic-reading li { break-inside: avoid; border-block-end: 1px solid var(--line); }
   .topic-reading a { display: flex; justify-content: space-between; gap: 16px; padding-block: 12px; font-size: 18px; font-weight: 650; }
   .topic-reading a span { color: var(--green-dark); }
-  @media (max-width: 760px) {
+  @media (max-width: 1023px) and (orientation: portrait), (max-width: 767px) {
     .topic-hero::after { background: linear-gradient(0deg, #201b16fa 0%, #241d16b5 46%, #241d1630 100%); }
-    .topic-hero-inner { min-height: 490px; }
+    .topic-hero-inner { grid-template-columns: 1fr; padding-block: 40px 28px; }
+    .topic-hero h1 { font-size: 44px; }
+    .topic-hero p { font-size: 17px; }
+    .topic-facts { font-size: 13px; gap: 4px 18px; }
+    .topic-facts strong { font-size: 20px; }
+    .topic-ask { display: none; }
     .topic-shelf { grid-template-columns: 1fr; }
     .shelf-photo { aspect-ratio: 1.6; }
     .topic-reading { columns: 1; }
