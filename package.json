@@ -6,7 +6,7 @@
   "scripts": {
     "prebuild": "node scripts/prepare.mjs && node scripts/make-caddyfile.mjs",
     "dev": "node scripts/astro.mjs dev --host 0.0.0.0",
-    "build": "node scripts/astro.mjs build",
+    "build": "astro build",
     "preview": "node scripts/astro.mjs preview --host 0.0.0.0",
     "check": "node scripts/astro.mjs check",
     "verify": "node scripts/verify.mjs",
