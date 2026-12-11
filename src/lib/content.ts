@@ -13,7 +13,9 @@ export const shipping='https://flpil.co.il/מדיניות-משלוחים/';
 export const returns='https://flpil.co.il/החזרות-והחלפות/';
 export const design=designAssets;
 export function media(url?:string|null){return url||'';}
-export function body(page:Page){return page.bodyHtml;}
+// Embedded videos carry the same generic title from WordPress; name each after its page (WCAG 2.4.1, 4.1.2).
+const escAttr=(t:string)=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+export function body(page:Page){return page.bodyHtml.replace(/title="vimeo נגן וידאו"/g,()=>`title="${escAttr('סרטון: '+shortTitle(page))}"`);}
 export function findPage(path:string){return pages.find(p=>p.path===path);}
 export function members(page:Page){const kind=page.kind==='product-category'?'product':page.kind==='blog-category'?'article':'testimonial';return pages.filter(p=>p.kind===kind&&(page.members.includes(p.path)||p.links.some(a=>a.href===page.path)));}
 export function related(page:Page,count=3){const linked=page.links.map(a=>findPage(a.href)).filter((p):p is Page=>!!p&&p.kind===page.kind&&p.path!==page.path);const rest=pages.filter(p=>p.kind===page.kind&&p.path!==page.path);const matching=rest.filter(p=>p.category===page.category);const fallback=page.kind==='article'?rest:[];return [...new Map([...linked,...matching,...fallback].map(p=>[p.path,p])).values()].slice(0,count);}

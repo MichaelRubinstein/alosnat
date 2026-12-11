@@ -1,0 +1,26 @@
+FAIL / (4)
+     text200 390: cut off: a.topic-tile "טיפוח העור←"
+     text200 390: cut off: a.topic-tile "עיכול ותזונה←"
+     text200 390: cut off: a.topic-tile "תזונה וחיוניות←"
+     text200 390: cut off: a.topic-tile "טיפוח יומיומי←"
+ok   /solutions/ (0)
+FAIL /postpartum-recovery/ (3)
+     axe 390: color-contrast x5: li:nth-child(1) > .pillar-map-num
+     axe 1024: color-contrast x5: li:nth-child(1) > .pillar-map-num
+     axe 1440: color-contrast x5: li:nth-child(1) > .pillar-map-num
+ok   /postpartum-recovery/stitches-and-tears/ (0)
+ok   /Blog/ (0)
+ok   /Blog/ten-reasons-for-drinking-alovera-gel/ (0)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Execution context was destroyed, most likely because of a navigation
+    at AxeBuilder.analyze (C:\Users\ADMIN\Documents\projects\Alosnat New Website\node_modules\@axe-core\playwright\dist\index.mjs:219:16)
+    at axe (C:\Users\ADMIN\Documents\projects\Alosnat New Website\scripts\qa\a11y.mjs:57:21)
+    at C:\Users\ADMIN\Documents\projects\Alosnat New Website\scripts\qa\a11y.mjs:128:29 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v24.22.3

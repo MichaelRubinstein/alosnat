@@ -1,0 +1,42 @@
+{
+ "base": "http://localhost:4400",
+ "date": "2026-12-09T15:33:26.023Z",
+ "total": 0,
+ "report": {
+  "/accessibility/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 37,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 42,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  }
+ }
+}

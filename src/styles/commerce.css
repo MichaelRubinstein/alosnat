@@ -213,7 +213,7 @@
 .commerce-shop-aside img {
   border-radius: 50%;
   object-fit: cover;
-  object-position: 50% 24%;
+  object-position: center;
   margin-block-end: 16px;
 }
 .commerce-shop-aside h2 {
@@ -304,6 +304,7 @@
   max-width: 41ch;
 }
 .commerce-product .personal-image img {
+  object-position: 72% 0%;
   border-radius: 48% 48% 14px 14px;
 }
 @media (max-width: 767px) {

@@ -1,0 +1,163 @@
+---
+/**
+ * "Where do you want to start?": the seven topics as a chooser on a full yellow band (house pattern "URL-state tool").
+ * The chosen topic lives in the query string (?topic=slug), so a link can open straight on it.
+ * Without JS every topic is shown in full, one after the other, and the tab list is hidden.
+ * Each topic ends with a button that opens the contact drawer with the topic as its subject.
+ */
+import topics from '../../data/topics.json';
+
+const items = topics.map((t, i) => ({
+  slug: t.slug,
+  title: t.title,
+  description: t.description,
+  n: String(i + 1).padStart(2, '0'),
+  guides: (t.guides as { slug: string; title: string }[]).map(g => ({ href: `/${t.slug}/${g.slug}/`, title: g.title })),
+}));
+---
+<section class="ab-chooser" aria-labelledby="ab-chooser-title" data-chooser>
+  <div class="container ab-chooser-in">
+    <header class="ab-chooser-head">
+      <h2 id="ab-chooser-title">מה מעסיק אתכם <em>עכשיו?</em></h2>
+      <p>בחרו נושא. בכל נושא חמישה מדריכים עם מקורות, ואפשר לשאול אותי עליו ישירות.</p>
+    </header>
+
+    <div class="ab-tabs" role="tablist" aria-label="נושאים" aria-orientation="vertical" hidden data-tabs>
+      {items.map((t, i) => (
+        <button type="button" role="tab" id={`ab-tab-${t.slug}`} aria-controls={`ab-panel-${t.slug}`}
+          aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-topic={t.slug}>
+          <span class="ab-tab-n" aria-hidden="true">{t.n}</span>
+          <span class="ab-tab-name">{t.title}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="ab-panels">
+      {items.map(t => (
+        <article class="ab-panel" role="tabpanel" id={`ab-panel-${t.slug}`} aria-labelledby={`ab-tab-${t.slug}`} data-panel={t.slug}>
+          <span class="ab-panel-n" aria-hidden="true">{t.n}</span>
+          <h3><a href={`/${t.slug}/`}>{t.title}</a></h3>
+          <p class="ab-panel-desc">{t.description}</p>
+          <ol class="ab-guides">
+            {t.guides.map(g => <li><a href={g.href}>{g.title}</a></li>)}
+          </ol>
+          <div class="ab-panel-actions">
+            <button type="button" class="button yellow" data-open-contact data-subject={t.title}>לשאול את אסנת על {t.title}</button>
+            <a class="ab-hub-link" href={`/${t.slug}/`}>לעמוד הנושא <span aria-hidden="true">←</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-chooser]');
+  if (root) {
+    const list = root.querySelector<HTMLElement>('[data-tabs]')!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const select = (slug: string, focus = false, push = false) => {
+      const i = Math.max(0, tabs.findIndex(t => t.dataset.topic === slug));
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+      panels.forEach((p, j) => { p.hidden = i !== j; });
+      if (focus) tabs[i].focus();
+      // In the swipe row (tablets and phones) bring the chosen chip into view, without moving the page.
+      if (list.scrollWidth > list.clientWidth) {
+        const a = tabs[i].getBoundingClientRect(), b = list.getBoundingClientRect();
+        list.scrollBy({ left: a.left + a.width / 2 - (b.left + b.width / 2), behavior: push ? 'smooth' : 'auto' });
+      }
+      if (push) {
+        const url = new URL(location.href);
+        url.searchParams.set('topic', tabs[i].dataset.topic!);
+        history.replaceState(null, '', url);
+      }
+    };
+    list.hidden = false;
+    root.classList.add('is-live');
+    select(new URL(location.href).searchParams.get('topic') || '');
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t.dataset.topic!, false, true));
+      t.addEventListener('keydown', e => {
+        const k = e.key;
+        let n = -1;
+        if (k === 'ArrowDown' || k === 'ArrowLeft') n = (i + 1) % tabs.length;
+        if (k === 'ArrowUp' || k === 'ArrowRight') n = (i - 1 + tabs.length) % tabs.length;
+        if (k === 'Home') n = 0;
+        if (k === 'End') n = tabs.length - 1;
+        if (n < 0) return;
+        e.preventDefault();
+        select(tabs[n].dataset.topic!, true, true);
+      });
+    });
+  }
+</script>
+
+<style>
+  .ab-chooser { position: relative; overflow: hidden; background: var(--yellow); color: #251e17; padding-block: 72px; }
+  /* A large leaf of light behind the panel: depth, not decoration for its own sake. */
+  .ab-chooser::before { content: ''; position: absolute; inset: -30% -10% auto auto; width: 820px; height: 820px; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .45), transparent); pointer-events: none; }
+  .ab-chooser-in { position: relative; display: grid; grid-template-columns: 430px minmax(0, 1fr); grid-template-areas: 'head panel' 'tabs panel'; gap: 28px 72px; align-items: start; }
+  .ab-chooser-head { grid-area: head; }
+  .ab-chooser-head h2 { font-size: 60px; line-height: 1.02; color: #251e17; text-wrap: balance; }
+  /* The second beat as a dark marker stripe across the yellow. */
+  .ab-chooser-head h2 em { font-style: normal; color: var(--yellow); background: #251e17; padding: 0 14px 4px; border-radius: 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; display: inline-block; rotate: -1.5deg; margin-block-start: 6px; }
+  .ab-chooser-head p { margin-block-start: 16px; font-size: 19px; line-height: 1.5; max-width: 34ch; color: #3a2f12; }
+
+  .ab-tabs { grid-area: tabs; display: grid; gap: 4px; border-block-start: 2px solid #251e17; padding-block-start: 10px; }
+  .ab-tabs[hidden] { display: none; }
+  .ab-tabs [role="tab"] { display: flex; align-items: baseline; gap: 16px; width: 100%; padding: 9px 14px; border: 0; border-radius: 10px; background: transparent; color: #251e17; font: inherit; text-align: start; cursor: pointer; transition: background-color .18s, color .18s, padding .18s; }
+  .ab-tab-n { font-family: 'Secular One', sans-serif; font-size: 15px; opacity: .55; min-width: 24px; }
+  .ab-tab-name { font-family: 'Secular One', sans-serif; font-size: 26px; line-height: 1.2; }
+  .ab-tabs [role="tab"]:hover { background: rgb(37 30 23 / .08); }
+  .ab-tabs [role="tab"][aria-selected="true"] { background: #251e17; color: var(--yellow); padding-inline-start: 22px; }
+  .ab-tabs [role="tab"][aria-selected="true"] .ab-tab-n { opacity: 1; }
+  .ab-tabs [role="tab"]:focus-visible { outline: 3px solid #251e17; outline-offset: 2px; }
+
+  .ab-panels { grid-area: panel; display: grid; gap: 28px; }
+  .ab-panel { position: relative; display: grid; gap: 18px; padding: 48px 52px 44px; background: #fffdf7; border-radius: 6px 6px 28px 28px; box-shadow: 0 2px 0 rgb(37 30 23 / .12), 0 34px 60px -22px rgb(84 60 0 / .45); overflow: hidden; }
+  .ab-panel[hidden] { display: none; }
+  .is-live .ab-panel { animation: ab-in .35s ease both; }
+  @keyframes ab-in { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+  /* The topic's number, oversized and cut by the card edge. */
+  .ab-panel-n { position: absolute; inset: -46px auto auto 18px; font-family: 'Secular One', sans-serif; font-size: 210px; line-height: 1; color: rgb(253 197 22 / .28); pointer-events: none; }
+  .ab-panel h3 { position: relative; font-size: 44px; line-height: 1.1; }
+  .ab-panel h3 a { color: var(--ink); text-decoration: none; }
+  .ab-panel h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .ab-panel-desc { position: relative; font-size: 18px; line-height: 1.55; color: var(--text); max-width: 58ch; }
+  .ab-guides { position: relative; list-style: none; margin: 4px 0 0; padding: 0; counter-reset: g; display: grid; }
+  .ab-guides li { counter-increment: g; border-block-start: 1px solid var(--line); }
+  .ab-guides li:last-child { border-block-end: 1px solid var(--line); }
+  .ab-guides a { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 4px; color: var(--ink); font-weight: 700; font-size: 17px; line-height: 1.35; text-decoration: none; transition: padding .18s, color .18s; }
+  .ab-guides a::before { content: counter(g); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--sage); color: var(--green-dark); font-size: 14px; }
+  .ab-guides a::after { content: '←'; color: var(--green); }
+  .ab-guides a:hover { padding-inline-start: 12px; color: var(--green-dark); }
+  .ab-panel-actions { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-block-start: 8px; }
+  .ab-panel-actions .button { min-height: 52px; font-size: 16px; padding-inline: 28px; }
+  .ab-hub-link { font-weight: 700; color: var(--green-dark); text-decoration: underline; text-underline-offset: 5px; }
+
+  @media (max-width: 1023px) {
+    .ab-chooser { padding-block: 52px; }
+    .ab-chooser-in { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'tabs' 'panel'; gap: 22px; }
+    .ab-chooser-head h2 { font-size: 46px; }
+    /* A row of chips the visitor swipes through; the chosen chip stays dark. */
+    .ab-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; border: 0; padding: 2px 2px 6px; margin-inline: -2px; scroll-snap-type: x proximity; }
+    .ab-tabs::-webkit-scrollbar { display: none; }
+    .ab-tabs [role="tab"] { flex: none; width: auto; padding: 10px 16px; border-radius: 999px; background: rgb(255 255 255 / .55); scroll-snap-align: start; }
+    .ab-tabs [role="tab"][aria-selected="true"] { padding-inline-start: 16px; }
+    .ab-tab-n { display: none; }
+    .ab-tab-name { font-size: 18px; white-space: nowrap; }
+    .ab-panel { padding: 34px 26px 30px; }
+    .ab-panel-n { font-size: 150px; inset: -30px auto auto 10px; }
+    .ab-panel h3 { font-size: 34px; }
+  }
+  @media (max-width: 767px) {
+    .ab-chooser-head h2 { font-size: 40px; }
+    .ab-chooser-head p { font-size: 17px; }
+    .ab-panel h3 { font-size: 30px; }
+    .ab-panel-desc { font-size: 16px; }
+    .ab-guides a { font-size: 16px; padding-block: 11px; }
+    .ab-panel-actions .button { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .is-live .ab-panel { animation: none; } .ab-tabs [role="tab"], .ab-guides a { transition: none; } }
+</style>

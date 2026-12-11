@@ -4,14 +4,31 @@
     {
       "name": "alosnat-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 4321
     },
     {
       "name": "alosnat-preview",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "preview"],
+      "runtimeArgs": [
+        "run",
+        "preview"
+      ],
       "port": 4321
+    },
+    {
+      "name": "alosnat-build",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/astro.mjs",
+        "preview",
+        "--port",
+        "4400"
+      ],
+      "port": 4400
     }
   ]
 }

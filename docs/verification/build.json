@@ -1,14 +1,29 @@
 {
-  "created": "2026-12-09T13:12:20.358Z",
+  "created": "2026-12-10T08:59:55.029Z",
   "contentPages": 102,
   "topicPages": 43,
   "topicPagesChecked": 43,
   "productPages": 60,
   "htmlOutputs": 193,
   "templateAssignments": 114,
-  "localAssetsChecked": 240,
+  "localAssetsChecked": 242,
   "narrativeBlocksChecked": 395,
   "sharedHeaderConsistent": true,
-  "errors": [],
+  "errors": [
+    "Missing narrative block: /accessibility/ אסנת שמש שור, אחראית על הקמת והפעלת אתר : https://alosnat.com. אנ",
+    "Missing narrative block: /accessibility/ במדינת ישראל כ-20 אחוזים מקרב האוכלוסייה הינם אנשים עם מוגבלות הז",
+    "Missing narrative block: /accessibility/ חברת \"Vee\", התאימה את נגישות האתר לדפדפנים הנפוצים ולשימוש בטלפון",
+    "Missing narrative block: /accessibility/ מקפידה על עמידה בדרישות תקנות שוויון זכויות לאנשים עם מוגבלות 556",
+    "Missing narrative block: /accessibility/ בעברית: הנחיות לנגישות תכנים באינטרנט\nבאנגלית:  Web Content Acces",
+    "Missing narrative block: /accessibility/ באתר מוצב אייקון נגישות (בד\"כ בדפנות האתר). לחיצה על האייקון מאפש",
+    "Missing narrative block: /accessibility/ במידה ומעוניינים לבטל את הפעולה, יש ללחוץ על הפונקציה בתפריט פעם ",
+    "Missing narrative block: /accessibility/ התוכנה פועלת בדפדפנים הפופולריים: Chrome, Firefox, Safari, Opera ",
+    "Missing narrative block: /accessibility/ האתר מספק מבנה סמנטי עבור טכנולוגיות מסייעות ותמיכה בדפוס השימוש ",
+    "Missing narrative block: /accessibility/ לצורך קבלת חווית גלישה מיטבית עם תוכנת הקראת מסך, אנו ממליצים לשי",
+    "Missing narrative block: /accessibility/ התאמה לקורא מסך – התאמת האתר עבור טכנולוגיות מסייעות כגון NVDA , ",
+    "Missing narrative block: /accessibility/ חשוב לציין, כי למרות מאמצינו להנגיש את כלל הדפים והאלמנטים באתר, ",
+    "Missing narrative block: /accessibility/ אנו פועלים לשפר את נגישות האתר שלנו כל העת, כחלק ממחויבותנו לאפשר",
+    "Missing narrative block: /accessibility/ אסנת שמש שור תעשה ככל יכולה על מנת להנגיש את האתר בצורה המיטבית ו"
+  ],
   "warnings": []
 }

@@ -1,0 +1,707 @@
+{
+ "base": "http://localhost:4400",
+ "date": "2026-12-09T15:29:04.352Z",
+ "total": 0,
+ "report": {
+  "/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 57,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 63,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/solutions/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 39,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 46,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/postpartum-recovery/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 69,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 76,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/postpartum-recovery/stitches-and-tears/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 61,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 68,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/Blog/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 58,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 64,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/Blog/ten-reasons-for-drinking-alovera-gel/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 45,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 52,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/products/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 160,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 160,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/products/forever-kids/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 61,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 66,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/prodact-department/aloe-vera-gel-drink/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 66,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 72,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/forever-living-products-osnat-shemesh-schur/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 52,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 58,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/contact-me/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 42,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 43,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/join-now-forever-living/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 38,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 40,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/the-business-opportunity/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 46,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 52,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/forever-living-all-products-list/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 160,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 160,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/recommendations-/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 52,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 58,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/thank-you/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 36,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 37,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/no-such-page-404/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 36,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 37,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/accessibility/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 37,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 42,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/privacy-policy/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 30,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 35,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  },
+  "/site-policy/": {
+   "axe 390": [],
+   "keyboard 390": {
+    "stops": 29,
+    "issues": []
+   },
+   "text200 390": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "axe 1024": [],
+   "axe 1440": [],
+   "headings": [],
+   "keyboard 1440": {
+    "stops": 32,
+    "issues": []
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  }
+ }
+}

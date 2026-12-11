@@ -1,0 +1,220 @@
+
+> alosnat-astro@1.0.0 prebuild
+> node scripts/prepare.mjs && node scripts/make-caddyfile.mjs
+
+Prepared sitemaps and search index for 145 content pages.
+Caddyfile written
+
+> alosnat-astro@1.0.0 build
+> astro build
+
+[2m12:12:44[22m [34m[types][39m Generated [2m171ms[22m
+[2m12:12:44[22m [34m[build][39m output: [34m"static"[39m
+[2m12:12:44[22m [34m[build][39m mode: [34m"static"[39m
+[2m12:12:44[22m [34m[build][39m directory: [34mC:\Users\ADMIN\Documents\projects\Alosnat New Website\dist\[39m
+[2m12:12:44[22m [34m[build][39m Collecting build info...
+[2m12:12:44[22m [34m[build][39m [32m✓ Completed in 224ms.[39m
+[2m12:12:45[22m [34m[build][39m Building static entrypoints...
+[2m12:12:46[22m [34m[vite][39m [32m✓ built in 1.09s[39m
+[2m12:12:47[22m [34m[vite][39m [32m✓ built in 1.39s[39m
+[2m12:12:47[22m [34m[build][39m Rearranging server assets...
+
+[42m[30m generating static routes [39m[49m
+[2m12:12:48[22m   [34m├─[39m [2m/404.html[22m [2m(+30ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/accessibility/index.html[22m [2m(+11ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/design-templates/viewport/index.html[22m [2m(+13ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/design-templates/home/index.html[22m [2m(+12ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/design-templates/category/index.html[22m [2m(+8ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/design-templates/article/index.html[22m [2m(+9ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/design-templates/product/index.html[22m [2m(+11ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/design-templates/comparison/index.html[22m [2m(+9ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/design-templates/about/index.html[22m [2m(+6ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/design-templates/blog/index.html[22m [2m(+11ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/design-templates/post/index.html[22m [2m(+7ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/design-templates/thanks/index.html[22m [2m(+7ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/design-templates/contact/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/design-templates/notfound/index.html[22m [2m(+21ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/design-templates/signup/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/design-templates/index.html[22m [2m(+7ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/solutions/index.html[22m [2m(+11ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/thank-you/index.html[22m [2m(+11ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/postpartum-recovery/stitches-and-tears/index.html[22m [2m(+10ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/postpartum-recovery/stretch-marks-and-scars/index.html[22m [2m(+6ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/postpartum-recovery/postpartum-exhaustion/index.html[22m [2m(+7ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/postpartum-recovery/nursing-and-nipple-care/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/postpartum-recovery/hormonal-hair-loss/index.html[22m [2m(+7ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-digestive-reset-and-detox/bloating-and-gas/index.html[22m [2m(+6ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-digestive-reset-and-detox/sluggish-metabolism/index.html[22m [2m(+7ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-digestive-reset-and-detox/acid-reflux-and-heartburn/index.html[22m [2m(+6ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-digestive-reset-and-detox/gut-flora-imbalance/index.html[22m [2m(+4ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-digestive-reset-and-detox/constipation-relief/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-relief-for-skin-conditions/atopic-dermatitis-and-eczema/index.html[22m [2m(+6ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-relief-for-skin-conditions/hormonal-acne/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-relief-for-skin-conditions/burns-and-sunburns/index.html[22m [2m(+7ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-relief-for-skin-conditions/hyperpigmentation-and-dark-spots/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-relief-for-skin-conditions/dry-cracked-skin/index.html[22m [2m(+4ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/boosting-immunity-naturally-guide/frequent-colds-and-infections/index.html[22m [2m(+7ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/boosting-immunity-naturally-guide/chronic-fatigue/index.html[22m [2m(+6ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/boosting-immunity-naturally-guide/childrens-immunity/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/boosting-immunity-naturally-guide/cardiovascular-health/index.html[22m [2m(+8ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/boosting-immunity-naturally-guide/senior-bone-health/index.html[22m [2m(+6ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-joint-relief-and-sports-recovery/cartilage-and-joint-pain/index.html[22m [2m(+6ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-joint-relief-and-sports-recovery/muscle-soreness/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-joint-relief-and-sports-recovery/inflammation-and-stiffness/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-joint-relief-and-sports-recovery/pre-workout-endurance/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-joint-relief-and-sports-recovery/post-workout-recovery/index.html[22m [2m(+6ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/fluoride-free-natural-hygiene/bleeding-gums/index.html[22m [2m(+6ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/fluoride-free-natural-hygiene/bad-breath/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/fluoride-free-natural-hygiene/chapped-lips-and-cold-sores/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/fluoride-free-natural-hygiene/aluminum-free-odor-protection/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/fluoride-free-natural-hygiene/sensitive-skin-cleansing/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/build-a-wellness-business-from-home/network-marketing-myths/index.html[22m [2m(+7ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/build-a-wellness-business-from-home/supplementing-maternity-leave/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/build-a-wellness-business-from-home/finding-your-first-customers/index.html[22m [2m(+4ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/build-a-wellness-business-from-home/compensation-plan-explained/index.html[22m [2m(+6ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/build-a-wellness-business-from-home/join-osnats-team/index.html[22m [2m(+6ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/postpartum-recovery/index.html[22m [2m(+9ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-digestive-reset-and-detox/index.html[22m [2m(+6ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-relief-for-skin-conditions/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/boosting-immunity-naturally-guide/index.html[22m [2m(+8ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/natural-joint-relief-and-sports-recovery/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/fluoride-free-natural-hygiene/index.html[22m [2m(+6ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/build-a-wellness-business-from-home/index.html[22m [2m(+8ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/index.html[22m [2m(+12ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/part-time-full-time-job-from-home/index.html[22m [2m(+7ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/my-blog-osnat-shemesh-schur-forever-israel/index.html[22m [2m(+9ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/contact-me/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/forever-living-all-products-list/index.html[22m [2m(+10ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/forever-living-products-osnat-shemesh-schur/index.html[22m [2m(+6ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/the-business-opportunity/index.html[22m [2m(+4ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/my-store-in-russian-language/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/join-now-forever-living/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/Blog/index.html[22m [2m(+4ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/Blog/ten-reasons-for-drinking-alovera-gel/index.html[22m [2m(+24ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/Blog/forever-bright-why-is-our-toothpaste-so-popular/index.html[22m [2m(+9ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/Blog/pregnant-suffering-from-heartburn/index.html[22m [2m(+9ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/Blog/why-i-love-international-garlic-day/index.html[22m [2m(+7ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/Blog/why-do-you-have-bad-breath/index.html[22m [2m(+7ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/Blog/the-history-of-alovera-the-magical-plant/index.html[22m [2m(+7ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/Blog/mako-recomends-aloefirst-in-your-hospital-bag/index.html[22m [2m(+6ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/recommendations-/index.html[22m [2m(+4ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/recommendations-/ניצן-שמואלי/index.html[22m [2m(+5ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/recommendations-/1752/index.html[22m [2m(+4ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/recommendations-/אלה-מסלר/index.html[22m [2m(+4ms)[22m 
+[2m12:12:48[22m   [34m├─[39m [2m/recommendations-/אתי-פרידלנדר/index.html[22m [2m(+10ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/recommendations-/שני-לניאדו/index.html[22m [2m(+3ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/recommendations-/דר-יעל-צורגיל/index.html[22m [2m(+3ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/recommendations-/הגר-מרקוס/index.html[22m [2m(+4ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/recommendations-/דר-יעל-צורגיל-גונן/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/recommendations-/שרית-רוזיליו-יש-אור-בקצה-המנהרה/index.html[22m [2m(+4ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/recommendations-/אסנת-הראל/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/recommendations-/הייתי-מאוד-סקפטית/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/recommendations-/חגית-גאהוזי/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/recommendations-/סימה-בירנבאום/index.html[22m [2m(+4ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/index.html[22m [2m(+11ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-kids/index.html[22m [2m(+13ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloe-lips-soothes-dry-chapped-lips-all-year-round/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloe-lips-12-units-in-new-packaging/index.html[22m [2m(+9ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/natures-super-food-bee-pollen-tablets/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-absorbent-c/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloe-cooling-lotion-for-back-pain-tired-muscles-joint-relaxation/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/argi/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/infinte-restoring-cream/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloefirst-an-addition-to-your-first-aid-kit/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloe-ever-sheild-deodorant/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-hydrating-serum/index.html[22m [2m(+11ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloe-propolis-cream-nourishes-and-relieves-irritated-dry-and-cracked-skin/index.html[22m [2m(+8ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-b12-plus/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/alo-liquid-soap/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/smoothing-exfoliator/index.html[22m [2m(+26ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/gentelmans-pride-aftershave/index.html[22m [2m(+9ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/infinte-by-forever-firming-serum/index.html[22m [2m(+40ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/dandruff-treatment-shampoo-organic-aloe-vera-and-jojoba-without-salts/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/infinte-by-forever-hydrating-cleanser/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloe-bio-cellulose-mask/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-daily/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloe-msm-relieves-pain-and-inflammation/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloe-vera-and-jojoba-softening-hair-conditioner-from-forever/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-factor-r3/index.html[22m [2m(+8ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/awakening-eye-cream/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/garcinia-plus-aids-in-weight-loss/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloe-body-lotion-for-all-skin-types/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloe-body-wash/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-aloe-scrub/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/bee-propolis-the-natural-antibiotics/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/best-sunscreen-for-face-and-body/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/natural-aloe-vera-gel-for-immediate-treatment-and-relaxation/index.html[22m [2m(+8ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/alo-avocado-pace-and-body-soap/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-royal-jelly-relieves-tension-and-stress/index.html[22m [2m(+8ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-garlic-thyme/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-fiber/index.html[22m [2m(+8ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-lean-decreases-the-absorption-of-calories-from-fats-and-carbohydrates/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloe-activator-forever-living/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/fields-of-green-an-essential-supplement-to-a-healthy-diet/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloe-moisturizing-lotion/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-calcium/index.html[22m [2m(+8ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/mask-powder-forever-living-products/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-bright-toothgel/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-move-for-muscle-and-joint-inflammation/index.html[22m [2m(+8ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/sonya-aloe-deep-moisturinzing-cream/index.html[22m [2m(+8ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-alpha-e-factor/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/lean-9-to-detoxify-the-body-without-starvation-and-fad-diets/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/peach-flavored-aloe-vera-drink-for-weight-loss-clean-9-program-alosnat/index.html[22m [2m(+9ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/for-a-healthy-lifestyle-aloe-vera-with-cranberry-clean-9-program-with-alosnat/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloe-vera-with-cranberry-antioxidant-drink-that-really-works/index.html[22m [2m(+8ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-cranberry-aloe-vera-gel-natural-antioxidants-in-one-drink/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-living-organic-alovera-drinking-pack/index.html[22m [2m(+8ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-artic-see/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-ivision/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/start-your-week-with-forever-alovera-drink-bits-and-peaches/index.html[22m [2m(+9ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/feel-alert-with-forever-natural-aloe-vera-drinking-gel/index.html[22m [2m(+8ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/alovera-gel-mango/index.html[22m [2m(+8ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-aloe-peaches/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-freedom-aloe-vera/index.html[22m [2m(+14ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-freedom-joint-supplement/index.html[22m [2m(+11ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/rec-categories/home-rec/index.html[22m [2m(+13ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/rec-categories/about-me-rec/index.html[22m [2m(+9ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/Blog-Categories/forever-living-products-pregnancy-birth-childbirth/index.html[22m [2m(+8ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/Blog-Categories/wellness/index.html[22m [2m(+4ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/Blog-Categories/forever-living-product-list/index.html[22m [2m(+9ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/Blog-Categories/selected-posts/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/Blog-Categories/the-alo-vera-plant/index.html[22m [2m(+4ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/prodact-department/aloe-first-and-maternity-products/index.html[22m [2m(+9ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/prodact-department/aloe-vera-gel-drink/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/prodact-department/personal-care-products/index.html[22m [2m(+8ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/prodact-department/skin-care-based-on-aloe-vera/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/prodact-department/facial-skin-care-based-on-aloe-vera/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/prodact-department/beehive-products/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/prodact-department/products-for-the-elderly/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/prodact-department/boost-the-immune-system-with-forever-living-products/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/prodact-department/sport-health-and-wellness/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/prodact-department/nutrition-and-supplements/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/prodact-department/weight-management-natural-detox/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/prodact-department/gift-boxes-forever-living-products/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/privacy-policy/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/site-policy/index.html[22m [2m(+7ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloe-vera-gel/index.html[22m [2m(+4ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloefirst/index.html[22m [2m(+4ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/join/index.html[22m [2m(+4ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-aloe-vera-gel/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-fields-of-green/index.html[22m [2m(+4ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/Blog/משחת-השיניים-הטובה-בעולם/index.html[22m [2m(+4ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-clean-9/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/alosnat-alovera-forever-store/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/Blog/drink-aloe/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/אלופירסט/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloe-vera-gelly-forever-living/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/out-of-stock/index.html[22m [2m(+4ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-bee-pollen/index.html[22m [2m(+4ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-freedom-for-flexible-joints-and-freedom-alosnat/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/feel-alert-with-natural-aloe-vera-drinking-gel-alosnat/index.html[22m [2m(+5ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/forever-garcinia-plus/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/peach-flavored-aloe-vera-drink-for-weight-loss-clean-9-program/index.html[22m [2m(+6ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/products/aloe-propolis-creme/index.html[22m [2m(+4ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/recommendations-/simma/index.html[22m [2m(+4ms)[22m 
+[2m12:12:49[22m   [34m├─[39m [2m/prodact-department/aloe-vera-drinks/index.html[22m [2m(+4ms)[22m 
+[2m12:12:49[22m [32m✓ Completed in 1.89s.
+[39m
+[2m12:12:49[22m [34m[build][39m [32m✓ Completed in 4.50s.[39m
+[2m12:12:49[22m [34m[build][39m 193 page(s) built in [1m5.18s[22m
+[2m12:12:49[22m [34m[build][39m [1mComplete![22m

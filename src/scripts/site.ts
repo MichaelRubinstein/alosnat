@@ -2,6 +2,8 @@ export {};
 const menu=document.querySelector<HTMLButtonElement>('.menu-toggle');
 menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));document.querySelector('#main-nav')?.classList.toggle('is-open',open);});
 document.querySelectorAll('#main-nav a').forEach(a=>a.addEventListener('click',()=>{menu?.setAttribute('aria-expanded','false');document.querySelector('#main-nav')?.classList.remove('is-open');}));
+// Escape closes the open phone menu and puts focus back on its button (WCAG 2.1.1, 2.4.3).
+document.addEventListener('keydown',event=>{if(event.key!=='Escape'||menu?.getAttribute('aria-expanded')!=='true')return;menu.setAttribute('aria-expanded','false');document.querySelector('#main-nav')?.classList.remove('is-open');menu.focus();});
 document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach(form=>form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const text=`שלום אסנת, שמי ${data.get('name')}.\nטלפון: ${data.get('phone')}\n${data.get('email')?'אימייל: '+data.get('email')+'\n':''}${data.get('topic')?'נושא: '+data.get('topic')+'\n':''}${data.get('message')||''}`;window.open('https://wa.me/972546707001?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');}));
 const contactDrawer=document.querySelector<HTMLDialogElement>('.contact-drawer');
 let contactOpener:HTMLElement|null=null;

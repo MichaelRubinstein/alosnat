@@ -1,0 +1,50 @@
+FAIL / (4)
+     text200 390: cut off: a.topic-tile "טיפוח העור←"
+     text200 390: cut off: a.topic-tile "עיכול ותזונה←"
+     text200 390: cut off: a.topic-tile "תזונה וחיוניות←"
+     text200 390: cut off: a.topic-tile "טיפוח יומיומי←"
+ok   /solutions/ (0)
+ok   /postpartum-recovery/ (0)
+ok   /postpartum-recovery/stitches-and-tears/ (0)
+ok   /Blog/ (0)
+ok   /Blog/ten-reasons-for-drinking-alovera-gel/ (0)
+FAIL /products/ (1)
+     spacing 1440: cut off: header.commerce-hero.commerce-hero-catalog "בית/מוצרי פוראוורמוצרי האלוורה של פוראוו"
+FAIL /products/forever-kids/ (5)
+     axe 390: label-content-name-mismatch x1: .gallery-main
+     keyboard 390: focused element hidden under the header or bottom bar: A "אם הסרטון אינו זמין כאן, אפשר לנסות לצפו"
+     keyboard 390: focused element hidden under the header or bottom bar: BUTTON "חיפוש באתר"
+     axe 1024: label-content-name-mismatch x1: .gallery-main
+     axe 1440: label-content-name-mismatch x1: .gallery-main
+FAIL /prodact-department/aloe-vera-gel-drink/ (1)
+     spacing 1440: cut off: header.commerce-hero "בית/מוצרי פוראוור/משקאות אלוורה לשתייהמש"
+ok   /forever-living-products-osnat-shemesh-schur/ (0)
+ok   /contact-me/ (0)
+ok   /join-now-forever-living/ (0)
+FAIL /the-business-opportunity/ (5)
+     axe 390: link-name x1: a[href$="join#team"]:nth-child(83)
+     keyboard 390: focus on an invisible element: A "A"
+     axe 1024: link-name x1: a[href$="join#team"]:nth-child(83)
+     axe 1440: link-name x1: a[href$="join#team"]:nth-child(83)
+     keyboard 1440: focus on an invisible element: A "A"
+ok   /forever-living-all-products-list/ (0)
+ok   /recommendations-/ (0)
+ok   /thank-you/ (0)
+FAIL /no-such-page-404/ (11)
+     axe 390: color-contrast x1: h1
+     axe 390: link-name x1: .d151
+     text200 390: cut off: div.d110.d175 "404דף הביתמוצרי אלוורהמסלולי בריאותעל אס"
+     axe 1024: link-name x1: .d151
+     axe 1024: target-size x4: a[data-name="Spoke-מסלולי בריאות"]
+     axe 1440: link-name x1: .d151
+     axe 1440: target-size x3: a[data-name="Spoke-מסלולי בריאות"]
+     text200 1440: cut off: div.d110.d175 "404דף הביתמוצרי אלוורהמסלולי בריאותעל אס"
+     spacing 1440: cut off: div.d110.d175 "404דף הביתמוצרי אלוורהמסלולי בריאותעל אס"
+     spacing 320: cut off: div.d38.d57 "אופס! הדף שחיפשת לא נמצאנראה שהגעת לפינה"
+     spacing 320: cut off: div.d110.d175 "404דף הביתמוצרי אלוורהמסלולי בריאותעל אס"
+ok   /accessibility/ (0)
+FAIL /privacy-policy/ (1)
+     text200 390: sideways scroll 33px
+ok   /site-policy/ (0)
+
+28 issues on 20 pages. Report: ops/work-files/2026-12-09/a11y-r2.json

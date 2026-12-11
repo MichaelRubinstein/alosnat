@@ -1,0 +1,87 @@
+/* Accessibility menu (components/A11yMenu.astro): the panel's own look, and what each setting does.
+   Every setting is a class on <html> (or --a11y-text for the text size), applied before the first paint. */
+
+/* ---------- the panel: fixed colours, fixed text size, never touched by the settings ---------- */
+.a11y-panel { --a11y-text: 1; position: fixed; inset: 50% auto auto 64px; translate: 0 -50%; margin: 0; width: min(390px, calc(100vw - 32px)); max-height: calc(100dvh - 40px); padding: 0; border: 1px solid #d9d4c7; border-radius: 18px; background: #fff; color: #1d1c1e; box-shadow: 0 24px 60px rgb(20 18 20 / .3); overflow: auto; font-family: 'Assistant', Arial, sans-serif; }
+.a11y-panel::backdrop { background: rgb(20 18 20 / .45); }
+.a11y-panel * { color: inherit; }
+.a11y-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 20px 14px; border-bottom: 1px solid #ebe6da; }
+.a11y-head h2 { font-family: 'Assistant', Arial, sans-serif; font-weight: 800; font-size: 21px; line-height: 1.25; color: #1d1c1e; }
+.a11y-head h2:focus { outline: none; }
+.a11y-head h2:focus-visible { outline: 3px solid #1d1c1e; outline-offset: 3px; }
+.a11y-head p { margin-top: 3px; font-size: 15px; line-height: 1.45; color: #4a4846; }
+.a11y-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: #f1eee6; color: #1d1c1e; cursor: pointer; }
+.a11y-x svg, .a11y-size svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.a11y-body { padding: 6px 16px 10px; }
+.a11y-body h3 { margin: 14px 4px 8px; font-family: 'Assistant', Arial, sans-serif; font-weight: 800; font-size: 15px; line-height: 1.3; color: #4a4846; }
+.a11y-size { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px; border-radius: 14px; background: #f6f4ee; }
+.a11y-size button { display: grid; place-items: center; width: 48px; height: 44px; border: 1px solid #cfc9ba; border-radius: 10px; background: #fff; color: #1d1c1e; cursor: pointer; }
+.a11y-size button[aria-disabled="true"] { opacity: .45; cursor: default; }
+.a11y-size output { font-size: 19px; font-weight: 800; }
+.a11y-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.a11y-tile { display: flex; align-items: center; gap: 9px; min-height: 52px; padding: 8px 10px; border: 2px solid #e4dfd2; border-radius: 12px; background: #fbfaf6; color: #1d1c1e; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.25; text-align: start; cursor: pointer; }
+.a11y-tile svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.a11y-tile[aria-pressed="true"] { border-color: #1d1c1e; background: #fdeeb3; font-weight: 800; }
+.a11y-tile[aria-pressed="true"]::after { content: '✓'; margin-inline-start: auto; font-weight: 800; }
+.a11y-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 14px 20px 18px; border-top: 1px solid #ebe6da; }
+.a11y-reset { min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #1d1c1e; color: #fff !important; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.a11y-foot a { font-size: 15px; font-weight: 700; color: #5a4209; text-decoration: underline; text-underline-offset: 3px; }
+.a11y-panel :is(button, a):focus-visible { outline: 3px solid #1d1c1e; outline-offset: 2px; box-shadow: 0 0 0 5px #fdc516; }
+@media (max-width: 1023px), (hover: none) and (pointer: coarse) {
+  .a11y-panel { inset: auto 8px calc(var(--floating-contact-bar-height, 0px) + 8px) 8px; translate: none; width: auto; max-height: calc(100dvh - var(--floating-contact-bar-height, 0px) - 24px); }
+}
+
+/* ---------- text size (1 to 2): the font sizes multiply --a11y-text themselves (postcss-proportional) ---------- */
+/* Bigger text, or more spacing, needs room: the first section of a page stops being exactly one screen tall. */
+html:is([data-a11y-text], .a11y-spacing) :is(.opening, .topic-hero, .reading-opening, .journal-hero, .commerce-hero, .product-opening, .service-opening, .page-hero, .stage-hero, .live-template > div > [data-name]) { height: auto !important; min-height: var(--fold); overflow: visible !important; }
+
+/* ---------- text spacing: the values of WCAG 1.4.12 ---------- */
+html.a11y-spacing body :not(.a11y-panel, .a11y-panel *, .side-rail, .side-rail *) { line-height: 1.8 !important; letter-spacing: .12em !important; word-spacing: .16em !important; }
+html.a11y-spacing body :is(p, li, dd):not(.a11y-panel *) { margin-bottom: 1em !important; }
+
+/* ---------- readable font ---------- */
+html.a11y-readable body :not(svg, svg *, .a11y-panel, .a11y-panel *) { font-family: Arial, 'Segoe UI', sans-serif !important; }
+
+/* ---------- high contrast: a palette swap, not a filter, so photographs stay photographs ---------- */
+html.a11y-dark body, html.a11y-dark body :not(.a11y-panel, .a11y-panel *, img, picture, video, iframe, svg, svg *) { background-color: #000 !important; background-image: none !important; color: #fff !important; border-color: #fff !important; box-shadow: none !important; text-shadow: none !important; }
+html.a11y-dark body a:not(.a11y-panel *) { color: #ffe94d !important; text-decoration: underline !important; }
+html.a11y-dark body :is(.button, button):not(.a11y-panel *) { border: 2px solid #ffe94d !important; color: #ffe94d !important; }
+html.a11y-dark body :is(input, select, textarea) { border: 2px solid #fff !important; }
+html.a11y-dark body ::placeholder { color: #d6d6d6 !important; }
+html.a11y-light body, html.a11y-light body :not(.a11y-panel, .a11y-panel *, img, picture, video, iframe, svg, svg *) { background-color: #fff !important; background-image: none !important; color: #000 !important; border-color: #000 !important; box-shadow: none !important; text-shadow: none !important; }
+html.a11y-light body a:not(.a11y-panel *) { color: #0b3a99 !important; text-decoration: underline !important; }
+html.a11y-light body :is(.button, button):not(.a11y-panel *) { border: 2px solid #000 !important; }
+html.a11y-light body ::placeholder { color: #4a4a4a !important; }
+html:is(.a11y-dark, .a11y-light) body :is(.topic-hero, .stage-hero) img { opacity: .35; }
+
+/* ---------- grayscale: on the root, which keeps fixed elements fixed ---------- */
+html.a11y-gray { filter: grayscale(1); }
+
+/* ---------- highlight links: text links only, buttons keep their shape ---------- */
+html.a11y-links body a:not(.button, .rail-cell, .a11y-panel *, .brand):not(:has(img)) { text-decoration: underline 2px !important; text-underline-offset: 3px; background-color: #fff3b0; color: #1d1c1e !important; outline: 1px solid #b38b00; }
+
+/* ---------- keyboard focus, extra strong ---------- */
+html.a11y-focus :focus-visible { outline: 4px solid #1446b8 !important; outline-offset: 3px !important; box-shadow: 0 0 0 8px #fff !important; }
+
+/* ---------- large cursor ---------- */
+html.a11y-cursor, html.a11y-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M8 4l26 15-11 3-3 11z' fill='%23fff' stroke='%23000' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, auto !important; }
+
+/* ---------- reading guide ---------- */
+.a11y-guide-bar { position: fixed; z-index: 60; inset: 0 0 auto 0; height: 44px; pointer-events: none; background: rgb(253 197 22 / .16); border-block: 3px solid #1d1c1e; }
+.a11y-guide-bar[hidden] { display: none; }
+
+/* ---------- stop animations ---------- */
+html.a11y-still *, html.a11y-still *::before, html.a11y-still *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html.a11y-still { scroll-behavior: auto !important; }
+
+/* ---------- layouts that need more room at a bigger text size (found by scripts/qa/a11y.mjs) ---------- */
+@media (max-width: 720px) {
+  html[data-a11y-text] .topic-mosaic { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: auto; }
+  html[data-a11y-text] .topic-tile { min-height: 135px; }
+}
+html[data-a11y-text] .topic-label { flex-wrap: wrap; min-width: 0; overflow-wrap: anywhere; }
+/* Round arrow buttons: the circle grows with its arrow. */
+html[data-a11y-text] .round-arrow { width: 1.9em !important; height: 1.9em !important; flex: none; }
+/* A word longer than the screen (an address, a domain) breaks instead of pushing the page sideways (1.4.10). */
+:is(h1, h2, h3, h4, p, li, dd, td, th, figcaption, blockquote) { overflow-wrap: break-word; }
+html[data-a11y-text] :is(h1, h2, h3, h4, p, li, dd, td, th, figcaption, blockquote, a, span) { overflow-wrap: anywhere; }

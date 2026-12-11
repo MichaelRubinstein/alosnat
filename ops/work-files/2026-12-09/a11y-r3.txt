@@ -1,0 +1,37 @@
+FAIL / (3)
+     headings: H5 after H3: "פוראוור ישראל - תרסיס פלא
+על בסיס אלוורה"
+     headings: H5 after H3: "פוראוור ישראל - תוסף תזונתי עוצמתי
+מצמח "
+     headings: H5 after H3: "פוראוור ישראל - ג'ל לצחצוח שיניים
+נלחם ב"
+ok   /solutions/ (0)
+ok   /postpartum-recovery/ (0)
+ok   /postpartum-recovery/stitches-and-tears/ (0)
+ok   /Blog/ (0)
+FAIL /Blog/ten-reasons-for-drinking-alovera-gel/ (10)
+     headings: empty H4
+     headings: H4 after H2: ""
+     headings: empty H3
+     headings: empty H3
+     headings: empty H3
+     headings: empty H3
+     headings: empty H3
+     headings: empty H3
+     headings: empty H3
+     headings: empty H3
+ok   /products/ (0)
+FAIL /products/forever-kids/ (2)
+     keyboard 390: focused element hidden under the header or bottom bar: A "אם הסרטון אינו זמין כאן, אפשר לנסות לצפו"
+     keyboard 390: focused element hidden under the header or bottom bar: BUTTON "חיפוש באתר"
+ok   /prodact-department/aloe-vera-gel-drink/ (0)
+ok   /forever-living-products-osnat-shemesh-schur/ (0)
+ok   /contact-me/ (0)
+ok   /join-now-forever-living/ (0)
+FAIL /the-business-opportunity/ (1)
+     headings: H4 after H2: "האם זה אפשרי עבורכם?"
+ok   /forever-living-all-products-list/ (0)
+ok   /recommendations-/ (0)
+ok   /thank-you/ (0)
+ok   /no-such-page-404/ (0)
+ok   /accessibility/ (0)

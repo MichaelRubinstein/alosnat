@@ -1,0 +1,101 @@
+{
+ "base": "http://localhost:4321",
+ "date": "2026-12-09T15:03:42.983Z",
+ "total": 11,
+ "report": {
+  "/postpartum-recovery/stitches-and-tears/": {
+   "axe 390": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      {
+       "target": ".guide-note > .yellow.button[href=\"https://wa.me/972546707001\"]",
+       "summary": "Fix any of the following: |   Element has insufficient color contrast of 4.44 (foreground color: #70540d, background color: #fdc516, font size: 11.3pt (15px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+       "target": ".button-row > .yellow.button[href=\"https://wa.me/972546707001\"]",
+       "summary": "Fix any of the following: |   Element has insufficient color contrast of 1.59 (foreground color: #ffffff, background color: #fdc516, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+      }
+     ],
+     "count": 2
+    }
+   ],
+   "keyboard 390": {
+    "stops": 61,
+    "issues": [
+     "focused element hidden under the header or bottom bar: A \"דילוג לתוכן הראשי\"",
+     "focused element hidden under the header or bottom bar: A \"מדריכים ומאמרים\"",
+     "focused element hidden under the header or bottom bar: A \"אודות אסנת\"",
+     "focused element hidden under the header or bottom bar: A \"מדיניות פרטיות\"",
+     "focused element hidden under the header or bottom bar: A \"הצהרת נגישות\"",
+     "focused element hidden under the header or bottom bar: A \"תנאי שימוש\""
+    ]
+   },
+   "text200 390": {
+    "sideways": 73,
+    "clipped": []
+   },
+   "axe 1024": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      {
+       "target": ".guide-note > .yellow.button[href=\"https://wa.me/972546707001\"]",
+       "summary": "Fix any of the following: |   Element has insufficient color contrast of 4.44 (foreground color: #70540d, background color: #fdc516, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+       "target": ".button-row > .yellow.button[href=\"https://wa.me/972546707001\"]",
+       "summary": "Fix any of the following: |   Element has insufficient color contrast of 1.59 (foreground color: #ffffff, background color: #fdc516, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+      }
+     ],
+     "count": 2
+    }
+   ],
+   "axe 1440": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      {
+       "target": ".guide-note > .yellow.button[href=\"https://wa.me/972546707001\"]",
+       "summary": "Fix any of the following: |   Element has insufficient color contrast of 4.44 (foreground color: #70540d, background color: #fdc516, font size: 11.3pt (15px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+       "target": ".button-row > .yellow.button[href=\"https://wa.me/972546707001\"]",
+       "summary": "Fix any of the following: |   Element has insufficient color contrast of 1.59 (foreground color: #ffffff, background color: #fdc516, font size: 11.3pt (15px), font weight: bold). Expected contrast ratio of 4.5:1"
+      }
+     ],
+     "count": 2
+    }
+   ],
+   "keyboard 1440": {
+    "stops": 68,
+    "issues": [
+     "focused element hidden under the header or bottom bar: A \"דילוג לתוכן הראשי\""
+    ]
+   },
+   "dialog contact": [],
+   "dialog a11y": [],
+   "contrast dark": [],
+   "contrast light": [],
+   "text200 1440": {
+    "sideways": 0,
+    "clipped": []
+   },
+   "spacing 1440": {
+    "clipped": []
+   },
+   "reflow 320": {
+    "sideways": 0
+   },
+   "spacing 320": {
+    "clipped": []
+   }
+  }
+ }
+}

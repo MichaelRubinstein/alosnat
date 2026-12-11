@@ -3,9 +3,10 @@ import '../styles/service.css';
 import ContactForm from '../components/ContactForm.astro';
 import FAQ from '../components/FAQ.astro';
 import Reviews from '../components/Reviews.astro';
+import TopicChooser from '../components/about/TopicChooser.astro';
+import BuyRoute from '../components/about/BuyRoute.astro';
 import about from '../data/about.json';
-import topics from '../data/topics.json';
-import { returns, shipping, shop, whatsapp } from '../lib/content';
+import { whatsapp } from '../lib/content';
 
 const faqItems = about.faq as [string, string][];
 ---
@@ -31,8 +32,6 @@ const faqItems = about.faq as [string, string][];
         <h2>{about.storyHeading}</h2>
         <div class="prose service-story">
           {about.story.map(text => <p>{text}</p>)}
-          <h3>איך אני עובדת איתכם</h3>
-          <ul>{about.work.map(text => <li>{text}</li>)}</ul>
           <h3>איך נכתב המידע באתר</h3>
           {about.standards.map(text => <p>{text}</p>)}
           <p>על צמח האלוורה עצמו יש באתר מאמר: <a href="/Blog/the-history-of-alovera-the-magical-plant/">מה יש בעלה ומה ידוע על השימוש בו</a>.</p>
@@ -41,30 +40,8 @@ const faqItems = about.faq as [string, string][];
       <img class="service-story-photo" src="/design/about-imgImage2.png" alt="אסנת שמש שור" width="560" height="620" loading="lazy" />
     </div>
   </section>
-  <section class="section service-resources">
-    <div class="container service-split">
-      <div>
-        <h2>תשלום, משלוח והחזרות</h2>
-        <p>את התנאים קובעת החנות הרשמית של פוראוור ישראל. קישורי הרכישה באתר כוללים שיוך אליי כמשווקת.</p>
-      </div>
-      <nav class="service-links" aria-label="קישורים לרכישה">
-        <a href={shop} target="_blank" rel="noopener noreferrer">לחנות הרשמית <span aria-hidden="true">↗</span></a>
-        <a href={shipping} target="_blank" rel="noopener noreferrer">משלוחים ותשלום <span aria-hidden="true">↗</span></a>
-        <a href={returns} target="_blank" rel="noopener noreferrer">החזרות והחלפות <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-  </section>
-  <section class="section service-resources">
-    <div class="container service-split">
-      <div>
-        <h2>המדריכים באתר</h2>
-        <p>שבעה נושאים. בכל נושא יש עמוד מרכזי וחמישה מדריכים, ובכל אחד מהם רשימת מקורות ושאלות נפוצות.</p>
-      </div>
-      <nav class="service-links" aria-label="המדריכים לפי נושא">
-        {topics.map(topic => <a href={`/${topic.slug}/`}>{topic.title} <span aria-hidden="true">←</span></a>)}
-      </nav>
-    </div>
-  </section>
+  <BuyRoute />
+  <TopicChooser />
   <section class="section" aria-labelledby="about-team">
     <div class="container">
       <h2 id="about-team" class="about-team-heading">מה אומרים אנשים שאני מלווה</h2>

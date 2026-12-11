@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome' });
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await p.goto('http://localhost:4400/recommendations-/' + encodeURIComponent('ניצן-שמואלי') + '/', { waitUntil: 'networkidle' });
+await p.addStyleTag({ content: 'html,body{scroll-behavior:auto!important}' });
+await p.evaluate(() => scrollTo(0,0));
+await p.waitForTimeout(500);
+console.log(await p.evaluate(() => { const o=document.querySelector('.reading-opening'); const c=o.querySelector('.opening-copy'); return {open:Object.values(o.getBoundingClientRect().toJSON()).map(Math.round), copy:Object.values(c.getBoundingClientRect().toJSON()).map(Math.round), h1:document.querySelector('h1').textContent.trim(), h1lines: Math.round(document.querySelector('h1').getBoundingClientRect().height/parseFloat(getComputedStyle(document.querySelector('h1')).lineHeight))};
+  const a = document.querySelector('.opening-author'); const q = a.getBoundingClientRect();
+  const h = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
+  const chain = (e) => { const o = []; for (; e && e !== document.body; e = e.parentElement) o.push(e.tagName + '.' + String(e.className).split(' ')[0]); return o.join(' < '); };
+  return { scrollY, author: [q.top, q.bottom, q.left, q.right].map(Math.round), authorChain: chain(a), hit: chain(h), hitRect: Object.values(h.getBoundingClientRect().toJSON()).map(Math.round), hitText: h.textContent.trim().slice(0, 40), hitPos: getComputedStyle(h.closest('.reading-rail') || h).position };
+}));
+await b.close();

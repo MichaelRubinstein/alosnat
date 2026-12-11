@@ -34,4 +34,6 @@
 .mobile-purchase{bottom:var(--floating-contact-bar-height)}
 body:has(.mobile-purchase){padding-bottom:var(--floating-contact-bar-height)}
 body:has(.mobile-purchase:not([hidden])){padding-bottom:calc(var(--floating-contact-bar-height) + 70px)}
+/* Keyboard focus scrolls into view above the purchase bar too (WCAG 2.4.11). */
+html:has(.mobile-purchase:not([hidden])){scroll-padding-bottom:calc(var(--floating-contact-bar-height) + 70px + 16px)}
 }

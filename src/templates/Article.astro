@@ -25,6 +25,8 @@ $('h2,h3').each((index, element) => {
   if (element.tagName === 'h2' && !toc.some(entry => entry.title === title)) toc.push({ id, title });
 });
 const topic = topicForArticle(page);
+// A stock editorial photo (it has a srcset) sets the mood next to the title: decorative, alt="". The page's own
+// imageAlt describes the page's own image, which is not the one shown then.
 const photo = articlePhoto(page);
 const products = [...new Set(page.links.map(link => link.href))]
   .filter(path => (page.bodyHtml ?? '').includes(`href="${path}"`))
@@ -44,7 +46,7 @@ const letterTopic = topic?.title ?? 'מוצרי האלוורה';
 const subject = shortTitle(page);
 const faqItems = (pageFaqs as unknown as Record<string, [string, string][]>)[page.path];
 ---
-<ReadingOpening title={shortTitle(page)} description={page.description} photo={photo} alt={page.imageAlt} duration={reading(page)} topic={topic ? { href: `/${topic.slug}/`, label: topic.title } : undefined} facts={faqItems?.length ? [faqItems.length === 1 ? 'שאלה ותשובה אחת' : `${faqItems.length} שאלות ותשובות`] : []} subject={subject} />
+<ReadingOpening title={shortTitle(page)} description={page.description} photo={photo} alt={photo.srcset ? '' : page.imageAlt} duration={reading(page)} topic={topic ? { href: `/${topic.slug}/`, label: topic.title } : undefined} facts={faqItems?.length ? [faqItems.length === 1 ? 'שאלה ותשובה אחת' : `${faqItems.length} שאלות ותשובות`] : []} subject={subject} />
 <section class="section reading-section" id="reading">
   <div class="container reading-spread">
     <aside class="reading-rail">

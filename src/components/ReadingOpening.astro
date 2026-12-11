@@ -47,7 +47,11 @@ const meta = [...(duration ? [`${duration} דקות קריאה`] : []), ...facts
 <style>
   /* Fills the fold (global rule); every size is in px, which the build turns into the proportional unit. */
   .reading-opening { background: linear-gradient(180deg, #f8f2e2 0%, #f3ead3 100%); color: var(--ink); }
-  .opening-inner { height: 100%; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 80px; align-items: center; padding-block: 56px; }
+  /* The opening is a grid (global rule); one row of its full height lets .opening-inner's height: 100% resolve. */
+  .reading-opening { grid-template-rows: minmax(0, 1fr); }
+  .opening-inner { height: 100%; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: minmax(0, 1fr); gap: 80px; align-items: center; padding-block: 56px; }
+  /* One row the height of the opening: a tall portrait photo is cropped to it instead of stretching the opening
+     (and pushing the text below the fold). */
   .opening-copy { min-width: 0; }
   .opening-copy .breadcrumb { margin-block: 0 30px; flex-wrap: wrap; }
   h1 { font-size: 64px; line-height: 1.08; text-wrap: balance; }

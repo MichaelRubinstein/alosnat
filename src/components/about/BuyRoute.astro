@@ -1,0 +1,133 @@
+---
+/**
+ * "From the first question until the product is with you": how buying through Osnat works, as one route with four
+ * stations, her face at every one of them (after the OOS "relay": the same person at every step).
+ * It replaces the plain list of payment, shipping and returns links: those links now sit in the station they belong to.
+ * The yellow line draws in once when the section enters the screen; without JS or with reduced motion it is drawn.
+ */
+import about from '../../data/about.json';
+import { returns, shipping, shop, whatsapp } from '../../lib/content';
+import { authorPortrait } from '../../lib/reading-visuals';
+
+const [write, explain, after] = about.work;
+---
+<section class="ab-route" aria-labelledby="ab-route-title" data-route>
+  <div class="container">
+    <header class="ab-route-head">
+      <h2 id="ab-route-title">מהשאלה הראשונה <em>ועד שהמוצר מגיע אליכם</em></h2>
+      <p>את ההזמנה עושים בחנות הרשמית. לפניה ואחריה מדברים איתי.</p>
+    </header>
+
+    <ol class="ab-stations">
+      <li class="ab-station">
+        <span class="ab-mark"><img src={authorPortrait} alt="" width="64" height="64" loading="lazy" /><span class="ab-mark-n">1</span></span>
+        <h3>כותבים לי</h3>
+        <p>{write}</p>
+        <a class="ab-station-cta" href={whatsapp} target="_blank" rel="noopener noreferrer">לכתוב לאסנת בוואטסאפ <span aria-hidden="true">←</span><span class="sr-only"> (נפתח בחלון חדש)</span></a>
+      </li>
+      <li class="ab-station">
+        <span class="ab-mark"><img src={authorPortrait} alt="" width="64" height="64" loading="lazy" /><span class="ab-mark-n">2</span></span>
+        <h3>מבינים מה מתאים</h3>
+        <p>{explain}</p>
+        <button type="button" class="ab-station-cta" data-open-contact data-subject="התאמת מוצר">לשאול את אסנת <span aria-hidden="true">←</span></button>
+      </li>
+      <li class="ab-station ab-station-shop">
+        <span class="ab-mark ab-mark-shop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="ab-mark-n">3</span></span>
+        <h3>מזמינים בחנות הרשמית</h3>
+        <p>מזמינים, משלמים ומקבלים משלוח דרך החנות של פוראוור ישראל. הקישורים לרכישה באתר מקשרים את ההזמנה אליי, כמשווקת.</p>
+        <ul class="ab-shop-links">
+          <li><a href={shop} target="_blank" rel="noopener noreferrer">לחנות הרשמית <span aria-hidden="true">↗</span><span class="sr-only"> (נפתח בחלון חדש)</span></a></li>
+          <li><a href={shipping} target="_blank" rel="noopener noreferrer">מדיניות משלוחים <span aria-hidden="true">↗</span><span class="sr-only"> (נפתח בחלון חדש)</span></a></li>
+          <li><a href={returns} target="_blank" rel="noopener noreferrer">החזרות והחלפות <span aria-hidden="true">↗</span><span class="sr-only"> (נפתח בחלון חדש)</span></a></li>
+        </ul>
+      </li>
+      <li class="ab-station">
+        <span class="ab-mark"><img src={authorPortrait} alt="" width="64" height="64" loading="lazy" /><span class="ab-mark-n">4</span></span>
+        <h3>ממשיכים לדבר</h3>
+        <p>{after}</p>
+        <a class="ab-station-cta" href={whatsapp} target="_blank" rel="noopener noreferrer">לשאלה על מוצר שכבר הגיע <span aria-hidden="true">←</span><span class="sr-only"> (נפתח בחלון חדש)</span></a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<script>
+  const route = document.querySelector<HTMLElement>('[data-route]');
+  if (route && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('a11y-still')) {
+    route.classList.add('will-draw');
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { route.classList.add('is-drawn'); io.disconnect(); }
+    // threshold 0 with a margin: the section is taller than a phone screen, so a ratio threshold could never be met.
+    }, { threshold: 0, rootMargin: '0px 0px -25% 0px' });
+    io.observe(route);
+  }
+</script>
+
+<style>
+  .ab-route { position: relative; overflow: hidden; background: #251e17; color: #fffdf7; padding-block: 80px 88px; }
+  .ab-route::after { content: ''; position: absolute; inset: auto auto -260px -200px; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(closest-side, rgb(253 197 22 / .16), transparent); pointer-events: none; }
+  .ab-route-head { display: flex; align-items: end; justify-content: space-between; gap: 24px 60px; flex-wrap: wrap; margin-block-end: 64px; }
+  .ab-route-head h2 { font-size: 56px; line-height: 1.05; color: #fffdf7; max-width: 15ch; text-wrap: balance; }
+  .ab-route-head h2 em { font-style: normal; color: var(--yellow); }
+  .ab-route-head p { font-size: 20px; color: #e9dfc7; max-width: 30ch; }
+
+  .ab-stations { --line: 6px; position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+  /* The route: a thick yellow line through the four marks, drawn from the start side. */
+  .ab-stations::before { content: ''; position: absolute; inset-inline: 32px; top: calc(32px - var(--line) / 2); height: var(--line); border-radius: 6px; background: var(--yellow); transform-origin: right center; }
+  .will-draw .ab-stations::before { transform: scaleX(0); transition: transform 1.4s cubic-bezier(.6, 0, .2, 1); }
+  .will-draw.is-drawn .ab-stations::before { transform: scaleX(1); }
+
+  .ab-station { position: relative; display: grid; align-content: start; justify-items: start; gap: 14px; }
+  .will-draw .ab-station { opacity: 0; translate: 0 14px; transition: opacity .5s, translate .5s; }
+  .will-draw.is-drawn .ab-station { opacity: 1; translate: 0 0; }
+  .will-draw.is-drawn .ab-station:nth-child(2) { transition-delay: .35s; }
+  .will-draw.is-drawn .ab-station:nth-child(3) { transition-delay: .7s; }
+  .will-draw.is-drawn .ab-station:nth-child(4) { transition-delay: 1.05s; }
+
+  .ab-mark { position: relative; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 6px #251e17; margin-block-end: 10px; }
+  .ab-mark img { width: 58px; height: 58px; margin: 0; border-radius: 50%; object-fit: cover; object-position: center 25%; }
+  .ab-mark-shop svg { width: 30px; height: 30px; fill: none; stroke: #251e17; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ab-mark-n { position: absolute; inset: -6px auto auto -8px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fffdf7; color: #251e17; font-family: 'Secular One', sans-serif; font-size: 15px; box-shadow: 0 0 0 3px #251e17; }
+  .ab-station h3 { font-size: 28px; line-height: 1.15; color: #fffdf7; }
+  .ab-station p { font-size: 17px; line-height: 1.6; color: #e9dfc7; }
+  .ab-station-cta { display: inline-flex; align-items: center; gap: 8px; margin-block-start: 4px; padding: 0 0 4px; border: 0; border-block-end: 2px solid var(--yellow); background: none; color: var(--yellow); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; transition: gap .18s; }
+  .ab-station-cta:hover { gap: 14px; }
+  .ab-station-cta:focus-visible, .ab-shop-links a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; border-radius: 4px; }
+
+  /* Station 3 is the only one away from Osnat: a light "receipt" card, so the shop links read as one set. */
+  .ab-station-shop { padding: 22px 22px 18px; margin-block-start: -22px; border-radius: 6px 6px 20px 20px; background: #fffdf7; color: var(--ink); box-shadow: 0 30px 50px -20px rgb(0 0 0 / .6); }
+  .ab-station-shop .ab-mark { box-shadow: 0 0 0 6px #fffdf7; }
+  .ab-station-shop .ab-mark-n { box-shadow: 0 0 0 3px #fffdf7; background: #251e17; color: var(--yellow); }
+  .ab-station-shop h3 { color: var(--ink); }
+  .ab-station-shop p { color: var(--text); font-size: 16px; }
+  .ab-shop-links { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; }
+  .ab-shop-links li { border-block-start: 1px dashed var(--line); }
+  .ab-shop-links a { display: flex; justify-content: space-between; gap: 10px; padding-block: 10px; font-weight: 700; font-size: 16px; color: var(--green-dark); text-decoration: none; }
+  .ab-shop-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (max-width: 1023px) {
+    .ab-route { padding-block: 56px 64px; }
+    .ab-route-head { margin-block-end: 40px; }
+    .ab-route-head h2 { font-size: 44px; }
+    /* A vertical route on tablets and phones: the line runs down the start side through the marks. */
+    .ab-stations { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-inline-start: 88px; }
+    .ab-stations::before { inset-inline: auto; inset-inline-start: calc(32px - var(--line) / 2); top: 32px; bottom: 32px; width: var(--line); height: auto; transform-origin: center top; }
+    .will-draw .ab-stations::before { transform: scaleY(0); }
+    .will-draw.is-drawn .ab-stations::before { transform: scaleY(1); }
+    .ab-mark { position: absolute; inset-inline-start: -88px; top: 0; margin: 0; }
+    .ab-station-shop { margin-block-start: 0; }
+    .ab-station-shop .ab-mark { inset-inline-start: -88px; top: 22px; box-shadow: 0 0 0 6px #251e17; }
+    .ab-station-shop .ab-mark-n { box-shadow: 0 0 0 3px #251e17; }
+  }
+  @media (max-width: 767px) {
+    .ab-route-head h2 { font-size: 36px; }
+    .ab-route-head p { font-size: 17px; }
+    .ab-stations { padding-inline-start: 74px; }
+    .ab-mark { inset-inline-start: -74px; width: 54px; height: 54px; }
+    .ab-mark img { width: 48px; height: 48px; }
+    .ab-stations::before { inset-inline-start: calc(27px - var(--line) / 2); }
+    .ab-station-shop .ab-mark { inset-inline-start: -74px; }
+    .ab-station h3 { font-size: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ab-station-cta { transition: none; } }
+</style>

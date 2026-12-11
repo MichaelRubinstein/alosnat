@@ -1,7 +1,7 @@
 ---
 import '../styles/commerce.css';
 import type { Page } from '../lib/content';
-import { design, pages, paths, productInfo, related, returns, shipping, whatsapp } from '../lib/content';
+import { pages, paths, productInfo, related, returns, shipping, whatsapp } from '../lib/content';
 import { catalogCategoryTitle, productPresentation } from '../lib/product-presentation';
 import PageCard from '../components/PageCard.astro';
 import FAQ from '../components/FAQ.astro';
@@ -50,7 +50,7 @@ const sections = info.toc.filter(section => section.title.length < 95);
             </div>
           </div>
           <a class="product-consult" href={consult} target="_blank" rel="noopener noreferrer">
-            <img src={design.home.imgOsnatPhoto} alt="" width="60" height="60" />
+            <img src="/design/osnat-avatar.webp" alt="" width="60" height="60" />
             <span><strong>יש לכם שאלה על המוצר?</strong><small>דברו איתי בוואטסאפ · אסנת שמש שור</small></span>
             <span aria-hidden="true">←</span>
           </a>
@@ -58,8 +58,8 @@ const sections = info.toc.filter(section => section.title.length < 95);
         {mainImage && (
           <div class="product-gallery" data-gallery>
             <div class="gallery-label"><span>תמונות המוצר</span><span>{info.gallery.length > 1 ? '01 / ' + String(info.gallery.length).padStart(2, '0') : ''}</span></div>
-            <button class="gallery-main" type="button" data-zoom aria-label={'הגדלת תמונת ' + title}>
-              <img data-gallery-main src={mainImage} alt={page.imageAlt || title} width="620" height="620" fetchpriority="high" />
+            <button class="gallery-main" type="button" data-zoom>
+              <span class="sr-only">הגדלת התמונה: </span><img data-gallery-main src={mainImage} alt={page.imageAlt || title} width="620" height="620" fetchpriority="high" />
               <span class="zoom-affordance">הגדלת התמונה <span aria-hidden="true">⊕</span></span>
             </button>
             {info.gallery.length > 1 && <div class="gallery-thumbs" aria-label="תמונות המוצר">
@@ -80,7 +80,7 @@ const sections = info.toc.filter(section => section.title.length < 95);
               <a href="#product-details">מידע על המוצר ↓</a>
             </div>
           <a class="product-consult" href={consult} target="_blank" rel="noopener noreferrer">
-            <img src={design.home.imgOsnatPhoto} alt="" width="60" height="60" />
+            <img src="/design/osnat-avatar.webp" alt="" width="60" height="60" />
             <span><strong>יש לכם שאלה על המוצר?</strong><small>דברו איתי בוואטסאפ · אסנת שמש שור</small></span>
             <span aria-hidden="true">←</span>
           </a>
@@ -102,7 +102,7 @@ const sections = info.toc.filter(section => section.title.length < 95);
 
   <section class="section product-personal">
     <div class="container personal-grid">
-      <div class="personal-image"><img src={design.home.imgOsnatPhoto} alt="אסנת שמש שור" width="430" height="480" loading="lazy" /></div>
+      <div class="personal-image"><img src="/design/osnat-invite.webp" alt="אסנת שמש שור" width="430" height="480" loading="lazy" /></div>
       <div class="personal-copy">
         <h2>לבחור עם מישהי שמכירה את המוצרים</h2>
         <p>אני אסנת שמש שור. מאז 2005 אני עוזרת ללקוחות להכיר את מוצרי פוראוור, לקרוא את התוויות ולהבין איך מזמינים.</p>

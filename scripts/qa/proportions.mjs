@@ -47,7 +47,7 @@ for (const path of paths) {
       first = [...(first?.children ?? [])].find(visible) ?? first;
       // a plain wrapper div that holds the whole page: the opening is its first child
       // the site's openings are named in global.css; when the page has one, that is the first section
-      const known = main.querySelector('.opening,.topic-hero,.reading-opening,.journal-hero,.commerce-hero,.product-opening,.service-opening,.page-hero,.stage-hero,.live-template>div>[data-name="Thank-You-Hero"],.live-template>div>[data-name="Main-Content"]');
+      const known = main.querySelector('.notfound,.opening,.topic-hero,.reading-opening,.journal-hero,.commerce-hero,.product-opening,.service-opening,.page-hero,.stage-hero,.live-template>div>[data-name="Thank-You-Hero"],.live-template>div>[data-name="Main-Content"]');
       if (known) first = known;
       else for (let kid; first.tagName === 'DIV' && (kid = [...first.children].find(visible)) && kid.getBoundingClientRect().top <= first.getBoundingClientRect().top + 1 && kid.getBoundingClientRect().height < first.getBoundingClientRect().height - 2;) first = kid;
       const r = first.getBoundingClientRect();
@@ -66,7 +66,7 @@ for (const path of paths) {
       }
       const desktop = matchMedia('(pointer: fine) and (min-width: 768px)').matches;
       const tel = desktop ? [...document.querySelectorAll('a[href^="tel:"]')].filter((a) => a.getBoundingClientRect().width > 0 && getComputedStyle(a).visibility !== 'hidden').length : 0;
-      const bar = document.querySelector('.floating-contact');
+      const bar = document.querySelector('.side-rail, .floating-contact');
       const bb = bar?.getBoundingClientRect();
       const end = bb && bb.width > w * 0.8 && bb.top > h / 2 ? bb.top : h;
       const h1 = document.querySelector('h1');

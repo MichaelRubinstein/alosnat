@@ -1,0 +1,882 @@
+[
+ {
+  "file": "category-imgImage4.png",
+  "src": "/design/category-imgImage4.png",
+  "current": "אסנת שמש שור",
+  "decision": "new",
+  "alt": "אסנת שמש שור – אלוורה, הכל אפשרי בצמח אחד",
+  "note": "Header logo: script name plus tagline \"אלוורה - הכל אפשרי בצמח אחד\"; link has its own aria-label, so alt is a fallback."
+ },
+ {
+  "file": "category-imgAlosnatLogo.png",
+  "src": "/design/category-imgAlosnatLogo.png",
+  "current": "אסנת שמש שור",
+  "decision": "new",
+  "alt": "אסנת שמש שור, לדף הבית",
+  "note": "White footer logo (name plus tagline); sits alone inside a link to the home page, so alt names the destination."
+ },
+ {
+  "file": "home-imgOsnatPhoto.png",
+  "src": "/design/home-imgOsnatPhoto.png",
+  "current": "אסנת שמש שור",
+  "decision": "new",
+  "alt": "אסנת שמש שור מחייכת בין עצי זית",
+  "note": "Portrait of a smiling woman with wavy brown hair, beige blazer, olive grove behind (closing CTA image)."
+ },
+ {
+  "file": "osnat-240.jpg",
+  "src": "/media/editorial/osnat-240.jpg",
+  "current": "אסנת שמש שור",
+  "decision": "decorative",
+  "alt": "",
+  "note": "Small avatar of the same olive-grove portrait next to the author name link; name is already in text."
+ },
+ {
+  "file": "f5cd4f30d65e6bb2.png",
+  "src": "/media/f5cd4f30d65e6bb2.png",
+  "current": "משקה אלוורה פוראוור ישראל",
+  "decision": "new",
+  "alt": "בקבוק ג'ל אלוורה של פוראוור עם סמלי הפרסים Nourish Awards ו-Global Green Beauty Awards 2023",
+  "note": "Aloe Vera Gel 1L bottle with a gold Nourish Awards 2023 badge and a silver Global Green Beauty Awards 2023 badge."
+ },
+ {
+  "file": "f2554e76379eeb7d.png",
+  "src": "/media/f2554e76379eeb7d.png",
+  "current": "פוראוור ישראל', forever living products",
+  "decision": "new",
+  "alt": "אסנת מחזיקה שפופרת פוראוור ברייט, לצד מחשב נייד, אלו פירסט ובקבוק ג'ל אלוורה",
+  "note": "Osnat smiling on a terrace holding a Forever Bright Toothgel tube; laptop, Aloe First spray and aloe gel bottle on the table."
+ },
+ {
+  "file": "osnat-720.webp",
+  "src": "/media/home/osnat-720.webp",
+  "current": "אסנת שמש שור",
+  "decision": "new",
+  "alt": "אסנת שמש שור מחייכת במרפסת, ליד בקבוקי משקה אלוורה",
+  "note": "Osnat on a wooden balcony with flowers and sunflowers, two Forever bottles on the rail."
+ },
+ {
+  "file": "about-imgImage1.png",
+  "src": "/design/about-imgImage1.png",
+  "current": "אסנת שמש שור",
+  "decision": "new",
+  "alt": "אסנת שמש שור מחזיקה שפופרת של פוראוור ברייט",
+  "note": "Osnat smiling, holding a Forever Bright Toothgel tube, laptop at the left."
+ },
+ {
+  "file": "13b261f9086be14c.png",
+  "src": "/media/13b261f9086be14c.png",
+  "current": "סבון אבוקדו םוראוור ליוינג פרודקטס",
+  "decision": "new",
+  "alt": "סבון אלו אבוקדו לפנים ולגוף של פוראוור, בחפיסה",
+  "note": "Aloe Avocado Face & Body Soap box (current alt has a typo: םוראוור)."
+ },
+ {
+  "file": "0ac05a22d8e6e82b.webp",
+  "src": "/media/0ac05a22d8e6e82b.webp",
+  "current": "תמונה של סבון נוזלי של Forever",
+  "decision": "new",
+  "alt": "סבון נוזלי אלו של פוראוור בבקבוק עם משאבה",
+  "note": "Aloe Liquid Soap 473 ml pump bottle, blue watercolour label."
+ },
+ {
+  "file": "83fff3c0ea63ba69.png",
+  "src": "/media/83fff3c0ea63ba69.png",
+  "current": "טונר מאזן מי פנים טיפוח ממוקד פוראוור ליוינג פרודקטס",
+  "decision": "new",
+  "alt": "אלו אקטיבטור של פוראוור, טונר לפנים בבקבוק כחול",
+  "note": "Blue bottle labelled \"aloe activator\" 130 mL. \"Toner\" comes from the existing alt/page."
+ },
+ {
+  "file": "40d6e1eff9020e52.png",
+  "src": "/media/40d6e1eff9020e52.png",
+  "current": "מסיכת ביו צלולוז טיפוח ממוקד פוראוור ליוינג",
+  "decision": "new",
+  "alt": "מסיכת אלו ביו-צלולוז של פוראוור, באריזה כחולה",
+  "note": "Blue sachet labelled aloe bio-cellulose mask, contains one mask."
+ },
+ {
+  "file": "1e531d3048dcd7c2.webp",
+  "src": "/media/1e531d3048dcd7c2.webp",
+  "current": "תמונה של קרם גוף אלו לושן",
+  "decision": "new",
+  "alt": "קרם גוף אלו בודי לושן של פוראוור, בשפופרת",
+  "note": "Aloe Body Lotion 236 mL tube (current alt starts with תמונה של)."
+ },
+ {
+  "file": "cda82c6c629ede44.png",
+  "src": "/media/cda82c6c629ede44.png",
+  "current": "תחליב רחצה",
+  "decision": "new",
+  "alt": "ג'ל רחצה אלו בודי וואש של פוראוור, בשפופרת",
+  "note": "Aloe Body Wash 236 mL tube."
+ },
+ {
+  "file": "623bbf8f0b10e11d.png",
+  "src": "/media/623bbf8f0b10e11d.png",
+  "current": "אלו קולינג ג'ל",
+  "decision": "new",
+  "alt": "אלו קולינג לושן של פוראוור, קרם עיסוי מרענן בשפופרת",
+  "note": "Tube labelled Aloe Cooling Lotion, refreshing massage lotion (current alt says ג'ל, label says Lotion)."
+ },
+ {
+  "file": "da9864af2e960125.png",
+  "src": "/media/da9864af2e960125.png",
+  "current": "דאודוראנט אלו אוורשילד תמונה",
+  "decision": "new",
+  "alt": "דאודורנט סטיק אלו אבר-שילד של פוראוור",
+  "note": "Aloe Ever-Shield deodorant stick (current alt ends with the word תמונה)."
+ },
+ {
+  "file": "eda81ae2fe9a64db.png",
+  "src": "/media/eda81ae2fe9a64db.png",
+  "current": "מארז ספטון אלו ליפס פוראוור",
+  "decision": "new",
+  "alt": "מארז של 12 שפתונים אלו ליפס של פוראוור",
+  "note": "Display box of Forever Aloe Lips with Hebrew badge \"12 שפתונים\" (current alt has typo: ספטון)."
+ },
+ {
+  "file": "14d89c47c365fa24.png",
+  "src": "/media/14d89c47c365fa24.png",
+  "current": "תמונה של אלו ליפס במראה חדש",
+  "decision": "new",
+  "alt": "שפתון אלו ליפס של פוראוור עם חוחובה",
+  "note": "Single Forever Aloe Lips stick, magenta label."
+ },
+ {
+  "file": "a799a325b163d5f1.png",
+  "src": "/media/a799a325b163d5f1.png",
+  "current": "תחליב לחות פוראבר",
+  "decision": "new",
+  "alt": "תחליב לחות אלו מויסטורייזינג לושן של פוראוור, בשפופרת",
+  "note": "Aloe Moisturizing Lotion tube (current alt has typo: פוראבר)."
+ },
+ {
+  "file": "5ae171c98201dfda.png",
+  "src": "/media/5ae171c98201dfda.png",
+  "current": "אלו MSM פוראוור ליוינג פרודקטס",
+  "decision": "new",
+  "alt": "ג'ל אלו MSM של פוראוור, בשפופרת",
+  "note": "Aloe MSM Gel tube, \"for soothing relief anytime\"."
+ },
+ {
+  "file": "567e80b18fba3d09.png",
+  "src": "/media/567e80b18fba3d09.png",
+  "current": "אלו פרופוליס פוראוור ליוינג פרודקטס",
+  "decision": "new",
+  "alt": "קרם אלו פרופוליס של פוראוור, בשפופרת עם עיצוב כוורת",
+  "note": "Aloe Propolis Creme 113 g tube, honeycomb graphic."
+ },
+ {
+  "file": "91beb1431fd2aaa2.png",
+  "src": "/media/91beb1431fd2aaa2.png",
+  "current": "קונדישינר אלוורה וחוחובה פוראוור ליוינג",
+  "decision": "new",
+  "alt": "קונדישינר אלו-חוחובה של פוראוור, בשפופרת ירוקה",
+  "note": "Aloe-Jojoba Conditioner 296 mL tube."
+ },
+ {
+  "file": "b06266e0bd543a91.png",
+  "src": "/media/b06266e0bd543a91.png",
+  "current": "אלוורה פוראוור ישראל",
+  "decision": "new",
+  "alt": "בקבוק אלו בארי נקטר של פוראוור, משקה אלוורה עם חמוציות",
+  "note": "Aloe Berry Nectar 1L bottle, cranberries and apple on the label."
+ },
+ {
+  "file": "fe8ee3d8409521ea.png",
+  "src": "/media/fe8ee3d8409521ea.png",
+  "current": "אלו פירסט, Aloe First",
+  "decision": "new",
+  "alt": "אלו פירסט של פוראוור, תרסיס מרגיע לעור",
+  "note": "Aloe First spray bottle (current alt repeats the English name)."
+ },
+ {
+  "file": "4c387c6e085cc89f.png",
+  "src": "/media/4c387c6e085cc89f.png",
+  "current": "משקה אלוורה מנגו פוראוור",
+  "decision": "new",
+  "alt": "בקבוק אלו מנגו של פוראוור, משקה אלוורה עם מנגו",
+  "note": "Aloe Mango 1L bottle."
+ },
+ {
+  "file": "1758a82e0054821a.png",
+  "src": "/media/1758a82e0054821a.png",
+  "current": "פוראוור ארגי +",
+  "decision": "new",
+  "alt": "ארגי+ של פוראוור, שקית ושקיקי אבקה",
+  "note": "ARGI+ L-Arginine & Vitamin Complex pouch with two stick packs."
+ },
+ {
+  "file": "7dd7f67898ed0412.png",
+  "src": "/media/7dd7f67898ed0412.png",
+  "current": "קרם עניים פוראוור ליוינג פרודקטס",
+  "decision": "new",
+  "alt": "קרם עיניים אווייקנינג של פוראוור, שפופרת עם פקק כחול",
+  "note": "Awakening Eye Cream 21 g tube."
+ },
+ {
+  "file": "b573934c3b4dcb78.png",
+  "src": "/media/b573934c3b4dcb78.png",
+  "current": "בי פרובי פוליס פוראוור ליוינג פרודקטס",
+  "decision": "new",
+  "alt": "צנצנת פוראוור בי פרופוליס, 60 טבליות לעיסה",
+  "note": "Forever Bee Propolis bottle, 60 chewable tablets."
+ },
+ {
+  "file": "c6603d0eb62c9ce9.png",
+  "src": "/media/c6603d0eb62c9ce9.png",
+  "current": "אלו סאן סקרין פוראוור ליוינג פרודקטס",
+  "decision": "new",
+  "alt": "אלו סאן סקרין SPF 30 של פוראוור, בשפופרת",
+  "note": "Aloe Sunscreen SPF 30, 118 mL tube."
+ },
+ {
+  "file": "f45aaafc0ec0c38b.png",
+  "src": "/media/f45aaafc0ec0c38b.png",
+  "current": "שמפו אלוורה וחוחובה פוראוור ליונג פרודקטס",
+  "decision": "new",
+  "alt": "שמפו אלו-חוחובה של פוראוור, בשפופרת ירוקה",
+  "note": "Aloe-Jojoba Shampoo 296 mL tube (current alt has typo: ליונג)."
+ },
+ {
+  "file": "9cfd6c1ed4fcdf3e.png",
+  "src": "/media/9cfd6c1ed4fcdf3e.png",
+  "current": "משקה אלוורה פוראוור ישראל",
+  "decision": "new",
+  "alt": "בקבוק ג'ל אלוורה של פוראוור עם סמלי הפרסים Nourish Awards ו-Global Green Beauty Awards 2023",
+  "note": "Same Aloe Vera Gel 1L bottle with the two 2023 award badges."
+ },
+ {
+  "file": "43cb8a78e9f632ac.png",
+  "src": "/media/43cb8a78e9f632ac.png",
+  "current": "עשב דגנים פוראוור ליוניג",
+  "decision": "new",
+  "alt": "צנצנת פוראוור פילדס אוף גרינס, עשב דגנים, 80 טבליות",
+  "note": "Forever Fields of Greens bottle (barley grass, wheat grass, alfalfa), 80 tablets (current alt has typo: ליוניג)."
+ },
+ {
+  "file": "b5a389ec4a8b0aa6.png",
+  "src": "/media/b5a389ec4a8b0aa6.png",
+  "current": "קלין9 פוראוור ישראל,clean 9 forever israel",
+  "decision": "new",
+  "alt": "מארז Clean 9 (C9) של פוראוור עם בקבוק אלו בארי נקטר",
+  "note": "C9 Nutritional Cleansing Program box with Aloe Berry Nectar bottle."
+ },
+ {
+  "file": "fcb70440f6e7116e.png",
+  "src": "/media/fcb70440f6e7116e.png",
+  "current": "ויטמין סי פוראוור ליוינג",
+  "decision": "new",
+  "alt": "צנצנת פוראוור אבסורבנט-C, ויטמין C, 100 טבליות",
+  "note": "Forever Absorbent-C bottle, 100 tablets."
+ },
+ {
+  "file": "242e61c8d44a7d91.webp",
+  "src": "/media/242e61c8d44a7d91.webp",
+  "current": "משקה ג'ל אלוורה ואפרסק פוראור ליבינג - Forever Aloe Peaches",
+  "decision": "new",
+  "alt": "בקבוק אלו פיצ'ס של פוראוור, משקה אלוורה עם אפרסק",
+  "note": "Aloe Peaches 1L bottle (current alt has typos: פוראור ליבינג, and repeats English)."
+ },
+ {
+  "file": "2522fff8aab91755.png",
+  "src": "/media/2522fff8aab91755.png",
+  "current": "תמונה של סקראב לטיפוח העור של תפוראוור",
+  "decision": "new",
+  "alt": "אלו סקראב של פוראוור, בשפופרת",
+  "note": "Forever Aloe Scrub tube with jojoba microspheres (current alt has typo: תפוראוור and starts with תמונה של)."
+ },
+ {
+  "file": "19879c426041edc1.png",
+  "src": "/media/19879c426041edc1.png",
+  "current": "טיפות ויטמין e לפנים פוראוור ישראל",
+  "decision": "new",
+  "alt": "בקבוק טפטפת כחול של פוראוור, Replenishing Skin Oil, 30 מ\"ל",
+  "note": "Blue dropper bottle labelled \"replenishing skin oil\" 30 mL. NOTE: page is Alpha-E Factor; bottle label does not say Alpha-E. Please verify this is the right product photo for that page."
+ },
+ {
+  "file": "1fc8aab87b8c5c78.png",
+  "src": "/media/1fc8aab87b8c5c78.png",
+  "current": "אומגה 3 פוראוור ליוינג פרודקטס",
+  "decision": "new",
+  "alt": "צנצנת פוראוור ארקטיק סי, אומגה 3, 120 כמוסות",
+  "note": "Forever Arctic Sea bottle, super omega-3, 120 softgels."
+ },
+ {
+  "file": "dc383f7c1f37543d.png",
+  "src": "/media/dc383f7c1f37543d.png",
+  "current": "פוראוור B12",
+  "decision": "new",
+  "alt": "צנצנת פוראוור B12 פלוס עם חומצה פולית, 60 טבליות",
+  "note": "Forever B12 Plus bottle, 60 tablets."
+ },
+ {
+  "file": "699d80ea1e2944a1.jpg",
+  "src": "/media/699d80ea1e2944a1.jpg",
+  "current": "משחת שיניים פוראוור ברייט",
+  "decision": "new",
+  "alt": "שפופרת משחת השיניים פוראוור ברייט טות'ג'ל, בטעם נענע",
+  "note": "Forever Bright Toothgel 130 g tube with aloe and propolis, fluoride-free, natural mint."
+ },
+ {
+  "file": "135ad41e285c2b83.png",
+  "src": "/media/135ad41e285c2b83.png",
+  "current": "סידן פוראוור ליוינג",
+  "decision": "new",
+  "alt": "צנצנת פוראוור קלציום, 90 טבליות",
+  "note": "Forever Calcium bottle, 90 tablets."
+ },
+ {
+  "file": "88a37740ac14ffae.png",
+  "src": "/media/88a37740ac14ffae.png",
+  "current": "נוגד חימצון",
+  "decision": "new",
+  "alt": "ארבעה בקבוקי אלו בארי נקטר של פוראוור, עם סמל \"10% הנחה\"",
+  "note": "Four Aloe Berry Nectar bottles with yellow badge \"10% הנחה\" (current alt \"נוגד חימצון\" says nothing about the image)."
+ },
+ {
+  "file": "76f58c85d9e2dd2e.png",
+  "src": "/media/76f58c85d9e2dd2e.png",
+  "current": "פוראוור דילי",
+  "decision": "new",
+  "alt": "צנצנת פוראוור דיילי, ויטמינים ומינרלים, 60 טבליות",
+  "note": "Forever Daily bottle, 60 tablets."
+ },
+ {
+  "file": "885daddb692a1916.png",
+  "src": "/media/885daddb692a1916.png",
+  "current": "פקטור R3 פוראוור ליוינג",
+  "decision": "new",
+  "alt": "קרם R3 פקטור סקין דיפנס של פוראוור, בשפופרת",
+  "note": "R3 Factor Skin Defense Creme tube."
+ },
+ {
+  "file": "a14934000ff7288d.png",
+  "src": "/media/a14934000ff7288d.png",
+  "current": "פוראוור פייבר",
+  "decision": "new",
+  "alt": "אריזת פוראוור פייבר, 30 שקיקי סיבים מסיסים",
+  "note": "Forever Fiber box with one open packet."
+ },
+ {
+  "file": "c4264fcc9a161340.webp",
+  "src": "/media/c4264fcc9a161340.webp",
+  "current": "פוראור פרידום (Forever Freedom) בקבוק בודד - משקה אלוורה ייעודי לתמיכה ותחזוקת המפרקים",
+  "decision": "new",
+  "alt": "בקבוק פוראוור פרידום, משקה אלוורה בטעם תפוז עם גלוקוזאמין, כונדרויטין ו-MSM",
+  "note": "Forever Freedom 1L bottle; ingredients as printed on the label. Replaces mixed English/Hebrew alt with typo פוראור."
+ },
+ {
+  "file": "79c2786bb2851d92.png",
+  "src": "/media/79c2786bb2851d92.png",
+  "current": "פוראור פרידום (Forever Freedom) - טיפול טבעי בשחיקת סחוס ומפרקים",
+  "decision": "new",
+  "alt": "שלושה בקבוקי פוראוור פרידום, עם סמל \"10% הנחה\"",
+  "note": "Three Forever Freedom bottles with \"10% הנחה\" badge."
+ },
+ {
+  "file": "66fd36f8f170e560.png",
+  "src": "/media/66fd36f8f170e560.png",
+  "current": "שום וקורנית פוראוור ליוינג",
+  "decision": "new",
+  "alt": "צנצנת פוראוור שום וקורנית (Garlic-Thyme), 100 כמוסות רכות",
+  "note": "Forever Garlic-Thyme bottle, 100 softgels."
+ },
+ {
+  "file": "959455860b7769d7.png",
+  "src": "/media/959455860b7769d7.png",
+  "current": "סרום להגברת לחות טיפוח ממוקד פוראוור ליוינג",
+  "decision": "new",
+  "alt": "סרום לחות של פוראוור, שפופרת עם פקק כחול",
+  "note": "Hydrating serum 50 mL tube."
+ },
+ {
+  "file": "6586ae6d8cf2a400.png",
+  "src": "/media/6586ae6d8cf2a400.png",
+  "current": "פוראוור איי-ויז'ן",
+  "decision": "new",
+  "alt": "צנצנת פוראוור איי-ויז'ן, 60 כמוסות רכות",
+  "note": "Forever iVision bottle with Lutemax, vitamin A and zinc, 60 softgels."
+ },
+ {
+  "file": "3fc25a7472365713.png",
+  "src": "/media/3fc25a7472365713.png",
+  "current": "פוראוור קידס",
+  "decision": "new",
+  "alt": "צנצנת פוראוור קידס, ויטמינים ללעיסה לילדים ולמבוגרים",
+  "note": "Forever Kids bottle, chewable multivitamins, 120 tablets."
+ },
+ {
+  "file": "98898d8ff83398fd.png",
+  "src": "/media/98898d8ff83398fd.png",
+  "current": "פוראוור לין",
+  "decision": "new",
+  "alt": "צנצנת פוראוור לין, 120 כמוסות",
+  "note": "Forever Lean bottle, 120 capsules, two capsules in front."
+ },
+ {
+  "file": "1d26f39f2afd6d09.png",
+  "src": "/media/1d26f39f2afd6d09.png",
+  "current": "אלוורה משקה פוראוור",
+  "decision": "new",
+  "alt": "ארבעה בקבוקי ג'ל אלוורה של פוראוור, עם סמלי פרסים וסמל \"10% הנחה\"",
+  "note": "Four Aloe Vera Gel bottles, Nourish and Global Green Beauty badges, \"10% הנחה\" badge."
+ },
+ {
+  "file": "c1a06523ff99943b.png",
+  "src": "/media/c1a06523ff99943b.png",
+  "current": "טיפול טבעי בדלקות פוראוור מוב",
+  "decision": "new",
+  "alt": "צנצנת פוראוור מוב עם כורכום ו-NEM, 90 כמוסות רכות",
+  "note": "Forever Move bottle, 90 softgels."
+ },
+ {
+  "file": "130895dabe6529a9.png",
+  "src": "/media/130895dabe6529a9.png",
+  "current": "מזון מלכות פוראוור ליוינג פרודקטס",
+  "decision": "new",
+  "alt": "צנצנת פוראוור רויאל ג'לי, מזון מלכות, 60 טבליות",
+  "note": "Forever Royal Jelly bottle, 60 tablets."
+ },
+ {
+  "file": "31cef401a1858b31.png",
+  "src": "/media/31cef401a1858b31.png",
+  "current": "פוראוור גרסיניה פלוס",
+  "decision": "new",
+  "alt": "צנצנת פוראוור גרסיניה פלוס, 70 כמוסות רכות",
+  "note": "Forever Garcinia Plus bottle, 70 softgels."
+ },
+ {
+  "file": "e358cdd0c1ef78d7.png",
+  "src": "/media/e358cdd0c1ef78d7.png",
+  "current": "תמונה של קרם אפטרשייב",
+  "decision": "new",
+  "alt": "בקבוק ג'נטלמנס פראייד של פוראוור, אפטרשייב ללא אלכוהול",
+  "note": "Gentleman's Pride aftershave and skin conditioner bottle (current alt: תמונה של קרם אפטרשייב)."
+ },
+ {
+  "file": "dda9509fe9f8a41f.png",
+  "src": "/media/dda9509fe9f8a41f.png",
+  "current": "סרום למיצוק סדרת אינפיניט פוראוור ליוינג",
+  "decision": "new",
+  "alt": "סרום למיצוק מסדרת אינפיניט של פוראוור, בקבוק משאבה כסוף",
+  "note": "Infinite by Forever firming serum 30 mL (site spells the series אינפינט; brand is Infinite)."
+ },
+ {
+  "file": "2fdaa2bb2132659d.png",
+  "src": "/media/2fdaa2bb2132659d.png",
+  "current": "קרם נויק עם לחות פסדרת אינפינט וראוור ליונג",
+  "decision": "new",
+  "alt": "תחליב ניקוי מלחלח מסדרת אינפיניט של פוראוור, שפופרת סגולה",
+  "note": "Infinite hydrating cleanser tube (current alt has typos)."
+ },
+ {
+  "file": "92a9fa37d8e0dfd8.webp",
+  "src": "/media/92a9fa37d8e0dfd8.webp",
+  "current": "קרם לחות משקם מסדרת אינפינט",
+  "decision": "new",
+  "alt": "קרם לחות משקם מסדרת אינפיניט של פוראוור, צנצנת סגולה",
+  "note": "Infinite restoring creme jar."
+ },
+ {
+  "file": "2a4d70d3bc852b87.png",
+  "src": "/media/2a4d70d3bc852b87.png",
+  "current": "קלין 9 אלוורה פוראוור ישראל, clean 9 forever israel",
+  "decision": "new",
+  "alt": "מארז Clean 9 (C9) של פוראוור עם בקבוק ג'ל אלוורה וסמלי פרסים",
+  "note": "C9 box with Aloe Vera Gel bottle and the two 2023 award badges."
+ },
+ {
+  "file": "f200f47986e81c60.jpg",
+  "src": "/media/f200f47986e81c60.jpg",
+  "current": "אבקה למסכה",
+  "decision": "new",
+  "alt": "אבקת מסכה מהדקת של פוראוור, צנצנת",
+  "note": "Tightening mask powder jar, 29 g."
+ },
+ {
+  "file": "956637e4de258139.png",
+  "src": "/media/956637e4de258139.png",
+  "current": "ג'ל אלוורה פוראוור ליוינג פרודקטס",
+  "decision": "new",
+  "alt": "אלו ורה ג'לי של פוראוור, ג'ל שקוף מרגיע בשפופרת",
+  "note": "Aloe Vera Gelly tube, soothing clear gel."
+ },
+ {
+  "file": "79a0fddafd0a8a76.png",
+  "src": "/media/79a0fddafd0a8a76.png",
+  "current": "פוראוור בי פולן",
+  "decision": "new",
+  "alt": "צנצנת פוראוור בי פולן, 100 טבליות",
+  "note": "Forever Bee Pollen bottle."
+ },
+ {
+  "file": "463dba96e75c11df.png",
+  "src": "/media/463dba96e75c11df.png",
+  "current": "קלין 9 פוראוור ישראל, clean 9 forever Israel",
+  "decision": "new",
+  "alt": "מארז Clean 9 (C9) של פוראוור עם בקבוק אלו פיצ'ס",
+  "note": "C9 box with Aloe Peaches bottle."
+ },
+ {
+  "file": "855521a28e73485c.png",
+  "src": "/media/855521a28e73485c.png",
+  "current": "פילינג מרגיע לפנים טיפוח ממוקד פוראוור ליוינג פרודקטס",
+  "decision": "new",
+  "alt": "מקלף מרגיע לפנים של פוראוור, שפופרת עם פקק כחול",
+  "note": "Smoothing exfoliator 60 mL tube."
+ },
+ {
+  "file": "a9d19d6bf7a8e212.jpeg",
+  "src": "/media/a9d19d6bf7a8e212.jpeg",
+  "current": "פוראוור ישראל, forever israel",
+  "decision": "new",
+  "alt": "קרם לחות עמוק של פוראוור, צנצנת עם מכסה כחול",
+  "note": "Deep moisturizing cream jar, 71 g."
+ },
+ {
+  "file": "05e46f0427c791ca.png",
+  "src": "/media/05e46f0427c791ca.png",
+  "current": "משקה אלוורה פוראוור",
+  "decision": "new",
+  "alt": "ארבעה בקבוקי אלו פיצ'ס של פוראוור, עם סמל \"10% הנחה\"",
+  "note": "Four Aloe Peaches bottles with \"10% הנחה\" badge."
+ },
+ {
+  "file": "d6768ed01418ad8c.jpg",
+  "src": "/media/d6768ed01418ad8c.jpg",
+  "current": "forever bright tooth gel",
+  "decision": "new",
+  "alt": "שפופרת פוראוור ברייט טות'ג'ל על כיור אמבטיה, לצד מברשות שיניים מבמבוק",
+  "note": "Bathroom sink scene: toothgel tube, glass with a bamboo toothbrush, floss holder."
+ },
+ {
+  "file": "ff0b9e629d059709.jpg",
+  "src": "/media/ff0b9e629d059709.jpg",
+  "current": "תמונת מוצרי Forever",
+  "decision": "new",
+  "alt": "מגוון מוצרי פוראוור על שולחן בגינה: מארזי C9, ארגי+, בקבוק ג'ל אלוורה, תוספי תזונה וקרמים",
+  "note": "Wide shot of many Forever products on a white table outdoors."
+ },
+ {
+  "file": "ba2692e666bf9a59.jpeg",
+  "src": "/media/ba2692e666bf9a59.jpeg",
+  "current": "מקו ממליץ להכניס ״אלו פירסט״ ל״תיק חדר הלידה״",
+  "decision": "new",
+  "alt": "אישה בהריון יושבת על ספה ומניחה יד על הבטן",
+  "note": "Side view of a pregnant woman on a beige sofa, hand on belly; article title is in the heading, not in the image."
+ },
+ {
+  "file": "0edbbaadde2cc2c9.png",
+  "src": "/media/0edbbaadde2cc2c9.png",
+  "current": "תמונה של אישה בהיריון עם צרבת",
+  "decision": "new",
+  "alt": "אישה בהריון על ספה אדומה אוחזת בצווארה, כמי שסובלת מצרבת",
+  "note": "Pregnant woman on a red sofa holding her throat; cup and blister pack on the sofa. Heartburn framing comes from the article."
+ },
+ {
+  "file": "de831449abcba9bf.jpg",
+  "src": "/media/de831449abcba9bf.jpg",
+  "current": "סליידר אווירה אישה מחזיקה את בטן ההריונית",
+  "decision": "decorative",
+  "alt": "",
+  "note": "Slider mood image: pregnant belly in a striped shirt on a bed, with dark overlay; atmospheric."
+ },
+ {
+  "file": "1bcf184f9a7021c8.png",
+  "src": "/media/1bcf184f9a7021c8.png",
+  "current": "תמונה של ג׳ל אלוורה לשתייה",
+  "decision": "new",
+  "alt": "גרפיקה \"10 סיבות לשתיית ג'ל אלוורה\" עם בקבוק ג'ל אלוורה של פוראוור",
+  "note": "Graphic with the Hebrew text \"10 סיבות לשתיית ג'ל אלוורה\", aloe plants and a Forever Aloe Vera Gel bottle. Text in image is conveyed."
+ },
+ {
+  "file": "0bfdd0f0b73ba6d1.jpg",
+  "src": "/media/0bfdd0f0b73ba6d1.jpg",
+  "current": "סליידר משקאות האלוורה",
+  "decision": "decorative",
+  "alt": "",
+  "note": "Slider banner: five Forever drink bottles on a fridge shelf with strawberries and vegetables; atmospheric header, product names are not readable as page content."
+ },
+ {
+  "file": "aloe-960.jpg",
+  "src": "/media/editorial/aloe-960.jpg",
+  "current": "אלוורה",
+  "decision": "new",
+  "alt": "כוס משקה אלוורה ירוק עם פרוסת ליים, לצד עלי אלוורה פרוסים",
+  "note": "Glass of green aloe drink with a lime slice, mint, sliced aloe leaves and a wooden spoon of gel on a pale wood table."
+ },
+ {
+  "file": "087ce3bd9117025b.jpg",
+  "src": "/media/087ce3bd9117025b.jpg",
+  "current": "סליידר אווריה - פנים חיוך",
+  "decision": "decorative",
+  "alt": "",
+  "note": "Slider mood image: close-up of a smiling blonde woman, dark overlay; atmospheric."
+ },
+ {
+  "file": "b89eec8729a7634d.jpg",
+  "src": "/media/b89eec8729a7634d.jpg",
+  "current": "תוסף תזונה שום וקורנית",
+  "decision": "new",
+  "alt": "אישה מניחה צנצנת פוראוור שום וקורנית על קרש חיתוך, ליד שום וענף טימין",
+  "note": "Kitchen scene: woman placing a Garlic-Thyme bottle on a board next to garlic and thyme."
+ },
+ {
+  "file": "contact-imgRectangle.png",
+  "src": "/design/contact-imgRectangle.png",
+  "current": "אסנת שמש שור",
+  "decision": "decorative",
+  "alt": "",
+  "note": "Osnat portrait on contact page with a figcaption carrying the same name directly under it."
+ },
+ {
+  "file": "about-imgImage2.png",
+  "src": "/design/about-imgImage2.png",
+  "current": "אסנת שמש שור",
+  "decision": "new",
+  "alt": "אסנת שמש שור יושבת במרפסת עם מחשב נייד על הברכיים",
+  "note": "Osnat smiling on a yellow chair with an HP laptop, aloe gel bottle on the rail."
+ },
+ {
+  "file": "aloe-hero-1024.webp",
+  "src": "/media/home/aloe-hero-1024.webp",
+  "current": "פרוסות אלוורה טרייה על משטח אבן",
+  "decision": "keep",
+  "alt": "פרוסות אלוורה טרייה על משטח אבן",
+  "note": "Fresh aloe slices with water drops on a marble board; current alt is accurate."
+ },
+ {
+  "file": "osnat-720.webp",
+  "src": "/media/home/osnat-720.webp",
+  "current": "אסנת שמש שור יושבת בגינה",
+  "decision": "new",
+  "alt": "אסנת שמש שור מחייכת במרפסת, ליד בקבוקי משקה אלוורה",
+  "note": "Osnat on a wooden balcony with flowers and sunflowers; \"בגינה\" is not accurate, it is a balcony."
+ },
+ {
+  "file": "event-720.webp",
+  "src": "/media/home/event-720.webp",
+  "current": "אסנת לצד תצוגת מוצרי פוראוור באירוע",
+  "decision": "keep",
+  "alt": "אסנת לצד תצוגת מוצרי פוראוור באירוע",
+  "note": "Osnat behind a \"Forever Aloe Bar\" stand with drink bottles and an inflatable bottle; current alt is accurate enough."
+ },
+ {
+  "file": "a28dc7901157f22e.jpg",
+  "src": "/media/a28dc7901157f22e.jpg",
+  "current": "פוראוור ישראל, forever living products",
+  "decision": "new",
+  "alt": "אסנת צוחקת ומרססת אלו פירסט על יד של אדם לצידה",
+  "note": "Osnat on a terrace table with a yellow carry box, spraying Aloe First onto a hand."
+ },
+ {
+  "file": "808851872b265d7f.jpg",
+  "src": "/media/808851872b265d7f.jpg",
+  "current": "פוראוור ישראל' forever living products",
+  "decision": "new",
+  "alt": "אסנת מחזיקה בקבוק ג'ל אלוורה של פוראוור",
+  "note": "Osnat, out of focus, holds a Forever Aloe Vera Gel bottle toward the camera."
+ },
+ {
+  "file": "ffa0a0316f2ed1dd.png",
+  "src": "/media/ffa0a0316f2ed1dd.png",
+  "current": "פוראוור ישראל | forever israel",
+  "decision": "new",
+  "alt": "אסנת מחזיקה דגם גדול של בקבוק ג'ל אלוורה באירוע של פוראוור",
+  "note": "Osnat with a lanyard hugging a cardboard cut-out of an Aloe Vera Gel bottle at an event (current alt has a pipe and English)."
+ },
+ {
+  "file": "9b4fa917d9994996.png",
+  "src": "/media/9b4fa917d9994996.png",
+  "current": "אלו פירסט, Aloe First",
+  "decision": "new",
+  "alt": "אלו פירסט של פוראוור, תרסיס מרגיע לעור",
+  "note": "Aloe First spray, category tile."
+ },
+ {
+  "file": "4923eab69c8417ec.png",
+  "src": "/media/4923eab69c8417ec.png",
+  "current": "פוראוור בי פולן",
+  "decision": "new",
+  "alt": "צנצנת פוראוור בי פולן, 100 טבליות",
+  "note": "Forever Bee Pollen bottle, category tile."
+ },
+ {
+  "file": "399c4eee7b6daa03.webp",
+  "src": "/media/399c4eee7b6daa03.webp",
+  "current": "קרם לחות משקם מסדרת אינפינט",
+  "decision": "new",
+  "alt": "קרם לחות משקם מסדרת אינפיניט של פוראוור, צנצנת סגולה",
+  "note": "Infinite restoring creme jar, category tile."
+ },
+ {
+  "file": "ba1d692bb0e4c6de.png",
+  "src": "/media/ba1d692bb0e4c6de.png",
+  "current": "מוצרי פוראוור למארזי מתנות",
+  "decision": "new",
+  "alt": "סמלי אישורים ותקנים, בהם אורגני, טבעוני, ללא גלוטן וכשר",
+  "note": "Strip of ten black-and-white certification logos (USDA Organic, EU organic, vegan, gluten-free, kosher and others). Current alt \"מוצרי פוראוור למארזי מתנות\" does not describe it; check that it is the right image for the gift-boxes page."
+ },
+ {
+  "file": "a179b6cfe1842acb.png",
+  "src": "/media/a179b6cfe1842acb.png",
+  "current": "טיפול טבעי בדלקות פוראוור מוב",
+  "decision": "new",
+  "alt": "צנצנת פוראוור מוב עם כורכום ו-NEM, 90 כמוסות רכות",
+  "note": "Forever Move bottle, category tile."
+ },
+ {
+  "file": "0e87599f8caef853.png",
+  "src": "/media/0e87599f8caef853.png",
+  "current": "תמונה של אלו ליפס במראה חדש",
+  "decision": "new",
+  "alt": "שפתון אלו ליפס של פוראוור עם חוחובה",
+  "note": "Forever Aloe Lips stick, category tile."
+ },
+ {
+  "file": "3dad654593a8e917.png",
+  "src": "/media/3dad654593a8e917.png",
+  "current": "משקה אלוורה מנגו פוראוור",
+  "decision": "new",
+  "alt": "בקבוק אלו מנגו של פוראוור, משקה אלוורה עם מנגו",
+  "note": "Aloe Mango bottle, category tile."
+ },
+ {
+  "file": "225034baf075b474.png",
+  "src": "/media/225034baf075b474.png",
+  "current": "אלו קולינג ג'ל",
+  "decision": "new",
+  "alt": "אלו קולינג לושן של פוראוור, קרם עיסוי מרענן בשפופרת",
+  "note": "Aloe Cooling Lotion tube, category tile."
+ },
+ {
+  "file": "3561c28f463b2053.png",
+  "src": "/media/3561c28f463b2053.png",
+  "current": "קלין 9 אלוורה פוראוור ישראל, clean 9 forever israel",
+  "decision": "new",
+  "alt": "מארז Clean 9 (C9) של פוראוור עם בקבוק ג'ל אלוורה",
+  "note": "C9 box with Aloe Vera Gel bottle and award badges, category tile."
+ },
+ {
+  "file": "bfa2a505d1d24db0.png",
+  "src": "/media/bfa2a505d1d24db0.png",
+  "current": "Global Green Beauty Award 2021",
+  "decision": "new",
+  "alt": "סמל פרס Global Green Beauty Awards 2021",
+  "note": "Award logo, green paint splash with the text Global Green Beauty Awards 2021."
+ },
+ {
+  "file": "18bf21395ded48c9.png",
+  "src": "/media/18bf21395ded48c9.png",
+  "current": "מדליית זהב",
+  "decision": "new",
+  "alt": "סמל פרס The Green Parent Natural Beauty Awards, זהב 2021",
+  "note": "Round black-and-gold award badge: The Green Parent Natural Beauty Awards, Gold, 2021 (current alt \"מדליית זהב\" omits the award name)."
+ },
+ {
+  "file": "e0c0f29a5c3bffc2.jpg",
+  "src": "/media/e0c0f29a5c3bffc2.jpg",
+  "current": "תמונה של ד״ר יעל צורגיל גונן",
+  "decision": "new",
+  "alt": "ד״ר יעל צורגיל גונן",
+  "note": "Portrait of a smiling dark-haired woman in a navy cardigan; name from the current alt and the recommendation page."
+ },
+ {
+  "file": "aloe-960.jpg",
+  "src": "/media/editorial/aloe-960.jpg",
+  "current": "כוס משקה אלוורה ופרוסות עלה טריות על שולחן עץ בהיר",
+  "decision": "keep",
+  "alt": "כוס משקה אלוורה ופרוסות עלה טריות על שולחן עץ בהיר",
+  "note": "Accurate description of the same photo (glass of aloe drink, fresh leaf slices, light wooden table)."
+ },
+ {
+  "file": "0b424632d54ace54.png",
+  "src": "/media/0b424632d54ace54.png",
+  "current": "forever living products logo",
+  "decision": "new",
+  "alt": "הלוגו של פוראוור ליוינג פרודקטס",
+  "note": "Black eagle logo with the word FOREVER."
+ },
+ {
+  "file": "92a4f069c6c5c4ad.jpg",
+  "src": "/media/92a4f069c6c5c4ad.jpg",
+  "current": "פוראוור ישראל",
+  "decision": "new",
+  "alt": "אסנת שמש שור יושבת במרפסת עם מחשב נייד",
+  "note": "Standalone body image on the business-opportunity page: Osnat with an HP laptop on a yellow chair (same photo as about-imgImage2)."
+ },
+ {
+  "file": "ca5551ee300236ea.jpg",
+  "src": "/media/ca5551ee300236ea.jpg",
+  "current": "פוראוור ישראל, forever living products",
+  "decision": "unsure",
+  "alt": "חברת צוות של אסנת",
+  "note": "Team photo of a smiling woman in a patterned head wrap; no name anywhere (alt and figcaption both say \"פוראוור ישראל, forever living products\"). Needs the name from Osnat; suggested alt is generic. Image is inside a link to /join#team."
+ },
+ {
+  "file": "abb358e4bd3858ba.jpeg",
+  "src": "/media/abb358e4bd3858ba.jpeg",
+  "current": "פוראוור ישראל, forever living products",
+  "decision": "unsure",
+  "alt": "חברת צוות של אסנת",
+  "note": "Team photo of a woman with long dark curly hair; no name anywhere (alt and figcaption are the generic company string). Needs the name from Osnat; suggested alt is generic."
+ },
+ {
+  "file": "c3d325e03ffe15a2.jpg",
+  "src": "/media/c3d325e03ffe15a2.jpg",
+  "current": "תמונה של הגר מרקוס",
+  "decision": "decorative",
+  "alt": "",
+  "note": "Team photo (woman with glasses) inside a link with a figcaption that already says הגר מרקוס; alt=\"\" avoids repeating the name."
+ },
+ {
+  "file": "ace436b6309fab97.jpg",
+  "src": "/media/ace436b6309fab97.jpg",
+  "current": "תמונה של עופרה שליט",
+  "decision": "decorative",
+  "alt": "",
+  "note": "Team photo (woman with curly blonde hair) with figcaption עופרה שליט right below."
+ },
+ {
+  "file": "892dda8e47f7a07c.jpg",
+  "src": "/media/892dda8e47f7a07c.jpg",
+  "current": "תמונה של ניצן שמואלי",
+  "decision": "decorative",
+  "alt": "",
+  "note": "Team photo (older man) with figcaption ניצן שמואלי right below."
+ },
+ {
+  "file": "9f26651bd3e25ddc.jpg",
+  "src": "/media/9f26651bd3e25ddc.jpg",
+  "current": "תמונה של ד״ר יעל צורגיל גונן",
+  "decision": "decorative",
+  "alt": "",
+  "note": "Team photo of ד״ר יעל צורגיל גונן with her name in the figcaption right below."
+ },
+ {
+  "file": "dafed4d6507c3927.jpg",
+  "src": "/media/dafed4d6507c3927.jpg",
+  "current": "שני לניאדו",
+  "decision": "decorative",
+  "alt": "",
+  "note": "Team photo (woman holding a dandelion) with figcaption שני לניאדו right below."
+ },
+ {
+  "file": "6cb572c8cbb5945e.jpg",
+  "src": "/media/6cb572c8cbb5945e.jpg",
+  "current": "תמונה של שרית רוזיליו",
+  "decision": "decorative",
+  "alt": "",
+  "note": "Team photo (woman with dark hair) with figcaption שרית רוזיליו right below."
+ },
+ {
+  "file": "2c4b798bb27966b6.jpg",
+  "src": "/media/2c4b798bb27966b6.jpg",
+  "current": "נטע ארזי",
+  "decision": "decorative",
+  "alt": "",
+  "note": "Team photo (woman with a laptop) with figcaption נטע ארזי right below."
+ }
+]
