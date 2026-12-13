@@ -1,0 +1,305 @@
+---
+/** Concept guide template (11.12.2026) for every guide except burns-and-sunburns, which has its own page.
+ * All text is the approved guide text from topics.json. WARN lists, by hand, the guides whose section about when to see
+ * a doctor or call for help opens the page as the charcoal warning band; the band carries that whole section, so no
+ * warning sign is ever cut. Left out on purpose (11.12.2026, fact check): sections that mix product advice with when to
+ * see a doctor (sensitive-skin-cleansing, chapped-lips-and-cold-sores) and pre-workout-endurance (training advice).
+ * Burns has its own page. */
+import ConceptLayout from '../../../../layouts/ConceptLayout.astro';
+import FAQ from '../../../../components/FAQ.astro';
+import ProductCard from '../../../../components/concept/ProductCard.astro';
+import OsnatNote from '../../../../components/concept/OsnatNote.astro';
+import { blocks, cx, guidesOf, topicList } from '../../../../lib/concept';
+
+export function getStaticPaths() {
+  return topicList.flatMap((t) => (t.guides as any[])
+    .filter((g) => !(t.slug === 'natural-relief-for-skin-conditions' && g.slug === 'burns-and-sunburns'))
+    .map((g) => ({ params: { topic: t.slug, guide: g.slug }, props: { t, g } })));
+}
+type Pair = [string, string];
+const { t, g } = Astro.props as { t: any; g: any };
+const all = guidesOf(t);
+const at = all.findIndex((x) => x.slug === g.slug);
+const prev = all[at - 1], next = all[at + 1];
+const [h1a, ...rest] = g.title.split(':');
+const h1b = rest.join(':').trim();
+const sections = (g.sections as Pair[]).map(([h, body], i) => ({ h, b: blocks(body), id: `g${i + 1}` }));
+const WARN: Record<string, number> = {
+  'stitches-and-tears': 3, 'stretch-marks-and-scars': 3, 'nursing-and-nipple-care': 3, 'hormonal-hair-loss': 3,
+  'bloating-and-gas': 3, 'sluggish-metabolism': 3, 'acid-reflux-and-heartburn': 3, 'gut-flora-imbalance': 3,
+  'constipation-relief': 3, 'atopic-dermatitis-and-eczema': 4, 'hormonal-acne': 4, 'hyperpigmentation-and-dark-spots': 3,
+  'dry-cracked-skin': 3, 'frequent-colds-and-infections': 2, 'chronic-fatigue': 2, 'childrens-immunity': 2,
+  'cardiovascular-health': 3, 'senior-bone-health': 3, 'cartilage-and-joint-pain': 3, 'muscle-soreness': 3,
+  'bad-breath': 3, 'aluminum-free-odor-protection': 3,
+};
+const alertAt = WARN[g.slug] ?? -1;
+const alert = alertAt >= 0 ? sections[alertAt] : undefined;
+// business guides cite only Forever's own pages, so their source line says so
+const medical = (g.sources as { url: string }[]).some((x) => !/forever|flpil/i.test(x.url));
+const products = [...(g.products?.primary ?? []), ...(g.products?.secondary ?? [])] as string[];
+const toc = [...sections.map((s) => [s.h, s.id]), ['איך משלבים את זה בשגרה', 'gp'], ...(g.ingredients?.length ? [['מה יש בכל מוצר', 'gi']] : []), ['שאלות נפוצות', 'faq']];
+const note = g.protocol?.intro?.split('. ').slice(-1)[0] ?? 'אפשר לשאול את אסנת על המוצר בוואטסאפ.';
+---
+<ConceptLayout title={`קונספט: ${g.metaTitle}`} description={g.answer} path={`/${t.slug}/${g.slug}/`} world={t.slug}>
+
+  <section class="g-open" aria-labelledby="g-h">
+    <div class="go-copy">
+      <nav class="crumbs" aria-label="פירורי לחם"><a href="/concept/">דף הבית</a><span aria-hidden="true">›</span><a href={cx(`/${t.slug}/`)}>{t.title}</a><span aria-hidden="true">›</span><span aria-current="page">{h1a}</span></nav>
+      <h1 id="g-h">{h1a}{h1b && <span class="beat">{h1b}</span>}</h1>
+      <p class="answer">{g.answer}</p>
+      <p class="go-meta">{medical ? 'מידע רפואי: מהמקורות בתחתית העמוד · תיאורי המוצרים: מ-Forever' : 'המידע על ההצטרפות והתגמולים: מהמקורות בתחתית העמוד (Forever ישראל)'}</p>
+    </div>
+    <aside class="short" aria-label="בקצרה">
+      <p class="short-k">בקצרה</p>
+      <ol>{g.bluf.map((b: string, i: number) => <li style={`--i:${i}`}><b>{i + 1}</b><p>{b}</p></li>)}</ol>
+    </aside>
+  </section>
+
+  {alert && (
+    <section class="er" id="alert-top" aria-labelledby="er-h">
+      <div class="cx-wrap er-in er-full">
+        <div>
+          <p class="er-k">חשוב לדעת</p>
+          <h2 id="er-h">{alert.h}</h2>
+          <button type="button" class="er-ask" data-open-contact data-subject={g.title}>לשאול את אסנת</button>
+        </div>
+        <div class="er-body">
+          {alert.b.map((x) => (
+            <>
+              {x.lead && <p>{x.lead}</p>}
+              {x.items.length > 0 && <ul>{x.items.map((it) => <li>{it}</li>)}</ul>}
+            </>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <div class="read cx-wrap">
+    <aside class="toc" aria-label="תוכן המדריך">
+      <p class="toc-h">במדריך הזה</p>
+      <div class="toc-bar" aria-hidden="true"><span data-progress></span></div>
+      <ol>{toc.map(([h, id]) => <li><a href={`#${id}`} data-toc={id}>{h}</a></li>)}</ol>
+      <OsnatNote subject={g.title} text={note} />
+    </aside>
+
+    <article class="prose" data-read>
+      {sections.map((s, i) => (
+        <section id={s.id} aria-labelledby={`${s.id}-h`}>
+          <h2 id={`${s.id}-h`}>{s.h}</h2>
+          {(i === alertAt ? [] : s.b).map((x) => (
+            <>
+              {x.lead && <p>{x.lead}</p>}
+              {x.items.length > 0 && <ul class="pts">{x.items.map((it) => <li>{it}</li>)}</ul>}
+            </>
+          ))}
+          {i === alertAt && <a class="cx-link" href="#alert-top">לתיבת "חשוב לדעת" בראש העמוד ↑</a>}
+        </section>
+      ))}
+
+      <section id="gp" aria-labelledby="gp-h">
+        <h2 id="gp-h">איך משלבים את זה בשגרה</h2>
+        {g.protocol?.intro && <p>{g.protocol.intro.split('. ').slice(0, -1).join('. ')}{g.protocol.intro.split('. ').length > 1 ? '.' : ''}</p>}
+        {g.protocol?.steps?.length > 0 && (
+          <ol class="proto">{g.protocol.steps.map(([h, x]: Pair, i: number) => <li><b>{i + 1}</b><div><h3>{h}</h3><p>{x}</p></div></li>)}</ol>
+        )}
+        {products.length > 0 && <div class="shelf">{products.map((p) => <ProductCard path={p} />)}</div>}
+        {g.review && (
+          <figure class="review">
+            <blockquote><p>{g.review.text}</p></blockquote>
+            <figcaption><strong>{g.review.name}</strong>{g.review.context && ` (${g.review.context})`} · <a href={g.review.source}>להמלצה המלאה</a></figcaption>
+          </figure>
+        )}
+      </section>
+
+      {g.ingredients?.length > 0 && (
+        <section id="gi" aria-labelledby="gi-h">
+          <h2 id="gi-h">מה יש בכל מוצר</h2>
+          <dl class="ingr">{g.ingredients.map(([h, x]: Pair) => <div><dt>{h}</dt><dd>{x}</dd></div>)}</dl>
+        </section>
+      )}
+
+      <section id="faq" aria-label="שאלות נפוצות">
+        <FAQ items={g.questions} heading={`שאלות נפוצות: ${h1a}`} />
+      </section>
+
+      <section class="sources" aria-labelledby="src-h">
+        <h2 id="src-h">מקורות</h2>
+        <ul>{g.sources.map((s: { name: string; url: string }) => <li><a class="ext" href={s.url} target="_blank" rel="noopener noreferrer">{s.name} </a></li>)}</ul>
+      </section>
+    </article>
+  </div>
+
+  <nav class="pn" aria-label={`עוד בנושא ${t.title}`}>
+    {prev ? <a class="pn-prev" href={cx(prev.href)}><small>המדריך הקודם</small>{prev.title.split(':')[0]}</a> : <span></span>}
+    <a class="pn-hub" href={cx(`/${t.slug}/`)}><small>חזרה לנושא</small>{t.title}</a>
+    {next ? <a class="pn-next" href={cx(next.href)}><small>המדריך הבא</small>{next.title.split(':')[0]}</a> : <span></span>}
+  </nav>
+</ConceptLayout>
+
+<script>
+  // burn depth tabs
+  const depth = document.querySelector<HTMLElement>('.depth');
+  const dt = [...document.querySelectorAll<HTMLButtonElement>('.d-tabs [role=tab]')];
+  const pick = (i: number) => { dt.forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; }); document.querySelectorAll<HTMLElement>('.d-text').forEach((p, j) => { p.hidden = i !== j; }); if (depth) depth.dataset.depth = String(i + 1); };
+  dt.forEach((b, i) => {
+    b.addEventListener('click', () => pick(i));
+    b.addEventListener('keydown', (e) => { const d = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0; if (!d) return; e.preventDefault(); const n = (i + d + dt.length) % dt.length; pick(n); dt[n].focus(); });
+  });
+  // the strong-sun hours, live in Israel
+  const sw = document.querySelector<HTMLElement>('[data-sunwin]');
+  const line = document.querySelector('[data-sw-live]');
+  if (sw && line) {
+    const now = new Date();
+    const hm = new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+    const h = Number(hm.split(':')[0]);
+    const inside = h >= 10 && h < 14;
+    sw.classList.toggle('inside', inside);
+    line.textContent = inside ? `עכשיו בישראל ${hm}, בתוך השעות האלה.` : `עכשיו בישראל ${hm}, מחוץ לשעות האלה.`;
+  }
+  // reading progress and the current section
+  const art = document.querySelector<HTMLElement>('[data-read]');
+  const bar = document.querySelector<HTMLElement>('[data-progress]');
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')].map((a) => [a.dataset.toc!, a]));
+  const onScroll = () => { if (!art || !bar) return; const r = art.getBoundingClientRect(); bar.style.transform = `scaleX(${Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)))})`; };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { links.forEach((a) => a.removeAttribute('aria-current')); links.get(e.target.id)?.setAttribute('aria-current', 'true'); } }), { rootMargin: '-30% 0px -60% 0px' });
+  links.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+</script>
+
+<style>
+  .pts { list-style: none; margin: 14px 0 22px; padding: 0; display: grid; gap: 8px; }
+  .pts li { position: relative; padding: 14px 18px 14px 18px; padding-inline-start: 46px; border-radius: 14px; background: #fff; box-shadow: 0 8px 20px -16px rgb(65 64 66 / 0.5); font-size: 18px; line-height: 1.55; color: var(--text); }
+  .pts li::before { content: ''; position: absolute; inset-inline-start: 18px; top: 22px; width: 12px; height: 12px; border-radius: 50%; background: var(--deep, var(--leaf)); }
+  .er-full { grid-template-columns: 0.8fr 1.2fr; align-items: start; }
+  .er-full .er-ask { margin-top: 22px; }
+  .er-body { display: grid; gap: 10px; }
+  .er-body p { color: rgb(255 255 255 / 0.92) !important; font-size: 18px; }
+  @media (max-width: 1023px) { .er-full { grid-template-columns: 1fr; } }
+  .er-ask { justify-self: start; min-height: 54px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--leaf); color: #fff; font-family: var(--display); font-weight: 500; font-size: 18px; cursor: pointer; }
+  .er-ask:hover { background: #fff; color: var(--ink); }
+
+  .g-open { --px: min(calc(100vw / 1440), calc(100svh / 900)); display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 70px; align-items: center; min-height: calc(100svh - 120px); padding: 50px 80px 40px 70px; background: radial-gradient(ellipse at 15% 20%, #fff3d0 0%, transparent 55%), linear-gradient(160deg, var(--paper), var(--soft) 160%); }
+  .go-copy { display: grid; gap: 24px; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 10px; font-size: 16px; color: var(--soft-text); }
+  .crumbs a { color: var(--ink); }
+  h1 { font-size: 84px; line-height: 0.98; letter-spacing: -0.03em; }
+  h1 .beat { color: var(--ink); font-size: 44px; margin-top: 14px; line-height: 1.1; }
+  .answer { font-family: var(--display); font-size: 26px !important; line-height: 1.45 !important; color: var(--ink) !important; max-width: 640px; padding-inline-start: 22px; border-inline-start: 6px solid var(--sun); }
+  .go-meta { display: flex; align-items: center; gap: 12px; font-size: 16px; color: var(--soft-text); }
+  .go-meta img { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--sun); }
+  .short { padding: 30px 32px; background: #fff; border-radius: 28px; box-shadow: var(--shadow-lift); rotate: -1.2deg; }
+  .short-k { font-family: var(--display); font-size: 30px; color: var(--ink) !important; margin-bottom: 14px; }
+  .short ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .short li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+  .short b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--soft); color: var(--ink); font-family: var(--display); font-weight: 500; font-size: 18px; }
+  .short li p { font-size: 17px; line-height: 1.6; }
+
+  .er { padding-block: 60px; background: #414042; box-shadow: inset 0 10px 0 #fdc516; color: #fff; }
+  .er-in { display: grid; grid-template-columns: 1fr 1fr auto; gap: 50px; align-items: center; padding-inline-end: 20px; }
+  .er h2 { color: #fff !important; font-size: 40px; }
+  .er p { color: rgb(255 255 255 / 0.92) !important; font-size: 18px; margin-top: 10px; }
+  .er .er-k { display: inline-block; padding: 4px 14px; border-radius: 999px; background: #fdc516; color: #414042 !important; font-family: var(--display); font-size: 15px !important; margin: 0 0 12px !important; }
+  .er ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .er li { padding: 10px 16px; border-radius: 12px; background: rgb(255 255 255 / 0.14); font-size: 18px; font-family: var(--display); }
+  .er-call.tel-text { display: none; }
+  @media (pointer: fine) and (min-width: 768px) { .er-call.tel-text { display: grid; } }
+  .er-call { display: grid; place-items: center; width: 160px; height: 160px; padding: 16px; border-radius: 50%; background: #fdc516; color: #414042; font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.15; text-decoration: none; text-align: center; box-shadow: 0 0 0 12px rgb(255 255 255 / 0.2); }
+
+  .read { display: grid; grid-template-columns: 300px 1fr; gap: 70px; align-items: start; padding-block: 90px 100px; }
+  .toc { position: sticky; top: 30px; display: grid; gap: 14px; }
+  .toc-h { font-family: var(--display); font-size: 18px; color: var(--ink) !important; }
+  .toc-bar { height: 4px; border-radius: 4px; background: var(--soft); overflow: hidden; }
+  .toc-bar span { display: block; height: 100%; background: var(--deep); transform-origin: right; transform: scaleX(0); }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .toc a { display: block; padding: 8px 12px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: 16px; line-height: 1.35; }
+  .toc a:hover { background: var(--soft); color: var(--ink); }
+  .toc a[aria-current] { background: var(--soft); color: var(--ink); font-weight: 600; box-shadow: inset -4px 0 0 var(--deep); }
+  .prose { display: grid; gap: 90px; min-width: 0; }
+  .prose section { display: grid; gap: 20px; }
+  .prose h2 { font-size: 44px; }
+  .prose p { font-size: 20px; max-width: 760px; }
+
+  .depth { display: grid; gap: 18px; padding: 28px; background: #fff; border-radius: 24px; box-shadow: var(--shadow-lift); }
+  .d-tabs { display: flex; gap: 8px; }
+  .d-tabs button { white-space: nowrap; min-height: 46px; padding: 0 22px; border: 2px solid var(--line); border-radius: 999px; background: #fff; font-family: var(--display); font-size: 17px; color: var(--ink); cursor: pointer; }
+  .d-tabs button[aria-selected='true'] { background: #e7ad34; border-color: #e7ad34; color: var(--ink); }
+  .d-skin { position: relative; display: grid; grid-template-rows: 54px 80px 110px; border-radius: 16px; overflow: hidden; }
+  .d-skin span { display: flex; align-items: center; padding-inline: 20px; font-family: var(--display); font-size: 16px; color: rgb(0 0 0 / 0.6); position: relative; z-index: 1; }
+  .l1 { background: #fbf3e1; } .l2 { background: #f5deae; } .l3 { background: #edc267; }
+  .d-burn { position: absolute; inset-inline: 30% 30%; top: 0; height: 54px; background: radial-gradient(ellipse at 50% 0%, rgb(231 173 52 / 0.9), rgb(231 173 52 / 0.35) 70%, transparent); border-radius: 0 0 50% 50%; transition: height 0.5s var(--ease); }
+  .depth[data-depth='2'] .d-burn { height: 134px; }
+  .depth[data-depth='3'] .d-burn { height: 244px; background: radial-gradient(ellipse at 50% 0%, rgb(65 64 66 / 0.85), rgb(231 173 52 / 0.5) 70%, transparent); }
+  .d-text { font-family: var(--display); font-size: 22px !important; color: var(--ink) !important; min-height: 2.8em; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .steps li { padding: 24px; border-radius: 22px; background: #f1f7e5; display: grid; gap: 10px; align-content: start; }
+  .steps b { font-family: var(--display); font-weight: 400; font-size: 46px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #88bd23; }
+  .steps p { font-size: 18px !important; }
+  .warn { padding: 20px 24px 20px 24px; border-radius: 18px; background: #fff6dc; border-inline-start: 6px solid #e7ad34; font-size: 18px !important; }
+  .example { padding: 24px 28px; border-radius: 6px; background: #fffefa repeating-linear-gradient(180deg, transparent 0 37px, #f9eacc 37px 38px); box-shadow: var(--shadow-lift); rotate: -0.8deg; }
+  .example p { font-family: var(--display); font-size: 21px !important; line-height: 38px !important; color: var(--ink) !important; }
+
+  .clock { padding: 40px 30px 30px; background: #fff9e8; border-radius: 22px; }
+  .c-line { position: relative; height: 6px; margin-inline: 30px; border-radius: 6px; background: linear-gradient(270deg, #fedc73, #e7ad34 22%, #e7ad34 66%, #f5deae); }
+  .c-line span { position: absolute; inset-inline-start: var(--at); top: -10px; translate: 50% 0; display: grid; justify-items: center; gap: 14px; }
+  .c-line span::before { content: ''; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 5px #e7ad34; }
+  .c-line b { font-family: var(--display); font-weight: 500; font-size: 17px; white-space: nowrap; }
+  .clock { padding-bottom: 60px; }
+  .sunwin { display: grid; gap: 8px; padding: 26px 28px; border-radius: 22px; background: var(--g-noon); }
+  .sunwin.inside { box-shadow: 0 0 0 4px var(--orange); }
+  .sw-k { font-family: var(--display); font-size: 40px !important; color: var(--ink) !important; line-height: 1 !important; font-variant-numeric: tabular-nums; }
+  .sw-live { font-family: var(--display); font-size: 17px !important; color: var(--ink) !important; }
+
+  .proto { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: s; }
+  .proto li { display: grid; grid-template-columns: 54px 1fr; gap: 18px; padding: 22px 24px; background: #fff; border-radius: 20px; border-inline-start: 6px solid var(--deep); box-shadow: 0 10px 24px -18px rgb(0 0 0 / 0.4); }
+  .proto b { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--soft); color: var(--ink); font-family: var(--display); font-weight: 500; font-size: 24px; }
+  .proto h3 { font-size: 24px; margin-bottom: 6px; }
+  .proto p { font-size: 18px !important; }
+  .shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .review { margin: 0; padding: 30px 34px; background: var(--deep); border-radius: 24px; color: var(--on-deep); }
+  .review p { font-family: var(--display); font-size: 26px !important; line-height: 1.4 !important; color: var(--on-deep) !important; }
+  .review p::before, .review p::after { content: '״'; color: var(--sun); }
+  .review figcaption { margin-top: 12px; color: var(--on-deep); }
+  .review a { color: var(--on-deep); }
+  .ingr { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ingr div { padding: 24px; border-radius: 20px; background: var(--soft); }
+  .ingr dt { font-family: var(--display); font-weight: 500; font-size: 21px; margin-bottom: 8px; }
+  .ingr dd { margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); }
+  .sources h2 { font-size: 24px; }
+  .sources ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 8px; font-size: 16px; }
+  .sources a { color: var(--ink); }
+
+  .pn { display: grid; grid-template-columns: 1fr 1fr 1fr; background: var(--cream); }
+  .pn a { display: grid; gap: 6px; padding: 44px 40px; color: var(--ink); text-decoration: none; font-family: var(--display); font-size: 24px; line-height: 1.2; transition: background 0.25s; }
+  .pn small { font-family: 'Assistant', sans-serif; font-size: 15px; color: var(--soft-text); }
+  .pn-hub { background: var(--soft); text-align: center; }
+  .pn-next { text-align: end; }
+  .pn a:hover { background: var(--deep); color: var(--on-deep); }
+  .pn a:hover small { color: rgb(255 255 255 / 0.85); }
+
+  @media (max-width: 1023px) {
+    .g-open { --px: calc(100vw / 820); grid-template-columns: 1fr; min-height: 0; padding: 40px; gap: 40px; }
+    .er-in { grid-template-columns: 1fr; gap: 24px; }
+    .read { grid-template-columns: 1fr; padding-block: 60px; }
+    .toc { position: static; }
+    .toc ol { display: none; }
+    .shelf, .ingr { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 767px) {
+    .g-open { --px: min(calc(100vw / 390), 1.2px); padding: 24px 20px 40px; }
+    h1 { font-size: 50px; } h1 .beat { font-size: 28px; }
+    .answer { font-size: 21px !important; }
+    .short { rotate: 0deg; padding: 24px 20px; }
+    .er h2 { font-size: 30px; }
+    .er-call { width: 110px; height: 110px; font-size: 21px; }
+    .prose { gap: 64px; }
+    .prose h2 { font-size: 32px; }
+    .prose p { font-size: 18px; }
+    .steps, .shelf, .ingr { grid-template-columns: 1fr; }
+    .c-line b { font-size: 13px; }
+    .c-line span:nth-child(even) b { translate: 0 30px; }
+    .pn { grid-template-columns: 1fr; }
+    .pn a { padding: 26px 20px; text-align: start; }
+  }
+</style>

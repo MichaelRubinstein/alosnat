@@ -1,0 +1,148 @@
+/* Design concept 11.12.2026: light, sunlit, one world tint per topic. Loaded only by ConceptLayout.
+   Colours: only Osnat's five logo colours (yellow #fdc516, gold #e7ad34, green #88bd23, charcoal #414042, grey #575757)
+   and their tints with white. Text is always charcoal or grey (or white on charcoal): yellow, gold and green fail contrast as text. */
+@font-face { font-family: 'Rubik'; font-style: normal; font-weight: 300 900; font-display: swap; src: url(/fonts/concept/rubik-hebrew-wght-normal.woff2) format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'Rubik'; font-style: normal; font-weight: 300 900; font-display: swap; src: url(/fonts/concept/rubik-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --spine: 0px;
+  --paper: #fffdf7;
+  --cream: #fff9e8;
+  --ink: #414042;
+  --text: #575757;
+  --soft-text: #575757;
+  --sun: #fdc516;
+  --sun-hi: #fedc73;
+  --leaf: #88bd23;
+  --leaf-dark: #414042;
+  --leaf-ink: #414042;
+  --orange: #e7ad34;
+  --line: #f8e6c2;
+  --g-dawn: linear-gradient(170deg, #fbf0da 0%, #f7e2b8 46%, #f1ce85 100%);
+  --g-noon: linear-gradient(175deg, #fff8e3 0%, #fee8a2 60%, #fed65c 100%);
+  --g-dusk: linear-gradient(175deg, #f4daa4 0%, #eec671 45%, #e7ad34 100%);
+  --g-night: linear-gradient(175deg, #414042 0%, #4c4b4d 55%, #575757 100%);
+  --g-gel: linear-gradient(135deg, #f3f8e9 0%, #e1eec8 55%, #c9e19c 100%);
+  --g-leaf: linear-gradient(180deg, #93c33a 0%, #88bd23 100%);
+  --shadow-lift: 0 30px 60px -28px rgb(65 64 66 / 0.35), 0 8px 18px -10px rgb(65 64 66 / 0.25);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --display: 'Rubik', 'Assistant', sans-serif;
+  --cx-header: 68px;
+}
+@media (min-width: 1024px) { :root { --spine: 112px; } }
+/* Text on a green fill. Version A (/concept/): charcoal, 4.6:1, passes WCAG AA. Version B (/concept-white/, body.wog):
+   white, 2.25:1, below AA; built 11.12.2026 so Michael can compare the two. --on-deep follows the element's topic colour. */
+:root { --on-leaf: var(--ink); --on-deep: var(--ink); }
+[style*='--deep:'] { --on-deep: var(--ink); }
+body.wog { --on-leaf: #fff; }
+body.wog[style*='--deep:#88bd23'], body.wog [style*='--deep:#88bd23'] { --on-deep: #fff; }
+@view-transition { navigation: auto; }
+::view-transition-group(spine) { animation: none; }
+
+html:has(body.cx) { background: var(--paper); scroll-padding-top: 24px; }
+body.cx { background: var(--paper); color: var(--ink); font-family: 'Assistant', Arial, sans-serif; font-size: 19px; }
+body.cx main { display: block; padding-inline-start: var(--spine); }
+body.cx :is(h1, h2, h3, h4):not(.cx-legacy *) { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; color: var(--ink); line-height: 1.08; }
+body.cx p { color: var(--text); line-height: 1.7; }
+body.cx :focus-visible { outline: 3px solid var(--leaf-dark); outline-offset: 3px; }
+.cx-wrap { width: min(1120px, calc(100% - 120px)); margin-inline: auto; }
+@media (max-width: 1023px) { .cx-wrap { width: calc(100% - 64px); } }
+@media (max-width: 767px) { .cx-wrap { width: calc(100% - 40px); } body.cx { font-size: 18px; } }
+
+/* two-beat headlines: the second beat changes colour and size, never weight */
+.beat { display: block; color: var(--ink); text-decoration: underline; text-decoration-color: var(--leaf); text-decoration-thickness: 0.3em; text-underline-offset: -0.14em; text-decoration-skip-ink: none; }
+.beat.sun { text-decoration-color: var(--sun); }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 500; font-size: 16px; letter-spacing: 0.02em; color: var(--leaf-dark); }
+.kicker::before { content: ''; width: 34px; height: 3px; border-radius: 3px; background: var(--sun); }
+
+/* buttons */
+.cx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border: 0; border-radius: 999px; font-family: var(--display); font-weight: 500; font-size: 18px; text-decoration: none; cursor: pointer; transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s; }
+.cx-btn.sun { background: var(--sun); color: var(--ink); box-shadow: 0 10px 22px -10px rgb(231 173 52 / 0.7); }
+.cx-btn.sun:hover { background: var(--sun-hi); transform: translateY(-2px); color: var(--ink); }
+.cx-btn.leaf { background: var(--leaf); color: var(--on-leaf); box-shadow: 0 10px 22px -10px rgb(65 64 66 / 0.7); }
+.cx-btn.leaf:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
+.cx-btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px currentColor; }
+.cx-btn.line:hover { background: #fff; color: var(--leaf-dark); }
+.cx-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 500; color: var(--leaf-dark); text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.cx-link:hover { color: var(--ink); text-decoration-color: var(--leaf); }
+.ext::after { content: '↗'; font-size: 0.85em; }
+
+/* sections: one idea per screen, a lot of air */
+.cx-section { padding-block: 120px; }
+@media (max-width: 767px) { .cx-section { padding-block: 72px; } }
+.cx-h2 { font-size: 64px; }
+@media (max-width: 1023px) { .cx-h2 { font-size: 48px; } }
+@media (max-width: 767px) { .cx-h2 { font-size: 38px; } }
+
+/* depth kit */
+.taped { position: relative; }
+.taped::before { content: ''; position: absolute; z-index: 2; inset-block-start: -14px; inset-inline-start: 50%; width: 110px; height: 30px; translate: 50% 0; rotate: -4deg; background: rgb(254 220 115 / 0.85); box-shadow: 0 2px 4px rgb(0 0 0 / 0.08); }
+.framed { border: 10px solid #fff; box-shadow: var(--shadow-lift); }
+
+/* the contact drawer opens from the spine side in the concept */
+body.cx .contact-drawer { inset: 0 auto 0 0; background: #414042; }
+@media (min-width: 1024px) { body.cx .contact-drawer { inset: 0 var(--spine) 0 auto; } }
+body.cx .contact-drawer[open] { animation: cx-drawer-in 280ms var(--ease); }
+@keyframes cx-drawer-in { from { transform: translate3d(40px, 0, 0); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* footer */
+.cx-footer { padding-inline-start: var(--spine); background: var(--g-gel); color: var(--ink); }
+.cx-footer-in { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 60px; padding-block: 80px 40px; }
+.cx-footer img { width: 300px; height: auto; }
+body.cx .cx-footer :is(p, a, li) { color: var(--ink); }
+.cx-footer h2 { color: var(--leaf-ink) !important; font-size: 20px; margin-block-end: 14px; }
+.cx-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.cx-footer a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--leaf); }
+.cx-footer small { display: block; padding-block: 18px 30px; border-top: 1px solid rgb(0 0 0 / 0.12); color: var(--text); font-size: 15px; }
+@media (max-width: 767px) { .cx-footer-in { grid-template-columns: 1fr; gap: 32px; padding-block: 56px 24px; } .cx-footer img { width: 240px; } .cx-footer small { padding-block-end: calc(var(--floating-contact-bar-height, 0px) + 20px); } }
+
+@media (prefers-reduced-motion: reduce) { body.cx *, body.cx *::before, body.cx *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+html.a11y-still body.cx * { animation: none !important; transition: none !important; }
+
+/* the site FAQ panel, recoloured green for the concept (same component and behaviour everywhere) */
+body.cx .faq-panel { --faq-bg: #f1f7e5; --faq-ink: #414042; --faq-soft: #575757; box-shadow: inset 0 6px 0 var(--leaf); }
+body.cx .faq-panel .faq-eyebrow { color: var(--ink); text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 4px; text-underline-offset: 6px; }
+body.cx .faq-panel .faq-item { border-color: rgb(65 64 66 / 0.15) !important; }
+body.cx .faq-panel .faq-item[open] :is(.faq-question, .faq-number) { color: var(--leaf-dark); }
+body.cx .faq-panel h2 { color: var(--faq-ink); font-family: var(--display); font-weight: 500; }
+body.cx .faq-panel .faq-item p { color: var(--faq-soft); }
+body.cx .faq-panel .faq-foot p { color: var(--faq-ink); }
+body.cx blockquote { padding: 0; margin: 0; background: none; border: 0; border-radius: 0; }
+
+/* Desktop with a mouse: the quick actions live in the spine foot (as on Mal-Law), so the left rail is not shown. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) { body.cx .side-rail { display: none; } }
+
+/* Version B (/concept-white/): buttons are her green with white text (Michael, 11.12.2026). Hover turns them charcoal.
+   The hero's question strip turns charcoal so its green button stands out. Kept as they are: the yellow 101 emergency
+   button (a warning signal), the 5% and business door cards, and the yellow/gold topic colours elsewhere. */
+body.wog :is(.cx-btn.sun, .cx-menu, .faq-ask, .sp-cta, .leaf-ask, .rail-primary, .d-tabs button[aria-selected='true']) { background: var(--leaf) !important; border-color: var(--leaf) !important; color: #fff !important; box-shadow: 0 10px 22px -12px rgb(65 64 66 / 0.55); }
+body.wog :is(.cx-btn.sun, .cx-menu, .faq-ask, .sp-cta, .leaf-ask, .rail-primary):hover { background: var(--ink) !important; color: #fff !important; filter: none; }
+body.wog :is(.cx-btn.sun, .cx-menu, .faq-ask, .sp-cta, .leaf-ask, .rail-primary) :is(span, svg) { color: #fff; }
+body.wog .sp-cta img { border-color: #fff; }
+body.wog .strip-form { background: var(--ink) !important; box-shadow: inset 0 5px 0 var(--leaf); }
+body.wog .strip-form .sf-h, body.wog .strip-form .sf-h span { color: #fff !important; }
+
+/* Version B menu (Michael, 11.12.2026): tabs stay charcoal with white text; the active tab (hovered, open or the current
+   page) is green with white text. In the phone menu the current topic's row is green with white text. */
+@media (min-width: 1024px) {
+  body.wog .sp-li:is(:hover, :focus-within, .tapped) .sp-tab, body.wog .sp-tabs:not(:has(.sp-li:hover)) .sp-li.on .sp-tab { color: #fff !important; }
+  body.wog .sp-li:is(:hover, :focus-within, .tapped) .sp-tab::before, body.wog .sp-tabs:not(:has(.sp-li:hover)) .sp-li.on .sp-tab::before { background: var(--leaf) !important; inset-inline-end: -24px; }
+}
+@media (min-width: 1024px) {
+  body.wog .sp-tabs:has(.sp-li:hover) .sp-li.on:not(:hover) .sp-tab { color: #fff !important; }
+  body.wog .sp-tabs:has(.sp-li:hover) .sp-li.on:not(:hover) .sp-tab::before { background: linear-gradient(270deg, #575757, #4c4b4d) !important; inset-inline-end: -12px; }
+}
+body.wog .cx-index li.on { background: var(--leaf) !important; }
+body.wog .cx-index li.on :is(summary, summary small, .ci-sub a) { color: #fff !important; }
+body.wog .cx-index li.on summary i { border-color: #fff !important; }
+
+/* Pages still on their existing template inside the concept frame: the old olive "green" becomes her green
+   (white text on it) and charcoal for text; headings use the concept display font. */
+body.cx { --green: #88bd23; --green-dark: #414042; --forest: #414042; --sage: #fff5d5; --muted: #fbf3e1; }
+body.cx .cx-legacy .button.green, body.cx .cx-legacy .button.green:hover { color: #fff; }
+body.cx .cx-legacy .button.green:hover { background: var(--ink); }
+body.cx .cx-legacy :is(h1, h2, h3) { font-family: var(--display); font-weight: 400; }
+/* Version B on the older templates: every filled button is her green with white text, charcoal on hover. */
+body.wog .cx-legacy .button:is(.yellow, .green), body.wog .cx-legacy .product-buy { background: #88bd23; color: #fff; box-shadow: none; }
+body.wog .cx-legacy .button:is(.yellow, .green):hover, body.wog .cx-legacy .product-buy:hover { background: #414042; color: #fff; }
+body.cx .cx-legacy { --line: #e6dcc4; }

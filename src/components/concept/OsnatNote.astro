@@ -1,0 +1,23 @@
+---
+/** Osnat beside the text: her face, one line in her own name and a question button that opens the drawer with the subject filled. */
+interface Props { subject: string; text: string }
+const { subject, text } = Astro.props;
+---
+<aside class="on">
+  <img src="/media/home/osnat-balcony-900.webp" alt="" width="900" height="600" loading="lazy" />
+  <div>
+    <p class="on-name">אסנת שמש שור</p>
+    <p class="on-text">{text}</p>
+    <button type="button" data-open-contact data-subject={subject}>לשאול את אסנת</button>
+  </div>
+</aside>
+
+<style>
+  .on { display: grid; gap: 14px; padding: 14px 14px 22px; background: #fff; border-radius: 22px; box-shadow: var(--shadow-lift); }
+  .on img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; }
+  .on > div { padding-inline: 8px; }
+  .on-name { font-family: var(--display); font-weight: 500; font-size: 18px !important; color: var(--ink) !important; }
+  .on-text { font-size: 16px !important; line-height: 1.55 !important; margin-block: 4px 12px !important; }
+  .on button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--leaf); color: var(--on-leaf); font-family: var(--display); font-weight: 500; font-size: 16px; cursor: pointer; }
+  .on button:hover { background: var(--ink); color: #fff; }
+</style>

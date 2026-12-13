@@ -1,0 +1,217 @@
+---
+/**
+ * The first fold: a window on the real sky over Israel right now (sun position from the NOAA equations, computed in
+ * the browser), the moment of the Israeli day that the guides cover at this hour, Osnat, and a question form at the foot.
+ * Without JavaScript the page shows the 10:00 moment and a midday sky.
+ */
+import { cx, day, topicList } from '../../lib/concept';
+const start = day.findIndex((m) => m.from === 10);
+---
+<section class="day" data-phase="day" aria-labelledby="day-h">
+  <div class="day-grid">
+    <div class="day-copy">
+      <p class="live"><i aria-hidden="true"></i><span data-live>עכשיו בישראל</span></p>
+      <h1 id="day-h">האלוורה <span class="beat">של פוראוור</span></h1>
+      <p class="lead">טיפוח, משקאות ותוספי תזונה. עם מדריכים לבחירה במוצרים וליווי אישי של אסנת שמש שור.</p>
+
+      <div class="moment" aria-live="polite">
+        {day.map((m, i) => (
+          <article class="m-card" id={`moment-${i}`} role="tabpanel" aria-labelledby={`mt-${i}`} hidden={i !== start} style={`--deep:${topicList.find((t) => t.slug === m.topic)!.w.deep}`}>
+            <p class="m-time"><bdi dir="ltr">{m.range}</bdi><span>{m.title}</span></p>
+            <p class="m-line">{m.line}</p>
+            <a class="cx-link" href={cx(m.guide)}>{m.guideTitle.split(':')[0]} ←</a>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="window" aria-hidden="true">
+      <div class="sky"></div>
+      <svg class="arc" viewBox="0 0 560 420" preserveAspectRatio="none">
+        <path d="M30 400 A250 330 0 0 1 530 400" fill="none" stroke="rgb(255 255 255 / .75)" stroke-width="2" stroke-dasharray="3 9" />
+      </svg>
+      <div class="disc" data-sun></div>
+      <p class="times"><span data-rise>זריחה</span><span data-set>שקיעה</span></p>
+      <svg class="aloe" viewBox="0 0 560 160" preserveAspectRatio="none">
+        <path d="M0 160 L0 120 C60 110 90 60 120 10 C118 70 130 100 150 118 C170 70 210 40 250 30 C220 80 220 110 236 130 C270 90 300 70 350 64 C320 96 320 118 330 134 C370 100 420 80 470 50 C450 100 452 120 470 136 C500 120 530 110 560 104 L560 160 Z" fill="#88bd23" />
+        <path d="M0 160 L0 140 C80 134 140 120 200 100 C190 126 200 140 220 150 C280 120 340 110 400 96 C390 124 400 140 430 150 C480 140 520 134 560 132 L560 160 Z" fill="#bedb86" />
+      </svg>
+    </div>
+    <figure class="osnat taped">
+      <img src="/media/home/osnat-balcony-900.webp" srcset="/media/home/osnat-balcony-900.webp 900w, /media/home/osnat-balcony-1600.webp 1600w" sizes="(max-width: 1023px) 80vw, 30vw" alt="אסנת שמש שור במרפסת, עם מוצרי אלוורה של פוראוור" width="900" height="600" fetchpriority="high" />
+      <figcaption>אסנת שמש שור · משווקת עצמאית של Forever מאז 2005</figcaption>
+    </figure>
+  </div>
+
+  <div class="ribbon" role="tablist" aria-label="היום שלכם, שעה אחר שעה">
+    {day.map((m, i) => (
+      <button type="button" role="tab" id={`mt-${i}`} aria-controls={`moment-${i}`} aria-selected={i === start ? 'true' : 'false'} tabindex={i === start ? 0 : -1} data-from={m.from}>
+        <b>{m.time}</b><span>{m.title}</span>
+      </button>
+    ))}
+  </div>
+
+  <form class="strip-form" data-contact-form>
+    <p class="sf-h">שאלה לאסנת<span>הלחיצה פותחת וואטסאפ עם השאלה מוכנה</span></p>
+    <label><span class="sr-only">שם</span><input name="name" autocomplete="name" required placeholder="שם" /></label>
+    <label><span class="sr-only">טלפון</span><input name="phone" type="tel" autocomplete="tel" required placeholder="טלפון" dir="auto" /></label>
+    <label><span class="sr-only">נושא</span><select name="topic">{topicList.map((t) => <option>{t.title}</option>)}<option>משהו אחר</option></select></label>
+    <button class="cx-btn sun" type="submit">לפתוח בוואטסאפ</button>
+  </form>
+</section>
+
+<script>
+  import { altitude, localDay } from '../../lib/sun';
+  const TZ = 'Asia/Jerusalem', LAT = 32.08, LON = 34.78;
+  const root = document.querySelector<HTMLElement>('.day');
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.ribbon [role=tab]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.m-card')];
+  const sun = root?.querySelector<HTMLElement>('[data-sun]');
+  const hm = (d: Date) => new Intl.DateTimeFormat('he-IL', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
+  const hourIn = (d: Date) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', hour12: false }).format(d)) % 24;
+
+  /** where the sun stands for a moment `at` today: fraction of daylight passed and the sky phase */
+  function place(at: Date) {
+    const { rise, set } = localDay(at, LAT, LON, TZ);
+    const alt = altitude(at, LAT, LON);
+    const phase = alt < -6 ? 'night' : alt < 0 ? 'dusk' : alt < 12 ? (hourIn(at) < 12 ? 'dawn' : 'dusk') : 'noon';
+    let t = rise && set ? (at.getTime() - rise.getTime()) / (set.getTime() - rise.getTime()) : 0.5;
+    const night = t < 0 || t > 1;
+    if (night) t = 0.5; // the moon sits high in the middle of the night window
+    root!.dataset.phase = phase;
+    // the arc runs right (sunrise, the start of an RTL day) to left (sunset)
+    const a = Math.PI * Math.min(1, Math.max(0, t));
+    sun?.style.setProperty('--sx', `${50 + 44.6 * Math.cos(a)}%`);
+    sun?.style.setProperty('--sy', `${95 - 78 * Math.sin(a)}%`);
+    sun?.classList.toggle('moon', night);
+    return { rise, set, night };
+  }
+
+  function select(i: number, focus = false) {
+    tabs.forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; });
+    cards.forEach((c, j) => { c.hidden = i !== j; });
+    if (focus) tabs[i].focus();
+  }
+  const momentFor = (h: number) => { const hh = h < 5 ? h + 24 : h; return Math.max(0, tabs.findIndex((b, j) => hh >= Number(b.dataset.from) && hh < (Number(tabs[j + 1]?.dataset.from) || 29))); };
+
+  function live() {
+    const now = new Date();
+    const { rise, set } = place(now);
+    const line = root?.querySelector('[data-live]');
+    if (line) line.textContent = `עכשיו בישראל ${hm(now)}` + (set && now < set && rise && now > rise ? ` · השמש תשקע ב-${hm(set)}` : rise && now < rise ? ` · זריחה ב-${hm(rise)}` : '');
+    const r = root?.querySelector('[data-rise]'), s = root?.querySelector('[data-set]');
+    if (r && rise) r.textContent = `זריחה ${hm(rise)}`;
+    if (s && set) s.textContent = `שקיעה ${hm(set)}`;
+    return now;
+  }
+
+  if (root) {
+    const now = live();
+    const cur = momentFor(hourIn(now));
+    tabs[cur]?.classList.add('now');
+    select(cur);
+    // choosing another hour moves the sun to that hour today
+    tabs.forEach((b, i) => b.addEventListener('click', () => {
+      select(i);
+      const at = new Date(now); const from = Number(b.dataset.from) % 24;
+      at.setTime(at.getTime() + ((from - hourIn(now) + 24) % 24) * 3600000 - (at.getMinutes() * 60000) + 30 * 60000);
+      if (i === cur) live(); else place(at);
+    }));
+    tabs.forEach((b, i) => b.addEventListener('keydown', (e) => {
+      const dir = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0; // RTL: left is the next hour
+      if (e.key === 'Home') { e.preventDefault(); tabs[0].click(); tabs[0].focus(); }
+      if (e.key === 'End') { e.preventDefault(); tabs.at(-1)!.click(); tabs.at(-1)!.focus(); }
+      if (!dir) return;
+      e.preventDefault(); const n = (i + dir + tabs.length) % tabs.length; tabs[n].click(); tabs[n].focus();
+    }));
+    setInterval(() => { if (tabs[cur]?.getAttribute('aria-selected') === 'true') live(); }, 60000);
+  }
+</script>
+
+<style>
+  .day { --px: min(calc(100vw / 1440), calc(100svh / 900)); position: relative; display: grid; grid-template-rows: 1fr auto auto; height: calc(100svh - 48px); min-height: 0; overflow: hidden; background: var(--paper); transition: background 1s; }
+  .day[data-phase='dawn'] { background: linear-gradient(170deg, #fffcf3, #fcf5e7); }
+  .day[data-phase='noon'] { background: linear-gradient(170deg, #fffdf8, #fff6dc); }
+  .day[data-phase='dusk'] { background: linear-gradient(170deg, #fefaf3, #faefd6); }
+  .day[data-phase='night'] { background: linear-gradient(170deg, #f6f5f6, #e8e8e8); }
+  .day-grid { position: relative; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center; padding: 40px 80px 10px 60px; min-height: 0; }
+  .day-copy { display: grid; gap: 22px; align-content: center; position: relative; z-index: 2; }
+  .live { display: inline-flex; align-items: center; gap: 10px; justify-self: end; padding: 8px 16px; border-radius: 999px; background: #fff; box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.2); font-family: var(--display); font-weight: 500; font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .live i { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 0 rgb(231 173 52 / 0.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgb(231 173 52 / 0); } 100% { box-shadow: 0 0 0 0 rgb(231 173 52 / 0); } }
+  h1 { font-size: 118px; line-height: 0.92; letter-spacing: -0.035em; }
+  h1 .beat { font-size: 84px; margin-top: 10px; }
+  .lead { font-size: 22px; max-width: 520px; }
+  .moment { min-height: 170px; }
+  .m-card { display: grid; gap: 8px; max-width: 560px; padding: 20px 26px 22px; background: #fff; border-radius: 20px; border-inline-start: 8px solid var(--deep); box-shadow: var(--shadow-lift); animation: card-in 0.45s var(--ease); }
+  @keyframes card-in { from { opacity: 0; translate: 0 10px; } }
+  .m-time { display: flex; align-items: baseline; gap: 14px; font-family: var(--display); font-size: 34px; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1; }
+  .m-time span { font-size: 24px; color: var(--ink); }
+  .m-line { font-size: 19px; line-height: 1.5; }
+
+  .window { position: relative; justify-self: center; width: 520px; height: 640px; max-height: 100%; border-radius: 260px 260px 28px 28px; overflow: hidden; box-shadow: inset 0 0 0 10px #fff, var(--shadow-lift); }
+  .sky { position: absolute; inset: 0; background: var(--g-noon); transition: background 1s; }
+  .day[data-phase='dawn'] .sky { background: var(--g-dawn); }
+  .day[data-phase='dusk'] .sky { background: var(--g-dusk); }
+  .day[data-phase='night'] .sky { background: var(--g-night); }
+  .day[data-phase='night'] .sky::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(2px 2px at 20% 30%, #fff, transparent), radial-gradient(1.5px 1.5px at 60% 20%, #fff, transparent), radial-gradient(2px 2px at 75% 45%, #fff, transparent), radial-gradient(1.5px 1.5px at 35% 55%, #fff, transparent), radial-gradient(1.5px 1.5px at 85% 15%, #fff, transparent), radial-gradient(2px 2px at 45% 12%, #fff, transparent); }
+  .arc { position: absolute; inset: 0 0 18%; width: 100%; height: 82%; }
+  .disc { --sx: 50%; --sy: 17%; position: absolute; left: var(--sx); top: calc(var(--sy) * 0.82); width: 130px; height: 130px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 45% 40%, #fffaec 0%, var(--sun-hi) 40%, var(--sun) 100%); box-shadow: 0 0 0 22px rgb(253 197 22 / 0.28), 0 0 90px 30px rgb(255 200 60 / 0.55); transition: left 1.2s var(--ease), top 1.2s var(--ease), background 1s, box-shadow 1s; }
+  .disc.moon { background: radial-gradient(circle at 40% 40%, #ffffff, #f0f0f0 60%, #d9d9d9); box-shadow: 0 0 0 16px rgb(255 255 255 / 0.12), 0 0 70px 20px rgb(220 220 255 / 0.4); }
+  .times { position: absolute; inset-inline: 24px; top: 24px; display: flex; justify-content: space-between; margin: 0; font-family: var(--display); font-size: 15px; color: rgb(0 0 0 / 0.55); font-variant-numeric: tabular-nums; }
+  .day[data-phase='night'] .times { color: rgb(255 255 255 / 0.75); }
+  .aloe { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 150px; }
+  .osnat { position: absolute; z-index: 3; inset-inline-end: 40px; bottom: 10px; width: 400px; margin: 0; padding: 8px 8px 12px; background: #fff; rotate: -4deg; box-shadow: var(--shadow-lift); }
+  .osnat img { width: 100%; height: auto; }
+  .osnat figcaption { padding: 10px 6px 0; font-family: var(--display); font-size: 15px; line-height: 1.3; color: var(--ink); }
+
+  .ribbon { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding: 8px 80px 14px 60px; }
+  .ribbon::before { content: ''; position: absolute; inset-inline: 80px 60px; top: 25px; height: 2px; background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px); }
+  .ribbon button { position: relative; display: grid; justify-items: start; gap: 2px; padding: 26px 10px 8px; border: 0; border-radius: 12px; background: transparent; color: var(--ink); font: inherit; text-align: start; cursor: pointer; }
+  .ribbon button::before { content: ''; position: absolute; top: 10px; inset-inline-start: 10px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 3px var(--line); }
+  .ribbon b { font-family: var(--display); font-weight: 500; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .ribbon span { font-size: 16px; color: var(--soft-text); line-height: 1.25; }
+  .ribbon button:hover { background: rgb(255 255 255 / 0.7); }
+  .ribbon button[aria-selected='true'] { background: #fff; box-shadow: 0 8px 18px -10px rgb(0 0 0 / 0.3); }
+  .ribbon button[aria-selected='true']::before { background: var(--sun); box-shadow: 0 0 0 5px rgb(253 197 22 / 0.3); }
+  .ribbon button.now b::after { content: ' · עכשיו'; color: var(--ink); }
+
+  .strip-form { display: grid; grid-template-columns: auto 1fr 1fr 1.3fr auto; gap: 12px; align-items: center; padding: 16px 80px 16px 60px; background: var(--g-leaf); }
+  .sf-h { display: grid; font-family: var(--display); font-weight: 500; font-size: 22px; color: var(--on-leaf) !important; line-height: 1.15; padding-inline-end: 14px; }
+  .sf-h span { font-family: 'Assistant', sans-serif; font-size: 14px; color: var(--on-leaf); }
+  .strip-form input, .strip-form select { width: 100%; height: 52px; padding: 0 16px; border: 0; border-radius: 12px; background: rgb(255 255 255 / 0.95); color: var(--ink); font: inherit; font-size: 18px; }
+  .strip-form .cx-btn { height: 52px; }
+
+  @media (max-width: 1023px) {
+    .day { --px: calc(100vw / 820); height: auto; min-height: calc(100svh - var(--cx-header)); }
+    .day-grid { grid-template-columns: 1fr; padding: 34px 40px 10px; }
+    .window { order: -1; width: 100%; height: 360px; border-radius: 180px 180px 24px 24px; }
+    .osnat { inset-inline-end: 40px; top: 210px; bottom: auto; width: 230px; }
+    .ribbon { display: flex; overflow-x: auto; padding-inline: 40px; scroll-snap-type: x mandatory; }
+    .ribbon::before { display: none; }
+    .ribbon button { flex: 0 0 150px; scroll-snap-align: start; }
+    .strip-form { grid-template-columns: 1fr 1fr; padding: 24px 40px; }
+    .sf-h, .strip-form .cx-btn { grid-column: 1 / -1; }
+    h1 { font-size: 96px; } h1 .beat { font-size: 68px; }
+  }
+  @media (max-width: 767px) {
+    .day { --px: min(calc(100vw / 390), 1.2px); }
+    .day-grid { padding: 20px 20px 6px; gap: 22px; }
+    .window { height: 250px; border-radius: 125px 125px 20px 20px; }
+    .disc { width: 80px; height: 80px; }
+    .times { bottom: 80px; font-size: 13px; }
+    .aloe { height: 90px; }
+    .osnat { inset-inline-end: 14px; top: 104px; width: 134px; padding: 5px 5px 8px; rotate: -5deg; }
+    .osnat::before { width: 70px; height: 20px; top: -10px; }
+    .osnat figcaption { font-size: 12px; }
+    h1 { font-size: 58px; } h1 .beat { font-size: 42px; margin-top: 4px; }
+    .lead { font-size: 18px; }
+    .live { justify-self: start; font-size: 13px; border-radius: 14px; align-items: flex-start; line-height: 1.4; }
+    .live i { margin-top: 5px; flex: none; }
+    .m-card { padding: 16px 18px; }
+    .m-time { font-size: 26px; } .m-time span { font-size: 20px; }
+    .ribbon { padding-inline: 20px; }
+    .ribbon button { flex-basis: 128px; }
+    .strip-form { grid-template-columns: 1fr; padding: 22px 20px; }
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+/** A product as the concept shows it: photo on a sun disc, neutral name, the product page and the exact product in the official store. */
+import { product } from '../../lib/concept';
+interface Props { path: string; note?: string; step?: string }
+const { path, note, step } = Astro.props;
+const p = product(path);
+---
+{p && (
+  <article class="pc">
+    {step && <p class="pc-step">{step}</p>}
+    <a class="pc-img" href={p.href} tabindex="-1" aria-hidden="true"><img src={p.image} alt="" width="320" height="320" loading="lazy" /></a>
+    <h3><a href={p.href}>{p.name}</a></h3>
+    {note && <p class="pc-note">{note}</p>}
+    <a class="pc-buy ext" href={p.store} target="_blank" rel="noopener noreferrer" aria-label={`${p.exact ? 'לקנות' : 'לחנות הרשמית'}: ${p.name} (נפתח בחנות הרשמית)`}>{p.exact ? 'לקנות בחנות הרשמית ' : 'לחנות הרשמית '}</a>
+  </article>
+)}
+
+<style>
+  .pc { position: relative; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 10px; padding: 22px 22px 24px; background: #fff; border-radius: 22px; box-shadow: var(--shadow-lift); transition: translate 0.25s var(--ease); }
+  .pc:hover { translate: 0 -6px; }
+  .pc-step { font-family: var(--display); font-size: 15px; color: var(--ink); }
+  .pc-img { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff 0%, var(--soft, #fff5d5) 70%); }
+  .pc-img img { width: 78%; height: 78%; object-fit: contain; filter: drop-shadow(0 16px 14px rgb(0 0 0 / 0.18)); }
+  .pc h3 { font-size: 21px !important; line-height: 1.25 !important; }
+  .pc h3 a { color: var(--ink); text-decoration: none; }
+  .pc h3 a:hover { color: var(--ink); }
+  .pc-note { font-size: 16px !important; line-height: 1.5 !important; }
+  .pc-buy { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink); font-family: var(--display); font-weight: 500; font-size: 16px; text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .pc-buy:hover { color: var(--ink); }
+</style>

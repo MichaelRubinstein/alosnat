@@ -1,0 +1,228 @@
+---
+/**
+ * The spine (ported from Mal-Law, 11.12.2026): the site's only navigation, on the right.
+ * Desktop: a fixed charcoal spine (as Mal-Law's dark spine) with a white logo block, nine divider tabs (one per world
+ * plus products and Osnat) and, at the foot, the quick actions that the side rail holds elsewhere (so the left rail is
+ * hidden on desktop). Tabs are white text on charcoal; each carries its world colour on its edge, turns that colour on
+ * hover and white when it is the current page. A world's tab opens a leaf with its hub and five guides.
+ * Under 1024px: a top bar and a full-screen index (the side rail stays as the bottom bar there).
+ */
+import { cx, guidesOf, topicList } from '../../lib/concept';
+import { paths, shop, signup, whatsapp } from '../../lib/content';
+interface Props { path: string }
+const here = Astro.props.path;
+const cur = topicList.find((t) => here.startsWith(`/${t.slug}/`))?.slug;
+const extra = [
+  { key: 'products', label: 'מוצרים', href: paths.products, links: [
+    { text: 'כל המוצרים', href: paths.products },
+    { text: 'הצטרפות למועדון הלקוחות', href: signup },
+    { text: 'החנות הרשמית של Forever ישראל', href: shop, ext: true },
+  ] },
+  { key: 'osnat', label: 'אסנת', href: paths.about, links: [
+    { text: 'אודות אסנת', href: paths.about },
+    { text: 'המלצות', href: paths.testimonials },
+    { text: 'מדריכים ומאמרים', href: paths.blog },
+    { text: 'צרו קשר', href: paths.contact },
+  ] },
+];
+const short = (t = '') => (t.match(/^[^.]+\./)?.[0] ?? t);
+---
+<nav class="spine" aria-label="ניווט ראשי">
+  <a class="sp-logo" href="/concept/" aria-current={here === '/' ? 'page' : undefined}>
+    <img src="/design/category-imgImage4.png" alt="אסנת שמש שור, אלוורה הכל אפשרי בצמח אחד. לדף הבית" width="333" height="90" />
+  </a>
+  <ul class="sp-tabs">
+    {topicList.map((t) => (
+      <li class:list={['sp-li', { on: cur === t.slug }]} style={`--soft:${t.w.soft};--deep:${t.w.deep}`}>
+        <a class="sp-tab" href={cx(`/${t.slug}/`)} aria-current={here === `/${t.slug}/` ? 'page' : undefined}><span>{t.w.label}</span></a>
+        <div class="leaf"><div class="leaf-in">
+          <p class="leaf-k">{t.w.label}</p>
+          <a class="leaf-h" href={cx(`/${t.slug}/`)}>{t.title}<i aria-hidden="true">←</i></a>
+          <ol class="leaf-g">
+            {guidesOf(t).map((g, i) => (
+              <li><a href={cx(g.href)}><b>{String(i + 1).padStart(2, '0')}</b><span>{g.title.split(':')[0]}<small>{short(g.answer)}</small></span></a></li>
+            ))}
+          </ol>
+          <div class="leaf-foot">
+            <button type="button" class="leaf-ask" data-open-contact data-subject={t.title}>לשאול את אסנת על {t.w.ask}</button>
+            <a class="ext" href={shop} target="_blank" rel="noopener noreferrer">לחנות הרשמית </a>
+          </div>
+        </div></div>
+      </li>
+    ))}
+    {extra.map((x) => (
+      <li class="sp-li plain">
+        <a class="sp-tab" href={x.href}><span>{x.label}</span></a>
+        <div class="leaf small"><div class="leaf-in">
+          <p class="leaf-k">{x.label}</p>
+          <ul class="leaf-l">{x.links.map((l) => <li><a href={l.href} class:list={{ ext: l.ext }} target={l.ext ? '_blank' : undefined} rel={l.ext ? 'noopener noreferrer' : undefined}>{l.text} </a></li>)}</ul>
+        </div></div>
+      </li>
+    ))}
+  </ul>
+  <div class="sp-foot">
+    <button type="button" class="sp-cta" data-open-contact data-subject="שאלה כללית" aria-haspopup="dialog">
+      <img src="/media/editorial/osnat-face-240.jpg" alt="" width="48" height="48" />
+      <span>לשאול את אסנת</span>
+    </button>
+    <div class="sp-ic">
+      <a href={whatsapp} target="_blank" rel="noopener noreferrer" title="וואטסאפ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.3 8.3 0 0 1-12.3 7.3L3 20l1.3-4.5A8.3 8.3 0 1 1 20 11.5Z"/><path d="M8.3 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.5 2.3.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.7-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-1.9.6-1.1-.2-2.5-.9-3.9-2.1-1.2-1.1-2-2.4-2.3-3.5-.3-1 .1-2 .5-2.5Z"/></svg>
+        <span class="sr-only">וואטסאפ (נפתח בחלון חדש)</span>
+      </a>
+      <button type="button" data-open-a11y aria-haspopup="dialog" aria-controls="a11y-panel" aria-expanded="false" title="נגישות">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><circle cx="12" cy="4.2" r="1.9"/><path d="M20 7.2c-2.5.9-5.2 1.4-8 1.4s-5.5-.5-8-1.4a1 1 0 1 0-.7 1.9c1.9.7 3.9 1.2 6 1.4v2.2l-2.4 6.6a1 1 0 0 0 1.9.7L11 14.3l2.2 5.7a1 1 0 0 0 1.9-.7l-2.4-6.6v-2.2c2.1-.2 4.1-.7 6-1.4a1 1 0 1 0-.7-1.9z"/></svg>
+        <span class="sr-only">נגישות</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="cx-top">
+  <a class="cx-top-logo" href="/concept/" aria-label="אסנת שמש שור, לדף הבית"><img src="/media/concept/logo-white-640.webp" alt="" width="640" height="213" /></a>
+  <button type="button" class="cx-menu" aria-expanded="false" aria-controls="cx-index" data-cx-menu><i aria-hidden="true"></i><span>תפריט</span></button>
+  <nav class="cx-index" id="cx-index" aria-label="תפריט" hidden>
+    <ul>
+      {topicList.map((t, i) => (
+        <li style={`--i:${i};--soft:${t.w.soft};--deep:${t.w.deep}`} class:list={{ on: cur === t.slug }}>
+          <details>
+            <summary>{t.w.label}<small>{t.title}</small><i aria-hidden="true"></i></summary>
+            <div class="ci-sub">
+              <a class="ci-hub" href={cx(`/${t.slug}/`)}>לעמוד הנושא ←</a>
+              {guidesOf(t).map((g) => <a href={cx(g.href)}>{g.title.split(':')[0]}</a>)}
+            </div>
+          </details>
+        </li>
+      ))}
+      {extra.map((x, i) => <li class="plain" style={`--i:${7 + i}`}><a href={x.href}>{x.label}</a></li>)}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  // leaves: pointer and focus open them by CSS; Escape closes the open one (WCAG 1.4.13)
+  const spine = document.querySelector<HTMLElement>('.spine');
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !spine) return;
+    spine.querySelectorAll('.sp-li:hover, .sp-li:focus-within').forEach((l) => l.classList.add('shut'));
+    (e.target as Element).closest?.('.sp-li')?.querySelector<HTMLElement>('.sp-tab')?.focus();
+  });
+  spine?.querySelectorAll<HTMLElement>('.sp-li').forEach((li) => {
+    li.addEventListener('pointerleave', () => li.classList.remove('shut'));
+    li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget as Node)) li.classList.remove('shut'); });
+    // touch: the first tap opens the leaf, the second follows the tab
+    li.querySelector('.sp-tab')?.addEventListener('click', (e) => {
+      if (!matchMedia('(hover: none)').matches || li.classList.contains('tapped')) return;
+      e.preventDefault();
+      spine.querySelectorAll('.tapped').forEach((x) => x.classList.remove('tapped'));
+      li.classList.add('tapped');
+    });
+  });
+  document.addEventListener('click', (e) => { if (!(e.target as Element).closest?.('.sp-li')) spine?.querySelectorAll('.tapped').forEach((x) => x.classList.remove('tapped')); });
+  // the logo tab folds into the spine after the first 40px of scrolling
+  const fold = () => document.documentElement.classList.toggle('cx-scrolled', scrollY > 40);
+  addEventListener('scroll', fold, { passive: true }); fold();
+  // the phone index
+  const b = document.querySelector<HTMLButtonElement>('[data-cx-menu]');
+  const idx = document.getElementById('cx-index');
+  if (b && idx) {
+    const set = (open: boolean) => { b.setAttribute('aria-expanded', String(open)); idx.hidden = !open; document.documentElement.classList.toggle('cx-menu-open', open); };
+    b.addEventListener('click', () => set(idx.hasAttribute('hidden')));
+    idx.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !idx.hidden) { set(false); b.focus(); } });
+    // one open world at a time
+    idx.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => { if (d.open) idx.querySelectorAll('details').forEach((o) => { if (o !== d) o.open = false; }); }));
+  }
+</script>
+
+<style>
+  .spine { display: none; }
+  .cx-top { position: sticky; inset-block-start: 0; z-index: 46; display: flex; align-items: center; justify-content: space-between; height: var(--cx-header); padding-inline: 20px; background: #414042; box-shadow: inset 0 -4px 0 var(--sun), 0 8px 22px -12px rgb(65 64 66 / 0.6); }
+  .cx-top-logo img { width: 150px; height: auto; }
+  .cx-menu { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--sun); color: var(--ink); font-family: var(--display); font-weight: 500; font-size: 17px; cursor: pointer; }
+  .cx-menu i, .cx-menu i::before, .cx-menu i::after { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; }
+  .cx-menu i::before, .cx-menu i::after { content: ''; position: absolute; inset-inline-start: 0; }
+  .cx-menu i::before { top: -6px; } .cx-menu i::after { top: 6px; }
+  .cx-menu[aria-expanded='true'] i { background: transparent; }
+  .cx-menu[aria-expanded='true'] i::before { top: 0; rotate: 45deg; } .cx-menu[aria-expanded='true'] i::after { top: 0; rotate: -45deg; }
+  .cx-index { position: fixed; inset-inline: 0; inset-block-start: var(--cx-header); height: calc(100dvh - var(--cx-header) - var(--floating-contact-bar-height, 0px)); overflow-y: auto; padding: 14px 0 28px; background: var(--paper); }
+  .cx-index[hidden] { display: none; }
+  .cx-index ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .cx-index li { width: calc(100% - 10px - var(--i) * 6px); background: var(--soft, #fff5d5); border-inline-start: 8px solid var(--deep, var(--sun)); clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%); }
+  .cx-index li.plain { --soft: #fff5d5; --deep: var(--sun); }
+  .cx-index summary, .cx-index li > a { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 62px; padding-inline: 18px 36px; font-family: var(--display); font-weight: 500; font-size: 21px; color: var(--ink); text-decoration: none; list-style: none; cursor: pointer; }
+  .cx-index summary small { grid-column: 1; font-family: 'Assistant', sans-serif; font-size: 15px; color: var(--soft-text); }
+  .cx-index summary i { grid-row: 1 / span 2; grid-column: 2; width: 11px; height: 11px; border: solid var(--deep); border-width: 0 0 3px 3px; rotate: -45deg; transition: rotate 0.25s; }
+  .cx-index summary::-webkit-details-marker { display: none; }
+  .cx-index details[open] summary i { rotate: 135deg; }
+  .ci-sub { display: grid; padding: 0 18px 16px 36px; }
+  .ci-sub a { display: flex; align-items: center; min-height: 46px; border-top: 1px solid rgb(0 0 0 / 0.08); color: var(--ink); text-decoration: none; font-size: 18px; line-height: 1.25; }
+  .ci-sub .ci-hub { border: 0; color: var(--ink); font-family: var(--display); font-weight: 500; }
+  :global(html.cx-menu-open) { overflow: hidden; }
+
+  @media (min-width: 1024px) {
+    .cx-top { display: none; }
+    .spine { position: fixed; z-index: 60; inset-block: 0; inset-inline-start: 0; width: var(--spine); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; isolation: isolate; view-transition-name: spine; }
+    .spine::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, #4c4b4d 0%, #414042 100%); box-shadow: -14px 0 34px -16px rgb(65 64 66 / 0.5); }
+    /* Her logo is wide (about 4:1), so it sits on a white tab that comes out of the spine over the page, like Mal-Law's
+       logo block but wider: inside 112px it would be 24px tall and unreadable. */
+    .sp-logo { justify-self: start; display: grid; place-items: center; width: 300px; height: 96px; padding: 0 22px; background: #fff; border-end-end-radius: 22px; box-shadow: inset 0 -5px 0 var(--sun), -10px 10px 26px -14px rgb(65 64 66 / 0.45); }
+    .sp-logo img { width: 100%; height: auto; }
+    .sp-logo:hover img { transform: scale(1.03); }
+    .sp-logo img { transition: transform 0.3s var(--ease); }
+    .sp-logo:focus-visible { outline-offset: -6px; }
+    /* once the page scrolls, the tab folds back into the spine so it never covers a heading; at the top it comes out again */
+    .sp-logo { transition: width 0.3s var(--ease), height 0.3s var(--ease), padding 0.3s var(--ease); }
+    :global(html.cx-scrolled) .sp-logo { width: 100%; height: 64px; padding: 0 8px; border-end-end-radius: 0; }
+    .sp-tabs { list-style: none; margin: 0; padding: 12px 0; display: grid; grid-auto-rows: 1fr; gap: 5px; filter: drop-shadow(-5px 5px 6px rgb(0 0 0 / 0.3)); }
+    .sp-li { display: grid; --soft: #fff5d5; --deep: #fdc516; }
+    .sp-tab { position: relative; display: grid; align-items: center; padding-inline: 18px 8px; color: #fff; text-decoration: none; font-family: var(--display); font-weight: 500; font-size: 17px; line-height: 1.1; transition: color 0.2s var(--ease); }
+    .sp-tab span { position: relative; }
+    .sp-tab::before { content: ''; position: absolute; inset-block: 0; inset-inline: 0 -12px; background: linear-gradient(270deg, #575757, #4c4b4d); border-inline-start: 5px solid var(--deep); clip-path: polygon(0 12px, 12px 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px)); transition: inset 0.22s var(--ease), background 0.2s; }
+    .sp-li:is(:hover, :focus-within, .tapped) .sp-tab { color: var(--on-deep); }
+    .sp-li:is(:hover, :focus-within, .tapped) .sp-tab::before { background: var(--deep); inset-inline-end: -24px; }
+    .sp-li.on:not(:hover) .sp-tab { color: var(--ink); }
+    .sp-li.on:not(:hover) .sp-tab::before { background: #fff; inset-inline-end: -18px; }
+    .sp-tab:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
+    .sp-foot { display: grid; }
+    .sp-cta { display: grid; justify-items: center; gap: 6px; padding: 14px 4px; border: 0; background: var(--sun); color: var(--ink); font-family: var(--display); font-weight: 500; font-size: 15px; line-height: 1.1; cursor: pointer; transition: background 0.2s; }
+    .sp-cta:hover { background: #fed65c; }
+    .sp-cta:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
+    .sp-cta img { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #fff; object-fit: cover; }
+    .sp-ic { display: grid; grid-template-columns: 1fr 1fr; }
+    .sp-ic :is(a, button) { display: grid; place-items: center; height: 52px; border: 0; background: transparent; color: #fff; cursor: pointer; }
+    .sp-ic :is(a, button) + :is(a, button) { border-inline-start: 1px solid rgb(255 255 255 / 0.16); }
+    .sp-ic :is(a, button):hover { background: #575757; color: var(--sun); }
+    .sp-ic :is(a, button):focus-visible { outline: 3px solid var(--sun); outline-offset: -4px; }
+    .sp-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .sp-ic svg.fill { fill: currentColor; stroke: none; }
+
+    .leaf { position: absolute; z-index: -2; inset-block: 0; inset-inline-start: 100%; width: 760px; visibility: hidden; opacity: 0; transform: perspective(1800px) rotateY(-22deg); transform-origin: 100% 50%; background: linear-gradient(200deg, #fffdf7 0%, var(--soft) 140%); color: var(--ink); clip-path: polygon(0 0, 100% 0, 100% 100%, 44px 100%); box-shadow: -30px 0 60px -30px rgb(0 0 0 / 0.3); transition: opacity 0.22s var(--ease), transform 0.32s var(--ease), visibility 0s 0.25s; }
+    .leaf.small { width: 520px; }
+    .sp-li:is(:hover, :focus-within, .tapped) .leaf { visibility: visible; opacity: 1; transform: none; transition-delay: 0.08s, 0.08s, 0.08s; }
+    .sp-li.shut .leaf { visibility: hidden !important; opacity: 0 !important; }
+    .leaf-in { height: 100%; padding: 48px 64px 40px 96px; display: flex; flex-direction: column; justify-content: center; gap: 18px; border-inline-start: 6px solid var(--deep); }
+    .leaf-k { font-family: var(--display); font-size: 88px; line-height: 0.9; color: var(--ink); opacity: 0.9; letter-spacing: -0.03em; }
+    .leaf-h { display: inline-flex; align-items: center; gap: 12px; font-family: var(--display); font-weight: 500; font-size: 28px; color: var(--ink); text-decoration: none; }
+    .leaf-h i { font-style: normal; color: var(--ink); transition: translate 0.2s var(--ease); }
+    .leaf-h:hover i { translate: -8px 0; }
+    .leaf-g { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
+    .leaf-g a { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: baseline; padding: 10px 14px; border-radius: 10px; color: var(--ink); text-decoration: none; transition: background 0.2s, padding 0.2s var(--ease); }
+    .leaf-g b { font-family: var(--display); font-weight: 400; font-size: 22px; color: transparent; -webkit-text-stroke: 1.2px var(--deep); }
+    .leaf-g span { font-family: var(--display); font-weight: 500; font-size: 20px; line-height: 1.25; }
+    .leaf-g small { display: block; font-family: 'Assistant', sans-serif; font-weight: 400; font-size: 15px; color: var(--soft-text); line-height: 1.4; margin-top: 2px; }
+    .leaf-g a:hover { background: #fff; padding-inline-start: 22px; }
+    .leaf-foot { display: flex; align-items: center; gap: 24px; padding-top: 14px; border-top: 1px solid rgb(0 0 0 / 0.1); }
+    .leaf-foot a { color: var(--ink); font-size: 17px; }
+    .leaf-ask { min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--deep); color: var(--on-deep); font-family: var(--display); font-weight: 500; font-size: 17px; cursor: pointer; }
+    .leaf-ask:hover { filter: brightness(1.08); }
+    .leaf-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+    .leaf-l a { display: block; padding: 12px 14px; border-radius: 10px; font-family: var(--display); font-weight: 500; font-size: 24px; color: var(--ink); text-decoration: none; }
+    .leaf-l a:hover { background: #fff; }
+  }
+  @media (min-width: 1024px) and (max-height: 760px) {
+    .leaf-k { font-size: 60px; } .leaf-g small { display: none; } .sp-logo { height: 80px; width: 260px; } .sp-ic :is(a, button) { height: 44px; }
+  }
+  :global(html.a11y-still) .leaf { transition: none; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .leaf { transition: none !important; transform: none !important; } }
+</style>

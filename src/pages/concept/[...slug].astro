@@ -1,0 +1,24 @@
+---
+/**
+ * Concept frame for every remaining page (11.12.2026): the page's existing template and content inside the concept
+ * layout (right-hand spine, her five colours, light footer). Topic hubs and guides have their own concept templates and
+ * are skipped here. Each template gets its own redesign later; until then this shows every page in the new frame.
+ */
+import '../../styles/templates.css';
+import ConceptLayout from '../../layouts/ConceptLayout.astro';
+import PageContent from '../../components/PageContent.astro';
+import { pages } from '../../lib/content';
+import { topicList } from '../../lib/concept';
+
+export function getStaticPaths() {
+  const topicRoots = topicList.map((t) => `/${t.slug}/`);
+  const key = (p: string) => p.replace(/^\/+|\/+$/g, '');
+  return pages
+    .filter((p) => p.path !== '/' && !topicRoots.some((r) => p.path.startsWith(r)))
+    .map((page) => ({ params: { slug: key(page.path) }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<ConceptLayout title={`קונספט: ${page.title}`} description={page.description} path={page.path}>
+  <div class="cx-legacy" data-template={page.template}><PageContent page={page} /></div>
+</ConceptLayout>

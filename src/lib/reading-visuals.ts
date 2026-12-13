@@ -9,7 +9,7 @@ const topicPhotos: Record<string, string> = {
   'natural-joint-relief-and-sports-recovery': 'movement',
   'fluoride-free-natural-hygiene': 'care',
 };
-export const authorPortrait = '/media/editorial/osnat-240.jpg';
+export const authorPortrait = '/media/editorial/osnat-face-240.jpg';
 
 export function topicForArticle(page: Page) {
   return topics.find(topic => topic.title === page.category ||

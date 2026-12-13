@@ -1,0 +1,60 @@
+---
+/** The 11.12.2026 design concept: hidden (noindex) pages under /concept/, compared side by side with the current site. */
+import '../styles/global.css';
+import '../styles/a11y.css';
+import '../styles/concept.css';
+import ContactForm from '../components/ContactForm.astro';
+import SideRail from '../components/SideRail.astro';
+import A11yMenu from '../components/A11yMenu.astro';
+import Spine from '../components/concept/Spine.astro';
+import { paths, shipping, returns } from '../lib/content';
+import { cx, topicList } from '../lib/concept';
+interface Props { title: string; description: string; path: string; world?: string }
+const { title, description, path, world } = Astro.props;
+const w = world ? topicList.find((t) => t.slug === world)?.w : undefined;
+const style = w ? `--soft:${w.soft};--deep:${w.deep}` : undefined;
+// White text on green (version B) is the chosen direction (Michael, 11.12.2026): on for every concept page.
+// /concept-white/ still serves the same pages so links already shared keep working.
+const wog = true;
+const underWhite = Astro.url.pathname.startsWith('/concept-white/');
+---
+<!doctype html><html lang="he" dir="rtl"><head>
+<meta charset="UTF-8" />
+<script is:inline>/* Accessibility settings before the first paint (keep in step with A11yMenu.astro). */try{var r=document.documentElement,a=JSON.parse(localStorage.getItem('alosnat-a11y')||'{}'),T=[1,1.2,1.4,1.6,1.8,2];['spacing','readable','dark','light','gray','links','focus','cursor','guide','still'].forEach(function(k){if(a[k])r.classList.add('a11y-'+k)});var t=T[a.text|0]||1;if(t>1){r.style.setProperty('--a11y-text',t);r.setAttribute('data-a11y-text',t)}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title><meta name="description" content={description} />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/svg+xml" href="/design/home-imgLeaf.svg" />
+<link rel="preload" href="/fonts/concept/rubik-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/fonts/fonts.css" />
+</head><body class:list={['cx', { wog }]} style={style} data-world={world}>
+<a class="skip-link" href="#main-content">דילוג לתוכן הראשי</a>
+<Spine path={path} />
+<main id="main-content"><slot /></main>
+<footer class="cx-footer"><div class="cx-wrap cx-footer-in">
+  <div>
+    <img src="/design/category-imgImage4.png" alt="אסנת שמש שור. אלוורה, הכל אפשרי בצמח אחד" width="333" height="90" loading="lazy" />
+    <p>ליווי אישי מבוסס פתרונות אלוורה טבעיים מבית Forever Living Products משנת 2005.</p>
+    <p><a href="tel:+972546707001" dir="ltr">054-670-7001</a><span class="tel-text" dir="ltr">054-670-7001</span> · <a href="mailto:aloeosnat@gmail.com">aloeosnat@gmail.com</a></p>
+  </div>
+  <nav aria-label="נושאים">
+    <h2>הנושאים באתר</h2>
+    <ul>{topicList.map((t) => <li><a href={cx(`/${t.slug}/`)}>{t.title}</a></li>)}</ul>
+  </nav>
+  <div>
+    <h2>הבהרה וגילוי נאות</h2>
+    <p>אתר אלוסנת הינו אתר מידע, ליווי והכוונה אישית. הרכישות מתבצעות ומאובטחות ישירות באתר של חברת Forever Living Products ישראל (flpil.co.il). המידע באתר זה אינו מהווה המלצה רפואית, ייעוץ או תחליף לטיפול רפואי מקצועי.</p>
+    <ul>
+      <li><a class="ext" href={shipping} target="_blank" rel="noopener noreferrer">משלוחים ותשלום בחנות הרשמית </a></li>
+      <li><a class="ext" href={returns} target="_blank" rel="noopener noreferrer">החזרות והחלפות בחנות הרשמית </a></li>
+      <li><a href="/privacy-policy/">מדיניות פרטיות</a> · <a href="/accessibility/">הצהרת נגישות</a> · <a href="/site-policy/">תנאי שימוש</a></li>
+    </ul>
+  </div>
+</div><div class="cx-wrap"><small>כל הזכויות שמורות © {new Date().getFullYear()} אסנת שמש שור. · <a href={paths.about}>אודות אסנת</a></small></div></footer>
+<SideRail />
+<A11yMenu />
+<dialog class="contact-drawer" aria-labelledby="contact-drawer-title"><button class="drawer-close" type="button" data-close-contact aria-label="סגירה">×</button><span class="drawer-accent" aria-hidden="true"></span><h2 id="contact-drawer-title">בואו נדבר על מה שמתאים לכם</h2><p class="drawer-intro">מלאו את הפרטים לפתיחת הודעה בוואטסאפ. תוכלו לבדוק אותה לפני השליחה.</p><ContactForm compact={true} /></dialog>
+<script src="../scripts/site.ts"></script>
+<script is:inline>/* inside the concept, site links lead to the concept copy of each page */(function(){var base=location.pathname.indexOf('/concept-white/')===0?'/concept-white':'/concept';document.querySelectorAll('a[href^="/"]').forEach(function(a){var h=a.getAttribute('href');if(/^\/(concept|concept-white|media|design|fonts|_astro|favicon)(\/|$)/.test(h)||/\.[a-z0-9]{2,5}(\?|#|$)/i.test(h))return;a.setAttribute('href',base+h)})})();</script>
+{underWhite && <script is:inline>/* keep visitors inside version B: concept links point at /concept-white/ */document.querySelectorAll('a[href^="/concept/"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace(/^\/concept\//,'/concept-white/'))});</script>}
+</body></html>
