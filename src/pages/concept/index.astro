@@ -1,92 +1,22 @@
 ---
-/** Concept home (11.12.2026): the Israeli day, live; the visitor's own words; seven worlds; real people. */
+/** Shared homepage: interactive topic leaf and guide directory; real people. */
 import ConceptLayout from '../../layouts/ConceptLayout.astro';
 import FAQ from '../../components/FAQ.astro';
 import DayHero from '../../components/concept/DayHero.astro';
 import { faqs } from '../../data/faqs';
-import { complaints, cx, guidesOf, product, topicList } from '../../lib/concept';
+import { topicList } from '../../lib/concept';
 import { paths, signup } from '../../lib/content';
 
 const business = topicList.find((t) => t.slug === 'build-a-wellness-business-from-home')!;
-const aloeFirst = product('/products/aloefirst-an-addition-to-your-first-aid-kit/')!;
 const people = [
   { name: 'שני לניאדו', about: 'על אלו פירסט', text: 'את האלופירסט פגשתי בפעם הראשונה לאחר שנעקצתי. התרסיס הדהים אותי, תוך שניות הרגיע לי את האזור.', image: '/media/f44de8b9646d5f30.jpg', href: '/recommendations-/שני-לניאדו/' },
   { name: 'עופרה שליט', about: 'על ההזמנות', text: 'אני מתקשרת ומזמינה מספר יחידות של דאודוראנטים והיא בחיוך נותנת את שרותיה.', image: '/media/3542548e6f8a99ed.jpg', href: '/recommendations-/הייתי-מאוד-סקפטית/' },
   { name: 'הגר מרקוס', about: 'על העבודה בצוות', text: 'מהרגע שבו נחשפתי לעסק ולארגון שאסנת שמש שור הקימה, הרגשתי בידיים טובות.', image: '/media/a71e52b372c3f0d5.jpg', href: '/recommendations-/הגר-מרקוס/' },
 ];
 ---
-<ConceptLayout title="קונספט: דף הבית | אלוסנת" description="קונספט עיצוב לדף הבית של אלוסנת" path="/">
+<ConceptLayout title={Astro.props.title ?? "קונספט: דף הבית | אלוסנת"} description={Astro.props.description ?? "קונספט עיצוב לדף הבית של אלוסנת"} path="/">
 
   <DayHero />
-
-  <!-- 2. the visitor's own words -->
-  <section class="cx-section words" aria-labelledby="words-h">
-    <div class="cx-wrap">
-      <div class="words-head">
-        <h2 id="words-h" class="cx-h2">מה מפריע <span class="beat sun">לכם?</span></h2>
-        <p>כל משפט כאן הוא מדריך שלם. בחרו את המילים הכי קרובות למה שקורה אצלכם.</p>
-      </div>
-      <div class="words-filter" role="group" aria-label="סינון לפי נושא">
-        <button type="button" aria-pressed="true" data-w="">הכל</button>
-        {topicList.map((t) => <button type="button" aria-pressed="false" data-w={t.slug} style={`--soft:${t.w.soft};--deep:${t.w.deep}`}>{t.w.label}</button>)}
-      </div>
-      <ul class="words-wall">
-        {complaints.map((c, i) => (
-          <li class:list={{ extra: i >= 12 }} data-w={c.topic} style={`--soft:${c.w.soft};--deep:${c.w.deep};--r:${(i % 5) - 2}`}><a href={cx(c.href)}>{c.text}</a></li>
-        ))}
-      </ul>
-      <button type="button" class="words-more" data-more>לכל 35 המשפטים</button>
-    </div>
-  </section>
-
-  <!-- 3. seven worlds -->
-  <section class="worlds" aria-labelledby="worlds-h">
-    <div class="cx-wrap worlds-head">
-      <p class="kicker">אלוורה, הכל אפשרי בצמח אחד</p>
-      <h2 id="worlds-h" class="cx-h2">שבעה נושאים, <span class="beat">35 מדריכים</span></h2>
-    </div>
-    <ul class="strips">
-      {topicList.map((t, i) => (
-        <li class="strip" style={`--soft:${t.w.soft};--deep:${t.w.deep};--i:${i}`}>
-          {t.w.image && <img src={t.w.image} alt="" loading="lazy" width="800" height="900" />}
-          <a href={cx(`/${t.slug}/`)}>
-            <b aria-hidden="true">{String(i + 1).padStart(2, '0')}</b>
-            <span class="strip-l">{t.w.label}</span>
-            <span class="strip-more">
-              <strong>{t.title}</strong>
-              <span>{guidesOf(t).map((g) => g.title.split(':')[0]).join(' · ')}</span>
-              <em>לעמוד הנושא ←</em>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <!-- 4. what the bottle says -->
-  <section class="cx-section label" aria-labelledby="label-h">
-    <div class="cx-wrap label-grid">
-      <div class="label-copy">
-        <p class="kicker">מתוך המדריך לכוויות</p>
-        <h2 id="label-h" class="cx-h2">מה יש בבקבוק של <span class="beat">אלו פירסט</span></h2>
-        <p>לפי עמוד המוצר: משתמשים רק על עור שלם, אחרי קירור במים, ולא במקום טיפול רפואי.</p>
-        <div class="label-actions">
-          <a class="cx-btn sun ext" href={aloeFirst.store} target="_blank" rel="noopener noreferrer">לקנות בחנות הרשמית </a>
-          <a class="cx-link" href={cx('/natural-relief-for-skin-conditions/burns-and-sunburns/')}>למדריך כוויה וכוויית שמש ←</a>
-        </div>
-      </div>
-      <figure class="bottle">
-        <div class="bottle-disc" aria-hidden="true"></div>
-        <img src={aloeFirst.image} alt="בקבוק תרסיס אלו פירסט של פוראוור" width="700" height="700" loading="lazy" />
-        <ol class="notes">
-          <li style="--x:8%;--y:16%"><b>1</b>ג'ל אלוורה מיוצב, בי פרופוליס ואלנטואין</li>
-          <li style="--x:64%;--y:30%"><b>2</b>11 תמציות צמחים, בהם ציפורני חתול, ירו, קורנית וקמומיל</li>
-          <li style="--x:4%;--y:62%"><b>3</b>תרסיס: לא צריך למרוח, מתאים כשהעור רגיש למגע</li>
-          <li style="--x:66%;--y:76%"><b>4</b>473 מ״ל</li>
-        </ol>
-      </figure>
-    </div>
-  </section>
 
   <!-- 5. real people -->
   <section class="cx-section people" aria-labelledby="people-h">
@@ -150,80 +80,12 @@ const people = [
         <p>תשובות לשאלות על הרכישה, ההצטרפות למועדון והליווי של אסנת.</p>
         <a class="cx-link" href={paths.contact}>לשאלות נוספות ←</a>
       </div>
-      <FAQ items={faqs.home} />
+      <FAQ items={faqs.home} schema={Astro.url.pathname === "/"} />
     </div>
   </section>
 </ConceptLayout>
 
-<script>
-  // the wall: filter by world, without leaving the page
-  const btns = document.querySelectorAll<HTMLButtonElement>('.words-filter button');
-  const items = document.querySelectorAll<HTMLElement>('.words-wall li');
-  btns.forEach((b) => b.addEventListener('click', () => {
-    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    const w = b.dataset.w;
-    items.forEach((li) => li.classList.toggle('dim', !!w && li.dataset.w !== w));
-    document.querySelector('.words')?.classList.toggle('all', !!w);
-  }));
-  document.querySelector('[data-more]')?.addEventListener('click', (e) => { document.querySelector('.words')?.classList.add('all'); (e.currentTarget as HTMLElement).hidden = true; });
-</script>
-
 <style>
-  /* the wall */
-  .words { background: var(--paper); padding-block: 80px; }
-  .words-head { display: grid; grid-template-columns: auto 1fr; gap: 60px; align-items: end; }
-  .words-head p { max-width: 440px; font-size: 21px; }
-  .words-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 30px 26px; }
-  .words-filter button { min-height: 44px; padding: 0 18px; border: 2px solid var(--deep, var(--ink)); border-radius: 999px; background: transparent; color: var(--ink); font-family: var(--display); font-weight: 500; font-size: 16px; cursor: pointer; }
-  .words-filter button[aria-pressed='true'] { background: var(--ink); color: #fff; box-shadow: inset 0 -5px 0 var(--deep, var(--sun)); }
-  .words-wall { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 10px; }
-  .words-wall li { transition: opacity 0.3s, filter 0.3s; }
-  .words-wall li.dim { opacity: 0.18; filter: grayscale(1); }
-  .words-more { display: none; }
-  @media (max-width: 767px) {
-    .words:not(.all) .words-wall li.extra { display: none; }
-    .words:not(.all) .words-more { display: inline-flex; margin-top: 18px; min-height: 48px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-family: var(--display); font-size: 17px; color: var(--ink); }
-    .words.all .words-more { display: none; }
-  }
-  .words-wall a { display: inline-block; padding: 8px 16px 10px; border-radius: 14px; background: var(--soft); color: var(--ink); font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.2; text-decoration: none; rotate: calc(var(--r) * 0.6deg); box-shadow: inset 0 -4px 0 var(--deep); transition: rotate 0.25s var(--ease), translate 0.25s var(--ease), background 0.2s, color 0.2s; }
-  .words-wall li:nth-child(3n) a { font-size: 27px; }
-  .words-wall li:nth-child(7n+2) a { font-size: 18px; }
-  .words-wall a:hover, .words-wall a:focus-visible { rotate: 0deg; translate: 0 -4px; background: var(--deep); color: var(--on-deep); }
-
-  /* seven worlds as slanted strips */
-  .worlds { padding-block: 40px 0; background: linear-gradient(180deg, var(--paper), var(--cream)); }
-  .worlds-head { padding-block-end: 44px; }
-  .strips { list-style: none; margin: 0; padding: 0; display: flex; height: 620px; overflow: hidden; }
-  .strip { position: relative; flex: 1 1 0; min-width: 0; margin-inline-start: -40px; clip-path: polygon(40px 0, 100% 0, calc(100% - 40px) 100%, 0 100%); background: var(--soft); transition: flex-grow 0.5s var(--ease); }
-  .strip:first-child { margin-inline-start: 0; }
-  .strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: opacity 0.4s, scale 0.8s var(--ease); }
-  .strip::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(65 64 66 / 0.94) 0%, rgb(65 64 66 / 0.55) 45%, transparent 75%); box-shadow: inset 0 -8px 0 var(--deep); pointer-events: none; }
-  .strip a { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; padding: 30px 56px 34px 70px; color: #fff; text-decoration: none; }
-  .strip b { position: absolute; inset-block-start: 26px; inset-inline-start: 54px; font-family: var(--display); font-weight: 400; font-size: 64px; color: transparent; -webkit-text-stroke: 1.5px #fff; }
-  .strip-l { font-family: var(--display); font-weight: 500; font-size: 26px; line-height: 1.1; white-space: nowrap; }
-  .strip-more { display: grid; gap: 10px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.5s var(--ease), opacity 0.3s; }
-  .strip-more strong { font-family: var(--display); font-weight: 500; font-size: 22px; margin-top: 12px; }
-  .strip-more span { font-size: 17px; line-height: 1.5; }
-  .strip-more em { font-style: normal; font-family: var(--display); color: var(--sun); }
-  .strip:is(:hover, :focus-within) { flex-grow: 3.2; }
-  .strip:is(:hover, :focus-within) img { opacity: 0.85; scale: 1.04; }
-  .strip:is(:hover, :focus-within) .strip-l { font-size: 44px; }
-  .strip:is(:hover, :focus-within) .strip-more { max-height: 300px; opacity: 1; }
-
-  /* the bottle */
-  .label { background: var(--cream); }
-  .label-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 60px; align-items: center; }
-  .label-copy { display: grid; gap: 22px; align-content: center; }
-  .label-copy p:not(.kicker) { font-size: 21px; max-width: 460px; }
-  .label-actions { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; margin-top: 10px; }
-  .bottle { position: relative; margin: 0; aspect-ratio: 1; }
-  .bottle-disc { position: absolute; inset: 10%; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #fff3d0 0%, var(--sun-hi) 45%, var(--sun) 100%); box-shadow: 0 0 0 30px rgb(253 197 22 / 0.18), 0 0 0 60px rgb(253 197 22 / 0.08); }
-  .bottle img { position: relative; width: 74%; margin: 13%; filter: drop-shadow(0 30px 30px rgb(65 64 66 / 0.3)); }
-  .notes { list-style: none; margin: 0; padding: 0; }
-  .notes li { position: absolute; inset-inline-start: var(--x); inset-block-start: var(--y); max-width: 240px; padding: 12px 16px 12px 14px; background: #fff; border-radius: 4px 14px 14px 14px; box-shadow: var(--shadow-lift); font-size: 17px; line-height: 1.4; color: var(--ink); rotate: -1.5deg; }
-  .notes li:nth-child(even) { rotate: 2deg; }
-  .notes b { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-inline-end: 8px; border-radius: 50%; background: var(--leaf); color: var(--on-leaf); font-family: var(--display); font-weight: 500; font-size: 15px; }
-
   /* people */
   .people { background: var(--paper); }
   .cards { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
@@ -273,25 +135,12 @@ const people = [
   .faq-grid > div:first-child { display: grid; gap: 20px; position: sticky; top: 40px; }
 
   @media (max-width: 1023px) {
-    .words-head, .label-grid, .letter-grid, .faq-grid { grid-template-columns: 1fr; gap: 30px; }
-    .strips { flex-direction: column; height: auto; }
-    .strip { margin: 0 0 -18px; clip-path: polygon(0 18px, 100% 0, 100% calc(100% - 18px), 0 100%); min-height: 150px; }
-    .strip a { padding: 40px 32px; }
-    .strip b { font-size: 40px; inset-inline-start: auto; inset-inline-end: 32px; top: 40px; }
-    .strip-more { max-height: none; opacity: 1; }
-    .strip-more span, .strip-more strong { display: none; }
+    .letter-grid, .faq-grid { grid-template-columns: 1fr; gap: 30px; }
     .cards { grid-template-columns: 1fr; }
     .doors { grid-template-columns: 1fr; }
     .faq-grid > div:first-child { position: static; }
   }
   @media (max-width: 767px) {
-    .words-wall a { font-size: 20px !important; padding: 8px 14px 10px; }
-    .words-filter { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding-inline: 20px; }
-    .words-filter button { flex: none; }
-    .notes li { position: static; max-width: none; rotate: 0deg !important; margin-top: 10px; }
-    .bottle { aspect-ratio: auto; }
-    .bottle-disc { inset: 0 10% auto; aspect-ratio: 1; }
-    .bottle img { width: 70%; margin: 0 auto; }
     .paper { padding: 34px 22px; rotate: 0deg; }
     .paper .line { font-size: 20px; }
     .paper input, .paper select { width: 100%; }

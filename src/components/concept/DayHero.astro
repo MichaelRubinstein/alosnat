@@ -1,217 +1,322 @@
 ---
-/**
- * The first fold: a window on the real sky over Israel right now (sun position from the NOAA equations, computed in
- * the browser), the moment of the Israeli day that the guides cover at this hour, Osnat, and a question form at the foot.
- * Without JavaScript the page shows the 10:00 moment and a midday sky.
- */
-import { cx, day, topicList } from '../../lib/concept';
-const start = day.findIndex((m) => m.from === 10);
+import { leafCopy as copy } from '../../data/leaf-copy';
+import { linkForPage, topicList, guidesOf } from '../../lib/concept';
+const href = linkForPage(Astro.url.pathname);
+// Top and bottom of the photographed leaf at each cut, measured from its alpha channel.
+const cuts = [[0,0],[12.5,94],[20.5,94],[23,96],[34,89],[43,82],[49,71]];
 ---
-<section class="day" data-phase="day" aria-labelledby="day-h">
-  <div class="day-grid">
-    <div class="day-copy">
-      <p class="live"><i aria-hidden="true"></i><span data-live>עכשיו בישראל</span></p>
-      <h1 id="day-h">האלוורה <span class="beat">של פוראוור</span></h1>
-      <p class="lead">טיפוח, משקאות ותוספי תזונה. עם מדריכים לבחירה במוצרים וליווי אישי של אסנת שמש שור.</p>
-
-      <div class="moment" aria-live="polite">
-        {day.map((m, i) => (
-          <article class="m-card" id={`moment-${i}`} role="tabpanel" aria-labelledby={`mt-${i}`} hidden={i !== start} style={`--deep:${topicList.find((t) => t.slug === m.topic)!.w.deep}`}>
-            <p class="m-time"><bdi dir="ltr">{m.range}</bdi><span>{m.title}</span></p>
-            <p class="m-line">{m.line}</p>
-            <a class="cx-link" href={cx(m.guide)}>{m.guideTitle.split(':')[0]} ←</a>
-          </article>
-        ))}
-      </div>
-    </div>
-
-    <div class="window" aria-hidden="true">
-      <div class="sky"></div>
-      <svg class="arc" viewBox="0 0 560 420" preserveAspectRatio="none">
-        <path d="M30 400 A250 330 0 0 1 530 400" fill="none" stroke="rgb(255 255 255 / .75)" stroke-width="2" stroke-dasharray="3 9" />
-      </svg>
-      <div class="disc" data-sun></div>
-      <p class="times"><span data-rise>זריחה</span><span data-set>שקיעה</span></p>
-      <svg class="aloe" viewBox="0 0 560 160" preserveAspectRatio="none">
-        <path d="M0 160 L0 120 C60 110 90 60 120 10 C118 70 130 100 150 118 C170 70 210 40 250 30 C220 80 220 110 236 130 C270 90 300 70 350 64 C320 96 320 118 330 134 C370 100 420 80 470 50 C450 100 452 120 470 136 C500 120 530 110 560 104 L560 160 Z" fill="#88bd23" />
-        <path d="M0 160 L0 140 C80 134 140 120 200 100 C190 126 200 140 220 150 C280 120 340 110 400 96 C390 124 400 140 430 150 C480 140 520 134 560 132 L560 160 Z" fill="#bedb86" />
-      </svg>
-    </div>
-    <figure class="osnat taped">
-      <img src="/media/home/osnat-balcony-900.webp" srcset="/media/home/osnat-balcony-900.webp 900w, /media/home/osnat-balcony-1600.webp 1600w" sizes="(max-width: 1023px) 80vw, 30vw" alt="אסנת שמש שור במרפסת, עם מוצרי אלוורה של פוראוור" width="900" height="600" fetchpriority="high" />
-      <figcaption>אסנת שמש שור · משווקת עצמאית של Forever מאז 2005</figcaption>
-    </figure>
-  </div>
-
-  <div class="ribbon" role="tablist" aria-label="היום שלכם, שעה אחר שעה">
-    {day.map((m, i) => (
-      <button type="button" role="tab" id={`mt-${i}`} aria-controls={`moment-${i}`} aria-selected={i === start ? 'true' : 'false'} tabindex={i === start ? 0 : -1} data-from={m.from}>
-        <b>{m.time}</b><span>{m.title}</span>
+<section class="leaf-hero" aria-labelledby="leaf-title">
+  <header>
+    <h1 id="leaf-title">{copy.title} <span>{copy.accent}</span></h1>
+    <p>{copy.intro}</p>
+  </header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs><clipPath id="gel-inner" clipPathUnits="objectBoundingBox">
+      <path d="M.516 .05 C.61 .044 .667 .16 .79 .35 C.944 .59 1 .72 .928 .836 C.868 .947 .655 .946 .457 .942 C.23 .94 .076 .89 .078 .712 C.08 .575 .187 .405 .292 .248 C.397 .095 .455 .055 .516 .05Z"/>
+    </clipPath></defs>
+  </svg>
+  <nav class="specimen" aria-labelledby="leaf-title">
+    {topicList.map((topic,i) => (
+      <button type="button" class="slice" popovertarget={`inside-${topic.slug}`} style={`--i:${i};--top:${cuts[i][0]}%;--depth:${cuts[i][1]-cuts[i][0]}%`}>
+        <span class="piece" aria-hidden="true">
+          <span class="flesh"></span>
+        </span>
+        <span class="gel" aria-hidden="true">
+          <span class="world"><img src={`/media/home/window-${i}.webp`} width="220" height="220" alt="" fetchpriority="low" /></span>
+        </span>
+        <span class="stem" aria-hidden="true"></span>
+        <span class="name">{copy.labels[i]}</span>
       </button>
     ))}
+  </nav>
+  {topicList.map((topic,i) => (
+    <section class="inside" id={`inside-${topic.slug}`} popover="auto" aria-labelledby={`topic-${topic.slug}`}>
+      <button class="dismiss" type="button" popovertarget={`inside-${topic.slug}`} popovertargetaction="hide" aria-label="סגירה">×</button>
+      <div class="cut">
+        <div class="interior" aria-hidden="true">
+          <img src={`/media/home/window-${i}.webp`} width="220" height="220" alt="" fetchpriority="low" />
+        </div>
+        <div class="choices">
+          <h2 id={`topic-${topic.slug}`}>{topic.title}</h2>
+          <ul>
+            {guidesOf(topic).map(g => (
+              <li><a href={href(g.href)}>{g.title.split(':')[0]}<span aria-hidden="true">←</span></a></li>
+            ))}
+          </ul>
+          <a class="topic-link" href={href('/'+topic.slug+'/')}>לעמוד הנושא <span aria-hidden="true">←</span></a>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <div class="actions">
+    <button data-open-contact type="button" aria-haspopup="dialog">
+      <img src="/media/editorial/osnat-face-240.jpg" alt="" width="38" height="38" />
+      {copy.ask}
+    </button>
   </div>
-
-  <form class="strip-form" data-contact-form>
-    <p class="sf-h">שאלה לאסנת<span>הלחיצה פותחת וואטסאפ עם השאלה מוכנה</span></p>
-    <label><span class="sr-only">שם</span><input name="name" autocomplete="name" required placeholder="שם" /></label>
-    <label><span class="sr-only">טלפון</span><input name="phone" type="tel" autocomplete="tel" required placeholder="טלפון" dir="auto" /></label>
-    <label><span class="sr-only">נושא</span><select name="topic">{topicList.map((t) => <option>{t.title}</option>)}<option>משהו אחר</option></select></label>
-    <button class="cx-btn sun" type="submit">לפתוח בוואטסאפ</button>
-  </form>
 </section>
-
 <script>
-  import { altitude, localDay } from '../../lib/sun';
-  const TZ = 'Asia/Jerusalem', LAT = 32.08, LON = 34.78;
-  const root = document.querySelector<HTMLElement>('.day');
-  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.ribbon [role=tab]')];
-  const cards = [...document.querySelectorAll<HTMLElement>('.m-card')];
-  const sun = root?.querySelector<HTMLElement>('[data-sun]');
-  const hm = (d: Date) => new Intl.DateTimeFormat('he-IL', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
-  const hourIn = (d: Date) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', hour12: false }).format(d)) % 24;
-
-  /** where the sun stands for a moment `at` today: fraction of daylight passed and the sky phase */
-  function place(at: Date) {
-    const { rise, set } = localDay(at, LAT, LON, TZ);
-    const alt = altitude(at, LAT, LON);
-    const phase = alt < -6 ? 'night' : alt < 0 ? 'dusk' : alt < 12 ? (hourIn(at) < 12 ? 'dawn' : 'dusk') : 'noon';
-    let t = rise && set ? (at.getTime() - rise.getTime()) / (set.getTime() - rise.getTime()) : 0.5;
-    const night = t < 0 || t > 1;
-    if (night) t = 0.5; // the moon sits high in the middle of the night window
-    root!.dataset.phase = phase;
-    // the arc runs right (sunrise, the start of an RTL day) to left (sunset)
-    const a = Math.PI * Math.min(1, Math.max(0, t));
-    sun?.style.setProperty('--sx', `${50 + 44.6 * Math.cos(a)}%`);
-    sun?.style.setProperty('--sy', `${95 - 78 * Math.sin(a)}%`);
-    sun?.classList.toggle('moon', night);
-    return { rise, set, night };
+  const nav = document.querySelector<HTMLElement>('.specimen')!;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  function still() {
+    return motion.matches || document.documentElement.classList.contains('a11y-still');
   }
-
-  function select(i: number, focus = false) {
-    tabs.forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; });
-    cards.forEach((c, j) => { c.hidden = i !== j; });
-    if (focus) tabs[i].focus();
+  function spread() {
+    nav.classList.toggle('apart', scrollY > 24);
   }
-  const momentFor = (h: number) => { const hh = h < 5 ? h + 24 : h; return Math.max(0, tabs.findIndex((b, j) => hh >= Number(b.dataset.from) && hh < (Number(tabs[j + 1]?.dataset.from) || 29))); };
-
-  function live() {
-    const now = new Date();
-    const { rise, set } = place(now);
-    const line = root?.querySelector('[data-live]');
-    if (line) line.textContent = `עכשיו בישראל ${hm(now)}` + (set && now < set && rise && now > rise ? ` · השמש תשקע ב-${hm(set)}` : rise && now < rise ? ` · זריחה ב-${hm(rise)}` : '');
-    const r = root?.querySelector('[data-rise]'), s = root?.querySelector('[data-set]');
-    if (r && rise) r.textContent = `זריחה ${hm(rise)}`;
-    if (s && set) s.textContent = `שקיעה ${hm(set)}`;
-    return now;
+  spread();
+  window.addEventListener('scroll', spread, {passive:true});
+  // Native buttons handle click, touch, keyboard and dismissal without JavaScript.
+  // Only a deliberate mouse pause on the leaf itself opens a hands-free preview.
+  const slices = nav.querySelectorAll<HTMLButtonElement>('.slice');
+  for (const button of slices) {
+    const panel = document.getElementById(button.getAttribute('popovertarget')!)!;
+    if (!('showPopover' in panel)) continue;
+    let timer = 0;
+    let hovering = false;
+    const cancel = () => window.clearTimeout(timer);
+    function origin() {
+      const rect = button.querySelector('.piece')!.getBoundingClientRect();
+      panel.style.setProperty('--from-x', rect.left + rect.width/2 - innerWidth/2 + 'px');
+      panel.style.setProperty('--from-y', rect.top + rect.height/2 - innerHeight/2 + 'px');
+    }
+    button.addEventListener('pointermove', e => {
+      cancel();
+      if (e.pointerType !== 'mouse' || still() || innerWidth <= 800 || e.buttons) return;
+      const rect = button.querySelector('.piece')!.getBoundingClientRect();
+      if (e.clientY > rect.bottom || e.clientY < rect.top) return;
+      timer = window.setTimeout(() => {
+        if (!button.matches(':hover') || document.querySelector(':popover-open,dialog[open]')) return;
+        hovering = true;
+        panel.showPopover({source:button});
+      }, 600);
+    });
+    button.addEventListener('pointerleave', cancel);
+    button.addEventListener('pointerdown', cancel);
+    panel.addEventListener('beforetoggle', e => {
+      cancel();
+      if ((e as ToggleEvent).newState === 'open') origin();
+      else hovering = false;
+    });
+    panel.addEventListener('focusin', () => hovering = false);
+    panel.addEventListener('focusout', e => {
+      if (e.relatedTarget && !panel.contains(e.relatedTarget as Node) && panel.matches(':popover-open')) panel.hidePopover();
+    });
+    button.addEventListener('keydown', cancel);
+    panel.addEventListener('pointerleave', e => {
+      if (hovering && e.pointerType === 'mouse') panel.hidePopover();
+    });
   }
-
-  if (root) {
-    const now = live();
-    const cur = momentFor(hourIn(now));
-    tabs[cur]?.classList.add('now');
-    select(cur);
-    // choosing another hour moves the sun to that hour today
-    tabs.forEach((b, i) => b.addEventListener('click', () => {
-      select(i);
-      const at = new Date(now); const from = Number(b.dataset.from) % 24;
-      at.setTime(at.getTime() + ((from - hourIn(now) + 24) % 24) * 3600000 - (at.getMinutes() * 60000) + 30 * 60000);
-      if (i === cur) live(); else place(at);
-    }));
-    tabs.forEach((b, i) => b.addEventListener('keydown', (e) => {
-      const dir = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0; // RTL: left is the next hour
-      if (e.key === 'Home') { e.preventDefault(); tabs[0].click(); tabs[0].focus(); }
-      if (e.key === 'End') { e.preventDefault(); tabs.at(-1)!.click(); tabs.at(-1)!.focus(); }
-      if (!dir) return;
-      e.preventDefault(); const n = (i + dir + tabs.length) % tabs.length; tabs[n].click(); tabs[n].focus();
-    }));
-    setInterval(() => { if (tabs[cur]?.getAttribute('aria-selected') === 'true') live(); }, 60000);
-  }
+  let frame = 0;
+  nav.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || still() || frame) return;
+    const link = (e.target as Element).closest<HTMLElement>('.slice');
+    if (!link) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const rect = link.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - .5;
+      const y = (e.clientY - rect.top) / rect.height - .5;
+      const face = link.querySelector<HTMLElement>('.gel')!;
+      face.style.setProperty('--x', String(x));
+      face.style.setProperty('--y', String(y));
+    });
+  });
 </script>
-
 <style>
-  .day { --px: min(calc(100vw / 1440), calc(100svh / 900)); position: relative; display: grid; grid-template-rows: 1fr auto auto; height: calc(100svh - 48px); min-height: 0; overflow: hidden; background: var(--paper); transition: background 1s; }
-  .day[data-phase='dawn'] { background: linear-gradient(170deg, #fffcf3, #fcf5e7); }
-  .day[data-phase='noon'] { background: linear-gradient(170deg, #fffdf8, #fff6dc); }
-  .day[data-phase='dusk'] { background: linear-gradient(170deg, #fefaf3, #faefd6); }
-  .day[data-phase='night'] { background: linear-gradient(170deg, #f6f5f6, #e8e8e8); }
-  .day-grid { position: relative; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center; padding: 40px 80px 10px 60px; min-height: 0; }
-  .day-copy { display: grid; gap: 22px; align-content: center; position: relative; z-index: 2; }
-  .live { display: inline-flex; align-items: center; gap: 10px; justify-self: end; padding: 8px 16px; border-radius: 999px; background: #fff; box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.2); font-family: var(--display); font-weight: 500; font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .live i { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 0 rgb(231 173 52 / 0.6); animation: pulse 2s infinite; }
-  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgb(231 173 52 / 0); } 100% { box-shadow: 0 0 0 0 rgb(231 173 52 / 0); } }
-  h1 { font-size: 118px; line-height: 0.92; letter-spacing: -0.035em; }
-  h1 .beat { font-size: 84px; margin-top: 10px; }
-  .lead { font-size: 22px; max-width: 520px; }
-  .moment { min-height: 170px; }
-  .m-card { display: grid; gap: 8px; max-width: 560px; padding: 20px 26px 22px; background: #fff; border-radius: 20px; border-inline-start: 8px solid var(--deep); box-shadow: var(--shadow-lift); animation: card-in 0.45s var(--ease); }
-  @keyframes card-in { from { opacity: 0; translate: 0 10px; } }
-  .m-time { display: flex; align-items: baseline; gap: 14px; font-family: var(--display); font-size: 34px; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1; }
-  .m-time span { font-size: 24px; color: var(--ink); }
-  .m-line { font-size: 19px; line-height: 1.5; }
-
-  .window { position: relative; justify-self: center; width: 520px; height: 640px; max-height: 100%; border-radius: 260px 260px 28px 28px; overflow: hidden; box-shadow: inset 0 0 0 10px #fff, var(--shadow-lift); }
-  .sky { position: absolute; inset: 0; background: var(--g-noon); transition: background 1s; }
-  .day[data-phase='dawn'] .sky { background: var(--g-dawn); }
-  .day[data-phase='dusk'] .sky { background: var(--g-dusk); }
-  .day[data-phase='night'] .sky { background: var(--g-night); }
-  .day[data-phase='night'] .sky::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(2px 2px at 20% 30%, #fff, transparent), radial-gradient(1.5px 1.5px at 60% 20%, #fff, transparent), radial-gradient(2px 2px at 75% 45%, #fff, transparent), radial-gradient(1.5px 1.5px at 35% 55%, #fff, transparent), radial-gradient(1.5px 1.5px at 85% 15%, #fff, transparent), radial-gradient(2px 2px at 45% 12%, #fff, transparent); }
-  .arc { position: absolute; inset: 0 0 18%; width: 100%; height: 82%; }
-  .disc { --sx: 50%; --sy: 17%; position: absolute; left: var(--sx); top: calc(var(--sy) * 0.82); width: 130px; height: 130px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 45% 40%, #fffaec 0%, var(--sun-hi) 40%, var(--sun) 100%); box-shadow: 0 0 0 22px rgb(253 197 22 / 0.28), 0 0 90px 30px rgb(255 200 60 / 0.55); transition: left 1.2s var(--ease), top 1.2s var(--ease), background 1s, box-shadow 1s; }
-  .disc.moon { background: radial-gradient(circle at 40% 40%, #ffffff, #f0f0f0 60%, #d9d9d9); box-shadow: 0 0 0 16px rgb(255 255 255 / 0.12), 0 0 70px 20px rgb(220 220 255 / 0.4); }
-  .times { position: absolute; inset-inline: 24px; top: 24px; display: flex; justify-content: space-between; margin: 0; font-family: var(--display); font-size: 15px; color: rgb(0 0 0 / 0.55); font-variant-numeric: tabular-nums; }
-  .day[data-phase='night'] .times { color: rgb(255 255 255 / 0.75); }
-  .aloe { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 150px; }
-  .osnat { position: absolute; z-index: 3; inset-inline-end: 40px; bottom: 10px; width: 400px; margin: 0; padding: 8px 8px 12px; background: #fff; rotate: -4deg; box-shadow: var(--shadow-lift); }
-  .osnat img { width: 100%; height: auto; }
-  .osnat figcaption { padding: 10px 6px 0; font-family: var(--display); font-size: 15px; line-height: 1.3; color: var(--ink); }
-
-  .ribbon { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding: 8px 80px 14px 60px; }
-  .ribbon::before { content: ''; position: absolute; inset-inline: 80px 60px; top: 25px; height: 2px; background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px); }
-  .ribbon button { position: relative; display: grid; justify-items: start; gap: 2px; padding: 26px 10px 8px; border: 0; border-radius: 12px; background: transparent; color: var(--ink); font: inherit; text-align: start; cursor: pointer; }
-  .ribbon button::before { content: ''; position: absolute; top: 10px; inset-inline-start: 10px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 3px var(--line); }
-  .ribbon b { font-family: var(--display); font-weight: 500; font-size: 18px; font-variant-numeric: tabular-nums; }
-  .ribbon span { font-size: 16px; color: var(--soft-text); line-height: 1.25; }
-  .ribbon button:hover { background: rgb(255 255 255 / 0.7); }
-  .ribbon button[aria-selected='true'] { background: #fff; box-shadow: 0 8px 18px -10px rgb(0 0 0 / 0.3); }
-  .ribbon button[aria-selected='true']::before { background: var(--sun); box-shadow: 0 0 0 5px rgb(253 197 22 / 0.3); }
-  .ribbon button.now b::after { content: ' · עכשיו'; color: var(--ink); }
-
-  .strip-form { display: grid; grid-template-columns: auto 1fr 1fr 1.3fr auto; gap: 12px; align-items: center; padding: 16px 80px 16px 60px; background: var(--g-leaf); }
-  .sf-h { display: grid; font-family: var(--display); font-weight: 500; font-size: 22px; color: var(--on-leaf) !important; line-height: 1.15; padding-inline-end: 14px; }
-  .sf-h span { font-family: 'Assistant', sans-serif; font-size: 14px; color: var(--on-leaf); }
-  .strip-form input, .strip-form select { width: 100%; height: 52px; padding: 0 16px; border: 0; border-radius: 12px; background: rgb(255 255 255 / 0.95); color: var(--ink); font: inherit; font-size: 18px; }
-  .strip-form .cx-btn { height: 52px; }
-
-  @media (max-width: 1023px) {
-    .day { --px: calc(100vw / 820); height: auto; min-height: calc(100svh - var(--cx-header)); }
-    .day-grid { grid-template-columns: 1fr; padding: 34px 40px 10px; }
-    .window { order: -1; width: 100%; height: 360px; border-radius: 180px 180px 24px 24px; }
-    .osnat { inset-inline-end: 40px; top: 210px; bottom: auto; width: 230px; }
-    .ribbon { display: flex; overflow-x: auto; padding-inline: 40px; scroll-snap-type: x mandatory; }
-    .ribbon::before { display: none; }
-    .ribbon button { flex: 0 0 150px; scroll-snap-align: start; }
-    .strip-form { grid-template-columns: 1fr 1fr; padding: 24px 40px; }
-    .sf-h, .strip-form .cx-btn { grid-column: 1 / -1; }
-    h1 { font-size: 96px; } h1 .beat { font-size: 68px; }
+  .leaf-hero {
+    --olive:#385332;
+    background:radial-gradient(ellipse at 50% 46%,#fff 0%,#fffef9 48%,#f8f7ec 100%);
+    padding:clamp(54px,8svh,110px) 5% 48px;
+    min-height:92svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:clamp(34px,5svh,68px); text-align:center;
   }
-  @media (max-width: 767px) {
-    .day { --px: min(calc(100vw / 390), 1.2px); }
-    .day-grid { padding: 20px 20px 6px; gap: 22px; }
-    .window { height: 250px; border-radius: 125px 125px 20px 20px; }
-    .disc { width: 80px; height: 80px; }
-    .times { bottom: 80px; font-size: 13px; }
-    .aloe { height: 90px; }
-    .osnat { inset-inline-end: 14px; top: 104px; width: 134px; padding: 5px 5px 8px; rotate: -5deg; }
-    .osnat::before { width: 70px; height: 20px; top: -10px; }
-    .osnat figcaption { font-size: 12px; }
-    h1 { font-size: 58px; } h1 .beat { font-size: 42px; margin-top: 4px; }
-    .lead { font-size: 18px; }
-    .live { justify-self: start; font-size: 13px; border-radius: 14px; align-items: flex-start; line-height: 1.4; }
-    .live i { margin-top: 5px; flex: none; }
-    .m-card { padding: 16px 18px; }
-    .m-time { font-size: 26px; } .m-time span { font-size: 20px; }
-    .ribbon { padding-inline: 20px; }
-    .ribbon button { flex-basis: 128px; }
-    .strip-form { grid-template-columns: 1fr; padding: 22px 20px; }
+  .leaf-hero #leaf-title {font:400 clamp(54px,6.8vw,120px)/1.1 var(--display);letter-spacing:-.05em;}
+  #leaf-title span {color:var(--olive);white-space:nowrap;}
+  .leaf-hero header p {font-size:clamp(19px,1.55vw,26px);max-width:32em;margin:18px auto 0;line-height:1.5;text-wrap:balance;}
+  .specimen {display:flex;width:100%;max-width:1460px;position:relative;isolation:isolate;container-type:inline-size;}
+  .specimen:before {content:'';position:absolute;left:7%;right:3%;top:20cqw;height:2.2cqw;background:radial-gradient(ellipse,#394f2238,transparent 69%);filter:blur(6px);pointer-events:none;}
+  .slice {border:0;background:none;padding:0;cursor:pointer;font:inherit;display:flex;align-items:center;flex-direction:column;position:relative;width:calc(100% / 7);color:var(--ink);text-decoration:none;}
+  .piece {display:block;position:relative;width:100%;aspect-ratio:2123/3248;pointer-events:none;transition:transform .65s cubic-bezier(.2,.75,.25,1);}
+  .flesh {position:absolute;inset:0;background:url('/media/home/leaf.webp') no-repeat;background-size:700% 100%;background-position:calc(100% - var(--i)*100%/6) center;}
+  .flesh:after {content:'';position:absolute;right:-10%;width:21%;top:var(--top);height:var(--depth);background:linear-gradient(90deg,#dbe896a1,transparent 60%),url('/media/home/leaf.webp') 96% center / 1550% 123%;border-radius:52% 48% 48% 52%;border:2px solid #86a628;box-shadow:inset -4px 0 6px #30481150;opacity:0;transition:opacity .28s;}
+  .slice:first-child .flesh:after {display:none;}
+  .stem {display:block;height:clamp(26px,3vw,46px);width:1px;background:#9da88a;position:relative;margin:12px 0;}
+  .stem:before {content:'';position:absolute;top:-3px;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--olive);}
+  .name {font:400 clamp(16px,1.45vw,24px)/1.15 var(--display);padding-inline:5px;text-wrap:balance;}
+  /* One shared translucent rind. The world moves behind its wet inner edge. */
+  .gel {
+    --x:0; --y:0; --start:38%;
+    position:absolute; left:50%; top:34%; width:177%; aspect-ratio:496/458;
+    translate:-50% -50%; pointer-events:none; isolation:isolate;
+    transform:perspective(820px) translateX(var(--start)) rotateY(77deg) scale(.51);
+    background:center/contain no-repeat; visibility:hidden; opacity:0;
+    transition:transform .52s cubic-bezier(.2,.77,.24,1),opacity .22s,visibility 0s .54s;
+  }
+  .slice:first-child .gel {left:28%;--start:12%;}
+  .slice:last-child .gel {left:72%;}
+  .world {
+    position:absolute; inset:0; clip-path:url(#gel-inner);
+    background:#f4f9db; mix-blend-mode:multiply;
+  }
+  /* Keep faces inside the taper and leave the wet edge clear. */
+  .slice:nth-child(1) {--dx:7%;--dy:3%;}
+  .slice:nth-child(2) {--dy:-12%;}
+  .slice:nth-child(3) {--dx:-9%;--dy:5%;}
+  .slice:nth-child(4) {--dy:10%;}
+  .slice:nth-child(5) {--dy:11%;}
+  .slice:nth-child(6) {--dy:1%;}
+  .slice:nth-child(7) {--dy:-3%;}
+  .world img {
+    position:absolute; width:106%; max-width:none; height:106%; left:-1%; top:0;
+    object-fit:cover; mask-image:linear-gradient(transparent,#000 9%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+    mask-composite:intersect;
+    transform:translate(calc(var(--dx,0%) - var(--x)*7%),calc(var(--dy,0%) - var(--y)*6%));
+    transition:transform .32s ease-out;
+  }
+  .world:after {
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at 54% 56%,transparent 36%,#dff58b42 53%,#fbffeaae 68%);
+  }
+  .gel:after {
+    content:'';position:absolute;inset:0;clip-path:url(#gel-inner);
+    background:linear-gradient(119deg,transparent 29%,#ffffffe0 34%,#fff4 37%,transparent 44%),
+      radial-gradient(ellipse at 51% 51%,transparent 48%,#ffffff9e 66%);
+    background-size:165% 100%,100% 100%;background-repeat:no-repeat;
+    background-position:calc(83% - var(--x)*55%) 50%,center;
+    opacity:.53;transition:background-position .36s ease-out;
+  }
+  .flesh {transition:transform .5s,opacity .35s;}
+  .slice:is(:focus-visible,:hover) {z-index:2;color:var(--olive);}
+  .slice:is(:focus-visible,:hover) .stem:before {background:var(--sun);box-shadow:0 0 0 5px #fdc51630;}
+  .slice:is(:focus-visible,:hover) .name {text-decoration:underline;text-underline-offset:6px;}
+  .slice:is(:focus-visible,:hover) .flesh {transform:translateY(-7%) rotateY(79deg);opacity:0;}
+  .slice:is(:focus-visible,:hover) .gel {
+    visibility:visible;opacity:1;background-image:url('/media/home/gel.webp');
+    transform:perspective(820px) translateY(-3%) rotateY(calc(var(--x)*-20deg)) rotateX(calc(var(--y)*16deg));
+    transition:transform .68s cubic-bezier(.16,.84,.25,1.12),opacity .24s;
+  }
+  .gel:before {
+    content:'';position:absolute;bottom:-9%;left:11%;width:78%;height:9%;
+    background:radial-gradient(ellipse,#1b360836,transparent 68%);
+  }
+  @media(min-width:801px){
+    .specimen:is(.apart,:hover,:focus-within) .piece {transform:scaleX(.78);}
+    .specimen:is(.apart,:hover,:focus-within) .flesh:after {opacity:1;}
+    .specimen:has(:focus-visible,:hover) .slice:not(:focus-visible,:hover) .piece {transform:scale(.67,.93);}
+  }
+
+  .actions {display:flex;align-items:center;gap:32px;justify-content:center;}
+  .actions button {display:inline-flex;align-items:center;gap:12px;font:inherit;color:var(--ink);min-height:48px;text-decoration:none;}
+  .actions button {border:1px solid #c1cab9;padding:5px 6px 5px 20px;border-radius:40px;background:white;cursor:pointer;}
+  .actions img {border-radius:50%;}
+  .actions button:hover {background:#f3f3dd;}
+  @media(max-width:800px), (max-height:610px) and (pointer:coarse){
+    .leaf-hero {padding:36px 6% 42px;gap:24px;min-height:auto;}
+    .leaf-hero #leaf-title {font-size:clamp(34px,8.8vw,64px);}
+    .leaf-hero header p {font-size:18px;margin-top:12px;}
+    .specimen {flex-direction:column;max-width:500px;}
+    .specimen:before {display:none;}
+    .slice {width:100%;flex-direction:row-reverse;min-height:62px;gap:10px;}
+    .piece {position:absolute;left:calc(18% - 31px);width:62px;transform:rotate(-90deg);}
+    .flesh {background-image:url('/media/home/leaf-small.webp');}
+    .flesh:after {background-image:url('/media/home/leaf-small.webp');}
+    .specimen:is(.apart,:focus-within,:hover) .piece {transform:rotate(-90deg) scaleX(.78);}
+    .specimen:is(.apart,:focus-within,:hover) .flesh:after {opacity:1;}
+    .slice .gel,.slice:first-child .gel,.slice:last-child .gel {
+      left:22%;top:50%;width:min(48%,170px);--start:0%;
+    }
+    .slice:is(:focus-visible,:hover) .gel {
+      background-image:url('/media/home/gel-small.webp');transform:none;
+    }
+    .slice:is(:focus-visible,:hover) .stem {opacity:0;}
+    .slice:first-child .gel {top:95%;}
+    .slice:last-child .gel {top:5%;}
+    .stem {height:1px;width:12%;margin:0 0 0 39%;}
+    .name {font-size:17px;flex:1;text-align:right;padding:8px 0;}
+    .actions {gap:14px;font-size:16px;flex-wrap:wrap;}
+    .actions button {padding-inline-end:10px;}
+    .actions button {gap:6px;}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    .specimen .slice .piece {transform:none !important;}
+    .specimen .slice .flesh:after {display:none;}
+  }
+  @media(max-width:800px) and (prefers-reduced-motion:reduce), (max-height:610px) and (pointer:coarse) and (prefers-reduced-motion:reduce){
+    .specimen .slice .piece {transform:rotate(-90deg) !important;}
+  }
+  .name::after {content:' +';color:var(--olive);white-space:nowrap;}
+  .inside {
+    --px:clamp(.95px,calc(100vw / 1440),1.15px);
+    margin:auto; padding:0; border:none; background:transparent; color:#24391e;
+    width:min(94vw,112svh,960px); max-width:none; max-height:98dvh;
+    overflow:auto; overscroll-behavior:contain; text-align:center;
+    font-family:'Assistant',sans-serif;
+  }
+  .inside::backdrop {background:rgba(249,248,237,.94);}
+
+  .inside .dismiss {min-width:2.8rem;min-height:2.8rem;}
+
+  .cut {
+    display:grid;position:relative;isolation:isolate;min-height:min(95svh,810px);
+    align-items:center;justify-items:center;padding: clamp(156px,28svh,242px) 0 clamp(64px,10svh,92px);
+  }
+  .cut::before,.interior {content:'';position:absolute;inset:0;z-index:-1;}
+  .cut::before {background:url('/media/home/gel.webp') center/100% 100% no-repeat;}
+  .interior {
+    clip-path:url(#gel-inner);background:linear-gradient(to bottom,#f4f9db 5%,#fffef4 45%,#fffff6 85%,#e5f0c7);
+  }
+  .interior img {
+    position:absolute;top:4%;left:30%;width:44%;height:37%;object-fit:cover;object-position:center 36%;
+    mask-image:linear-gradient(#000 54%,transparent 97%),linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);
+    mask-composite:intersect;
+  }
+  .choices {width:55%;padding-inline-start:0;margin-left:4%;}
+  .inside .choices h2 {font:400 clamp(26px,4.4svh,46px)/1.12 var(--display);color:#274623;text-wrap:balance;margin:0 auto 14px;}
+  .choices ul {padding:0;list-style:none;margin:0;}
+  .choices li {border-top:1px solid #b7c7a6;}
+  .choices a {display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:clamp(18px,2.55svh,24px);text-align:right;line-height:1.2;
+    padding:8px 6px;min-height:max(2.8rem,clamp(46px,6.5svh,66px));color:inherit;text-decoration:none;}
+  .choices li a:is(:hover,:focus-visible) {background:#e5efce;text-decoration:underline;text-underline-offset:4px;}
+  .choices a span {font-size:22px;}
+  .choices .topic-link {width:fit-content;margin:14px auto 0;border-radius:40px;
+    padding:8px 22px;min-height:max(2.8rem,46px);background:#294526;color:white;font-size:18px;}
+  .choices .topic-link:hover {background:#172f15;}
+  .dismiss {position:absolute;top:14px;right:12px;display:grid;place-items:center;width:48px;height:48px;
+    color:#263c20;background:white;border:1px solid #859574;border-radius:50%;cursor:pointer;font:32px/1 Arial;}
+  .inside :focus-visible {outline:3px solid #30532b;outline-offset:2px;}
+  @media(prefers-reduced-motion:no-preference) {
+    :global(html:not(.a11y-still)) .inside:popover-open .cut::before,
+    :global(html:not(.a11y-still)) .inside:popover-open .interior {animation:unfold .42s cubic-bezier(.22,.78,.25,1);}
+    @keyframes unfold {
+      from {transform:translate(var(--from-x,0),var(--from-y,0)) scale(.32);opacity:.38;}
+      to {transform:none;opacity:1;}
+    }
+  }
+  @media(max-width:800px),(max-height:610px) {
+    .inside {--px:1px;width:min(100vw,570px);max-height:100dvh; background:#fcfcf3;}
+    .cut {min-height:min(96svh,760px);padding:clamp(128px,21svh,175px) 0 66px;overflow:hidden;}
+
+    .cut::before {background-image:url('/media/home/gel-small.webp');}
+    .interior img {height:clamp(145px,24svh,208px);width:40%;left:32%;top:12px;}
+    .choices {width:80%;margin:0;}
+    .inside .choices h2 {font-size:26px;max-width:88%;}
+    .choices a {font-size:17px;min-height:46px;overflow-wrap:anywhere;}
+    .dismiss {position:sticky;top:10px;float:right;margin:10px 12px -58px 0;}
+    .dismiss {z-index:1;}
+    .cut::before,.interior {inset:0 -34% 0 -39%;}
+  }
+  /* At high text zoom, keep every row over an opaque reading surface. */
+  :global(html[data-a11y-text]) .inside .choices {
+    width:90%;background:var(--paper);padding:1rem;border-radius:1rem;margin:0;
+  }
+  :global(html[data-a11y-text]) .inside .choices a {overflow-wrap:anywhere;}
+  @supports not selector(:popover-open) {
+    .specimen,.dismiss {display:none;}
+    .inside {display:block;width:100%;max-height:none;}
   }
 </style>

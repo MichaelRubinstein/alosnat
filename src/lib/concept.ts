@@ -73,3 +73,6 @@ export function blocks(text: string) {
   });
 }
 export const slugify = (h: string, i: number) => `s${i + 1}`;
+
+// Public home links stay on the original site routes.
+export const linkForPage = (pathname: string) => pathname === '/' ? (path: string) => path : cx;

@@ -202,6 +202,11 @@ const map = guides.map(guide => {
   <CallToAction />
 </Layout>
 <style>
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion:no-preference) {
+    :global(html:not(.a11y-still)) .topic-hero-media { view-transition-name:leaf-window; }
+    :global(::view-transition-group(leaf-window)) { animation-duration:.55s; }
+  }
   .topic-hero { position: relative; isolation: isolate; background: #262321; color: white; }
   .topic-hero-media, .topic-hero::after { position: absolute; inset: 0; z-index: -1; }
   .topic-hero-media { overflow: hidden; }

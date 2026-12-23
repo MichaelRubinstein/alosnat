@@ -7,7 +7,8 @@
  * hover and white when it is the current page. A world's tab opens a leaf with its hub and five guides.
  * Under 1024px: a top bar and a full-screen index (the side rail stays as the bottom bar there).
  */
-import { cx, guidesOf, topicList } from '../../lib/concept';
+import { linkForPage, guidesOf, topicList } from '../../lib/concept';
+const cx = linkForPage(Astro.url.pathname);
 import { paths, shop, signup, whatsapp } from '../../lib/content';
 interface Props { path: string }
 const here = Astro.props.path;
@@ -28,7 +29,7 @@ const extra = [
 const short = (t = '') => (t.match(/^[^.]+\./)?.[0] ?? t);
 ---
 <nav class="spine" aria-label="ניווט ראשי">
-  <a class="sp-logo" href="/concept/" aria-current={here === '/' ? 'page' : undefined}>
+  <a class="sp-logo" href={cx("/")} aria-current={here === '/' ? 'page' : undefined}>
     <img src="/design/category-imgImage4.png" alt="אסנת שמש שור, אלוורה הכל אפשרי בצמח אחד. לדף הבית" width="333" height="90" />
   </a>
   <ul class="sp-tabs">
@@ -79,7 +80,7 @@ const short = (t = '') => (t.match(/^[^.]+\./)?.[0] ?? t);
 </nav>
 
 <header class="cx-top">
-  <a class="cx-top-logo" href="/concept/" aria-label="אסנת שמש שור, לדף הבית"><img src="/media/concept/logo-white-640.webp" alt="" width="640" height="213" /></a>
+  <a class="cx-top-logo" href={cx("/")} aria-label="אסנת שמש שור, לדף הבית"><img src="/media/concept/logo-white-640.webp" alt="" width="640" height="213" /></a>
   <button type="button" class="cx-menu" aria-expanded="false" aria-controls="cx-index" data-cx-menu><i aria-hidden="true"></i><span>תפריט</span></button>
   <nav class="cx-index" id="cx-index" aria-label="תפריט" hidden>
     <ul>
