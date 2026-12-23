@@ -22,6 +22,10 @@
 	@www host www.alosnat.com
 	redir @www https://alosnat.com{uri} 301
 
+	# Keep the Railway address out of search engines. Matches that host only, so alosnat.com stays indexable.
+	@railway host *.up.railway.app
+	header @railway X-Robots-Tag "noindex, nofollow"
+
 	header {
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"

@@ -56,6 +56,10 @@ export function buildCaddyfile() {
 \t@www host www.alosnat.com
 \tredir @www https://alosnat.com{uri} 301
 
+\t# Keep the Railway address out of search engines. Matches that host only, so alosnat.com stays indexable.
+\t@railway host *.up.railway.app
+\theader @railway X-Robots-Tag "noindex, nofollow"
+
 ${headerLines.join('\n')}
 
 \t# Old URLs (public/_redirects). redir runs before file_server, so these win over built pages.
